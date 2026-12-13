@@ -1,0 +1,17 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5>مدیریت آزمون‌ها و بانک سوالات</h5>
+  <a href="/admin/items?test_id=<%= (tests[0]&&tests[0].id) || 1 %>" class="btn btn-primary">مدیریت سوالات</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>کد</th><th>نام</th><th>شاخه‌ها</th><th>حداقل سوال/فсет</th><th>حداکثر سوال/فсет</th><th>حداکثر زمان (دقیقه)</th><th>فعال</th></tr></thead>
+      <tbody>
+        <% for (const t of tests) { %>
+          <tr><td><code><%= t.code %></code></td><td><%= t.name %></td><td><%= t.domains %></td><td><%= t.default_min_items_per_facet %></td><td><%= t.default_max_items_per_facet %></td><td><%= t.time_limit_minutes %></td><td><%= t.is_active?'بله':'否' %></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

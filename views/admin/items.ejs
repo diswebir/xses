@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5>بانک سوالات — <span class="badge bg-primary"><%= test.name %></span></h5>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItem"> افزودن سوال</button>
+</div>
+
+<% if (Object.keys(grouped).length) { %>
+  <% for (const dom of Object.keys(grouped)) { %>
+    <div class="mb-4">
+      <h6>شاخه <%= dom %></h6>
+      <% for (const facet of Object.keys(grouped[dom])) { %>
+        <div class="card mb-3">
+          <div class="card-header"><strong><%= facet %></strong> — <%= grouped[dom][facet][0]?.facet_title || '' %></div>
+          <div class="card-body p-2">
+            <table class="table table-sm table-borderless align-middle mb-0">
+              <thead><tr><th style="width:60px;">#</th><th>متن سوال</th><th>جهت</th><th>معیار صحت</th><th>عملیات</th></tr></thead>
+              <tbody>
+                <% for (const it of grouped[dom][facet]) { %>
+                  <tr>
+                    <td><%= it.sort_order %></td>
+                    <td><%= it.content %></td>
+                    <td><%= it.direction %></td>
+                    <td><%= it.validity_scale %></td>
+                    <td>
+                      <form action="/admin/items/<%= it.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('حذف سوال؟')"><button class="btn btn-sm btn-danger">حذف</button></form>
+                    </td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <% } %>
+  <% } %>
+<% } else { %>
+  <div class="alert alert-info">هیچ سوالی تعریف نشده است. ابتدا سوالات NEO را وارد کنید.</div>
+<% } %>
+
+<div class="modal fade" id="addItem" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <form method="POST" action="/admin/items">
+      <div class="modal-header"><h5>افزودن سوال به بانک</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="test_id" value="<%= selectedTestId %>">
+        <div class="row g-3">
+          <div class="col-md-4"><label>دومین (N/E/O/A/C)</label><input name="domain" class="form-control" value="N"></div>
+          <div class="col-md-4"><label>کد فсет (مثل N1_anxiety)</label><input name="facet" class="form-control" required></div>
+          <div class="col-md-4"><label>عنوان فсет</label><input name="facet_title" class="form-control"></div>
+        </div>
+        <div class="mb-3"><label>کد آیتم (مثل N1_01)</label><input name="item_code" class="form-control" required></div>
+        <div class="mb-3"><label>متن سوال (زبان ساده)</label><textarea name="content" class="form-control" rows="3" required></textarea></div>
+        <div class="row g-3">
+          <div class="col-md-4"><label>جهت</label><select name="direction" class="form-select"><option>normal</option><option>reverse</option></select></div>
+          <div class="col-md-4"><label>معیار صحت</label><select name="validity_scale" class="form-select"><option>none</option><option>lie</option><option>infrequency</option><option>consistency</option></select></div>
+          <div class="col-md-4"><label>جواب هم‌خطی (کد آیتم)</label><input name="consistency_pair" class="form-control"></div>
+        </div>
+        <div class="mb-3"><label>ترتیب</label><input name="sort_order" class="form-control" type="number" value="0"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary">ذخیره سوال</button></div>
+    </form>
+  </div></div>
+</div>
