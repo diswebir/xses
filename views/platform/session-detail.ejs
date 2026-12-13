@@ -1,6 +1,9 @@
 <div class="page-head">
   <div><h1>آزمون #<%= session.id %></h1><p class="sub"><%= session.center_name %> · <%= session.client_name || '—' %></p></div>
-  <a href="/admin/sessions" class="btn btn-ghost">بازگشت</a>
+  <div class="flex gap-1">
+    <% if (report) { %><a href="/center/reports/<%= report.id %>?center_id=<%= session.center_id %>" class="btn btn-primary" target="_blank" rel="noopener">مشاهده گزارش کامل</a><% } %>
+    <a href="/admin/sessions" class="btn btn-ghost">بازگشت</a>
+  </div>
 </div>
 <div class="grid grid-2" style="gap:18px">
   <div class="card card-pad">

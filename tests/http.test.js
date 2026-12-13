@@ -285,6 +285,24 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.strictEqual(unknown.status, 404);
   });
 
+  await t.test('پشتیبانی: سوپرادمین گزارش هر مرکز را می‌بیند، اما با center_id غلط نه', async () => {
+    const sess = await db.get().get("SELECT id, center_id FROM sessions WHERE status = 'completed' ORDER BY id DESC LIMIT 1");
+    assert.ok(sess, 'یک جلسه تکمیل‌شده لازم است');
+    const admin = request.agent(app);
+    const lp = await admin.get('/login');
+    await admin.post('/login').type('form').send({ username: 'admin', password: 'Admin12345', _csrf: csrfOf(lp.text) });
+    const detail = await admin.get('/admin/sessions/' + sess.id);
+    assert.strictEqual(detail.status, 200);
+    const link = detail.text.match(/href="(\/center\/reports\/\d+\?center_id=\d+)"/);
+    assert.ok(link, 'لینک گزارش کامل باید در صفحه جزئیات باشد');
+    const rep = await admin.get(link[1].replace(/&amp;/g, '&'));
+    assert.strictEqual(rep.status, 200, 'سوپرادمین باید گزارش را ببیند');
+
+    const anyReport = await db.get().get('SELECT id FROM result_reports LIMIT 1');
+    const wrong = await admin.get('/center/reports/' + anyReport.id + '?center_id=424242');
+    assert.strictEqual(wrong.status, 404, 'جلوگیری از دسترسی به گزارش مرکز دیگر حتی برای مدیر');
+  });
+
   await t.test('قطع پایگاه‌داده: ۵۰۳ با پیام کنش‌پذیر، نه ۵۰۰ مبهم', async () => {
     const orig = db.get;
     const boom = () => {
