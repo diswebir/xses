@@ -1,0 +1,38 @@
+{
+  "app": {
+    "name": "XSES",
+    "title": "سامانه آزمون‌های روان‌شناسی",
+    "baseUrl": "https://portal.example.com",
+    "env": "production",
+    "trustProxy": true,
+    "timezone": "Asia/Tehran",
+    "support": { "phone": "021-00000000", "email": "support@example.com" },
+    "retentionDays": 3650,
+    "maxBodyBytes": 300000
+  },
+  "security": {
+    "sessionHours": 12,
+    "respondentHours": 72,
+    "cookiePrefix": "xses",
+    "maxLoginAttempts": 8,
+    "loginWindowMinutes": 15,
+    "allowImpersonation": true
+  },
+  "adaptive": {
+    "minItemsPerParam": 20,
+    "maxItemsPerParam": 34,
+    "absoluteMaxItemsPerParam": 50,
+    "seThreshold": 0.32,
+    "bandConfidence": 0.78,
+    "facetMinObservations": 3,
+    "attentionEvery": 12,
+    "validityShare": 0.18
+  },
+  "payment": {
+    "account_name": "نام صاحب حساب",
+    "account_number": "0000000000",
+    "iban": "IR000000000000000000000000"
+  },
+  "sms": { "enabled": false, "provider": "kavenegar", "apiKey": "", "sender": "" },
+  "mail": { "enabled": false, "host": "", "port": 465, "secure": true, "user": "", "pass": "", "from": "" }
+}

@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# XSES — cPanel / Apache configuration (Passenger based Node.js hosting)
+# ---------------------------------------------------------------------------
+# IMPORTANT: the paths below are examples. On a fresh install the installer
+# writes the real absolute Application Root into this file automatically.
+# If your host uses "Setup Node.js App" in cPanel, you normally only need to
+# set the Application Root there and keep this file for the rewrite rules.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_env.c>
+  SetEnv APP_ENV production
+</IfModule>
+
+<IfModule mod_passenger.c>
+  # PassengerAppRoot /home/USERNAME/xses/app
+  # PassengerStartupFile server.js
+  # PassengerNodejs /usr/local/cpanel/js/nodejs/bin/node
+  PassengerAppEnv production
+  PassengerHighPerformance on
+  PassengerMaxPoolSize 3
+  PassengerMinInstances 1
+  PassengerPoolIdleTime 600
+  PassengerStickySessions on
+  PassengerAllowPooling on
+  Options +ExecCGI
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS (comment out while testing on a host without a certificate)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Everything goes to the Node application
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^(.*)$ server.js$1 [L]
+</IfModule>
+
+# --- Protect every non-public directory --------------------------------------
+RedirectMatch 404 ^/(src|views|config|database|data|tools|tests|logs)(/|$)
+RedirectMatch 404 ^/(package(-lock)?|\.htaccess|AGENTS|README)\.?(json|md|lock)?$
+
+<FilesMatch "^(server\.js|\.env.*)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+DirectoryIndex server.js index.html
+ErrorDocument 404 /404
