@@ -6,7 +6,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
-const { query } = require('../config/db');
+const { query } = require('../../config/db');
 
 const router = express.Router();
 

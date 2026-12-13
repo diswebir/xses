@@ -10,7 +10,7 @@
  *  - Total test time limit enforced server-side.
  */
 
-const { query } = require('../config/db');
+const { query } = require('../../config/db');
 
 const DEFAULT_CONFIG = {
   minItemsPerFacet: parseInt(process.env.TEST_DEFAULT_MIN_ITEMS || '8', 10),

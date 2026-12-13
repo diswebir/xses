@@ -10,7 +10,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { query } = require('../config/db');
+const { query } = require('../../config/db');
 const { CatEngine } = require('../services/catEngine');
 const { scoreSession } = require('../services/scoring');
 const { computeValidityFlags } = require('../services/scoring');

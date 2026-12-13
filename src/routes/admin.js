@@ -4,7 +4,7 @@
  */
 
 const express = require('express');
-const { query } = require('../config/db');
+const { query } = require('../../config/db');
 
 const router = express.Router();
 
