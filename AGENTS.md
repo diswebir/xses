@@ -73,9 +73,9 @@
 ```bash
 cd /home/user/xses
 node tools/readability.js          # بانک آیتم‌ها: ۰ خطا
-node tools/doctor.js               # ۴۰ بررسی
+node tools/doctor.js               # ۶ بخش: محیط، فایل‌ها، مجوز، config، دیتابیس، موتور
 node tools/e2e.js                  # چرخهٔ آزمون روی دیتابیس درون‌حافظه‌ای
-node tools/simulate.js             # MAE، پوشش، کشف جعل
+node tools/simulate.js 5000        # MAE، پوشش facet، کشف جعل (حالت پیش‌فرض: adaptive)
 timeout 300 node tests/http-smoke.js   # ۱۱۲ بررسی HTTP با سرور زنده
 node tools/build-package.js && node tools/verify.js   # دروازهٔ بسته؛ ۰ خطا
 ```

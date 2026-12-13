@@ -35,9 +35,9 @@ node app.js                 # http://localhost:3000  →  /install
 
 | دستور | کار |
 | --- | --- |
-| `node tools/doctor.js` | ۴۰ بررسی سلامت (`--quick --json --offline`) |
+| `node tools/doctor.js` | بررسی سلامت در ۶ بخش: محیط اجرا، فایل‌ها، مجوز پوشه‌ها، پیکربندی، دیتابیس، موتور/رمزنگاری (`--quick --json --offline`) |
 | `node tools/e2e.js` | چرخهٔ کامل آزمون روی دیتابیس درون‌حافظه‌ای |
-| `node tools/simulate.js` | روان‌سنجی: هزاران جلسه با theta شناخته‌شده → MAE، پوشش، کشف جعل |
+| `node tools/simulate.js [جلسات] [حالت]` | روان‌سنجی: جلسات شبیه‌سازی‌شده با theta شناخته‌شده → MAE، پوشش facet، کشف جعل (پیش‌فرض ۲۰۰؛ برای انتشار: `node tools/simulate.js 5000`) |
 | `node tools/readability.js` | دروازهٔ روان‌خوانی بانک (سقف واژه، «و»های پیاپی، واژهٔ جهت‌دار) |
 | `node tools/neo-import.js --in items.csv --sql` | وارد کردن بانک اختصاصی/رسمی |
 | `node tools/build-package.js` | ساخت `dist/xses-cpanel-install.zip` و `dist/xses-full.zip` |

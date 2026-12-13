@@ -135,7 +135,7 @@ data/logs      data/cache      data/exports      data/uploads      config
 | `GET /readyz` | دیتابیس و بانک سؤال‌ها آماده‌اند |
 | `GET /install/status.json` | نسخه، نصب‌بودن، آدرس cron |
 
-روی کامپیوتر خودتان هم می‌توانید ۴۰ بررسی را یک‌جا اجرا کنید:
+روی کامپیوتر خودتان هم می‌توانید همهٔ بررسی‌های محیط/فایل/مجوز/پیکربندی/موتور را یک‌جا اجرا کنید:
 
 ```bash
 cd app && node ../tools/doctor.js
