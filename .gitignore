@@ -1,0 +1,5 @@
+node_modules/
+storage/config.json
+storage/session-secret
+*.log
+dist/
