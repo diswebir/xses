@@ -1,0 +1,39 @@
+# ---- وابستگی‌ها و ساخت ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# ---- داده اجرای سامانه (محرمانه: پاسخ‌نامه‌ها، گزارش‌ها، کانفیگ) ----
+data/
+!server/data/
+!server/data/**
+*.sqlite
+*.db
+
+# ---- خروجی تست و بیلد ----
+.uitest/
+.tmp/
+coverage/
+.nyc_output/
+dist/
+build/
+out/
+*.log
+smoke-report.html
+report-*.html
+
+# ---- بسته‌های نصب ----
+razi-full-src-*.zip
+razi-deploy-*.zip
+/razi-deploy/
+
+# ---- محیط و ابزار ----
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

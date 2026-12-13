@@ -1,0 +1,40 @@
+{
+  "name": "razi-assessment-platform",
+  "version": "1.0.0",
+  "description": "رازی — پلتفرم SaaS آزمون‌های روان‌شناختی (چندمرکزی، تطبیقی، ضدفraud) با اجرای سازگار با cPanel بدون SSH",
+  "private": true,
+  "type": "commonjs",
+  "main": "app.js",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "RAZI_ENV=dev RAZI_DRIVER=file node app.js",
+    "install-wizard": "echo 'در مرورگر به /install مراجعه کنید (نیاز به راه‌افتادن سامانه دارد)'",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "reset-demo": "node scripts/reset-demo.js",
+    "diagnose": "node scripts/diagnose.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:unit": "node --test \"tests/**/*.test.js\"",
+    "test:smoke": "node scripts/smoke.js",
+    "test:ui": "node scripts/uicheck.js",
+    "test:dom": "node scripts/domcheck.js",
+    "test:all": "node --test \"tests/**/*.test.js\" && node scripts/smoke.js && node scripts/uicheck.js && node scripts/domcheck.js",
+    "zip": "bash scripts/make-zips.sh"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.2",
+    "cookie-parser": "1.4.7",
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2",
+    "mysql2": "3.26.6",
+    "qrcode": "1.5.4"
+  },
+  "license": "UNLICENSED",
+  "author": "Razi Platform",
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

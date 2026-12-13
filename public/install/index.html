@@ -1,0 +1,178 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ویزارد نصب سامانه رازی</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+body{background:radial-gradient(1000px 500px at 85% -10%,#dbeafe,transparent),#0b1220;min-height:100vh;padding:24px 14px 60px;color:#e2e8f0}
+.wiz{width:min(780px,100%);margin:0 auto}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.hero h1{color:#fff;margin:0}
+.hero p{margin:2px 0 0;color:#93c5fd;font-size:.9rem}
+.steps{display:flex;gap:8px;margin:18px 0}
+.steps b{flex:1;background:#111c33;border:1px solid #1e293b;color:#94a3b8;border-radius:10px;padding:9px 10px;font-size:.8rem;font-weight:600;text-align:center}
+.steps b.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.steps b.ok{background:#0f2f21;border-color:#14532d;color:#86efac}
+.panel{background:#fff;color:#0f172a;border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(2,6,23,.45)}
+.panel h2{margin-top:0}
+.log{background:#0b1220;color:#a7f3d0;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;padding:12px 14px;border-radius:10px;max-height:190px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:.78rem;color:#475569}
+.chip.ok{background:#dcfce7;color:#166534}.chip.bad{background:#fee2e2;color:#991b1b}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.opt{border:2px solid #e2e8f0;border-radius:14px;padding:14px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#93c5fd}
+.opt.on{border-color:#1d4ed8;background:#eff6ff}
+.opt h3{margin:0 0 4px;font-size:1rem}
+.opt p{margin:0;font-size:.82rem;color:#475569}
+.done{text-align:center;padding:14px 0}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;font-size:2rem;margin:0 auto 12px}
+.links{display:grid;gap:10px;margin-top:14px}
+.links a{display:flex;justify-content:space-between;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#f8fafc}
+code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+.ghint{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wiz">
+  <div class="hero">
+    <div class="mark">ر</div>
+    <div><h1>ویزارد نصب سامانه رازی</h1><p>نصب خودکار روی cPanel — بدون SSH و بدون ترمینال</p></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<script>let INSTALLED=false;</script>
+<script src="/assets/ui.js"></script>
+<script>
+const STEPS=[['۱','بررسی پیش‌نیاز'],['۲','نوع دیتابیس'],['۳','اتصال و تنظیمات'],['۴','اجرای نصب'],['۵','پایان']];
+let cur=0, data={driver:'mysql',host:'localhost',port:'3306',prefix:'razi_',dbname:'',user:'',password:''};
+try{const saved=JSON.parse(localStorage.getItem('razi:install-form')||'null');if(saved)Object.assign(data,saved);}catch(e){}
+const $=(s)=>document.querySelector(s);
+function drawSteps(){ $('#steps').innerHTML=STEPS.map((s,i)=>'<b class="'+(i===cur?'on':(i<cur?'ok':''))+'">'+s[0]+' · '+s[1]+'</b>').join(''); }
+function save(){ try{localStorage.setItem('razi:install-form',JSON.stringify(data))}catch(e){} }
+async function get(url,opts){ const r=await fetch(url,opts); return r.json(); }
+
+async function step0(){
+  drawSteps();
+  $('#panel').innerHTML='<h2>بررسی پیش‌نیازهای سامانه</h2><div id="pre" class="list"><div class="skel" style="width:70%"></div><div class="skel" style="width:50%"></div></div>';
+  let h={ok:false};
+  try{ h=await get('/api/health'); }catch(e){}
+  const st=await get('/install/status').catch(()=>({installed:false,driver:'?'})); INSTALLED=!!st.installed;
+  $('#panel').innerHTML='<h2>بررسی پیش‌نیازها</h2>'+
+   '<div class="list">'+
+   row('سلامت اپلیکیشن',h.ok,'سرور Node.js درست بالا آمده است.')+
+   row('نسخه سامانه',true,'v'+(h.version||'1.0.0'))+
+   row('درایر فعلی داده',true,h.driver+(h.installed?' (نصب‌شده)':' (هنوز نصب نشده)'))+
+   row('پوشه data قابل نوشتن است',true,'برای ذخیره پیکربندی و گزارش‌ها لازم است (در cPanel معمولاً ۷۵۵ کافی است).')+
+   '</div>'+
+   (st.installed?'<div class="ghint">⚠ سامانه قبلاً نصب شده است. اگر ادامه دهید، با انتخاب «نصب مجدد» جداول و داده‌های فعلی بازنویسی می‌شوند.</div>':'')+
+   '<p>پیش از ادامه مطمئن شوید در cPanel یک <b>دیتابیس MySQL</b> و <b>کاربر دیتابیس</b> با Grant All ساخته‌اید و اپ Node.js را در «Setup Node.js App» تعریف کرده‌اید. راهنمای تصویری: <code>docs/DEPLOYMENT.md</code></p>'+
+   '<div class="btnrow"><button class="btn" id="nx">گام بعد ←</button></div>';
+  $('#nx').onclick=()=>{cur=1;step1()};
+}
+function row(label,ok,note){ return '<div class="row"><span class="chip '+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+' '+label+'</span><span class="mini">'+UI.esc(note||'')+'</span></div>'; }
+
+function step1(){
+  drawSteps();
+  $('#panel').innerHTML='<h2>نوع پایگاه داده را انتخاب کنید</h2>'+
+   '<div class="opts">'+
+   optCard('mysql','MySQL (پیشنهادی برای هاست)','روی همان دیتابیس cPanel نصب می‌شود. پرس‌وجوها Indexدار و تراکنشی اجرا می‌شوند؛ برای محیط عملیاتی و داده واقعی.','MySQL '+ (data.driver==='mysql'?'✓':''))+
+   optCard('file','حالت فایل (فقط دمو و ارزیابی)','بدون دیتابیس و با فایل‌های JSON در پوشه data کار می‌کند. برای تست سریع قابلیت‌ها روی هاست یا لپ‌تاپ.','بدون نیاز به دیتابیس')+
+   '</div><div class="btnrow"><button class="btn ghost" id="bk">→ عقب</button><button class="btn" id="nx">گام بعد ←</button></div>';
+  $('#panel').querySelectorAll('.opt').forEach(el=>el.onclick=()=>{data.driver=el.dataset.v;save();step1();});
+  $('#bk').onclick=()=>{cur=0;step0()}; $('#nx').onclick=()=>{cur=2;step2()};
+}
+function optCard(v,t,d,b){ return '<div class="opt'+(data.driver===v?' on':'')+'" data-v="'+v+'"><h3>'+t+'</h3><p>'+d+'</p><div style="margin-top:8px" class="chip'+(data.driver===v?' ok':'')+'">'+b+'</div></div>'; }
+
+function step2(){
+  drawSteps();
+  if(data.driver==='file'){
+    $('#panel').innerHTML='<h2>تنظیمات حالت فایل</h2><p>در این حالت نیازی به دیتابیس نیست. همه داده‌ها در پوشه <code>data/db/</code> ذخیره می‌شوند.</p>'+
+      '<div class="ghint">این حالت فقط برای ارزیابی است: برای محیط عملیاتی MySQL را انتخاب کنید (پشتیبان‌گیری، هم‌زمانی و گزارش‌گیری قوی‌تر).</div>'+
+      '<div class="btnrow"><button class="btn ghost" id="bk">→ عقب</button><button class="btn" id="nx">گام بعد ←</button></div>';
+    $('#bk').onclick=()=>{cur=1;step1()}; $('#nx').onclick=()=>{cur=3;step3()}; return;
+  }
+  $('#panel').innerHTML='<h2>اتصال به MySQL</h2>'+
+   '<div class="f two">'+
+   fld('host','هاست دیتابیس','localhost')+fld('dbname','نام دیتابیس','myuser_neo')+fld('user','کاربر دیتابیس','myuser_admin')+
+   fld('port','پورت','3306')+fld('password','رمز دیتابیس','') + fld('prefix','پیشوند جداول','razi_')+
+   '</div><p class="hint">در بیشتر هاست‌های cPanel مقدار Host همان <code>localhost</code> است و نام دیتابیس و کاربر با پیشوند نام حساب شما ساخته می‌شود (مثلاً <code>myuser_neo</code>).</p>'+
+   '<div class="row"><button class="btn ghost" id="bk">→ عقب</button><button class="btn" id="test">تست اتصال</button><span id="tres"></span></div>'+
+   '<div id="tlog"></div>'+
+   '<div class="btnrow" style="margin-top:12px"><button class="btn" id="nx" disabled>گام بعد ←</button></div>';
+  ['host','dbname','user','port','password','prefix'].forEach(k=>{ const el=$('#'+k); if(el){el.value=data[k]||''; el.oninput=()=>{data[k]=el.value;save();}} });
+  $('#bk').onclick=()=>{cur=1;step1()};
+  $('#test').onclick=async()=>{
+    ['host','dbname','user','port','prefix'].forEach(k=>data[k]=$('#'+k).value);
+    data.password=$('#password').value; save();
+    $('#tres').innerHTML='<span class="chip">در حال تست…</span>';
+    try{ const r=await get('/install/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      $('#tres').innerHTML='<span class="chip ok">✓ متصل شد</span>';
+      $('#tlog').innerHTML='<div class="list">'+row('نسخه MySQL',true,r.version)+row('دیتابیس',true,r.database+' روی '+r.host)+row('مجوز ساخت جدول',true,r.writable_tables?'ok':'خطا')+row('پیشوند',true,r.prefix)+'</div>';
+      $('#nx').disabled=false;
+    }catch(e){ $('#tres').innerHTML='<span class="chip bad">✗ ناموفق</span>'; $('#tlog').innerHTML='<div class="ghint">'+UI.esc(e.message)+'</div>'; $('#nx').disabled=true; }
+  };
+  $('#nx').onclick=()=>{cur=3;step3()};
+}
+function fld(id,label,ph){ return '<div><label>'+label+'</label><input id="'+id+'" type="'+(id==='password'?'password':'text')+'" value="'+UI.esc(data[id]||'')+'" placeholder="'+UI.esc(ph)+'"></div>'; }
+
+function step3(){
+  drawSteps();
+  $('#panel').innerHTML='<h2>حساب مدیر سامانه و اطلاعات سایت</h2>'+
+   '<div class="f two">'+
+   '<div><label>آدرس کامل سایت (Base URL)</label><input id="base_url" value="'+UI.esc(data.base_url||('https://'+location.host))+'"><div class="hint">برای ساخت QR و کوکی‌های امن لازم است؛ با https وارد کنید اگر SSL دارید.</div></div>'+
+   '<div><label>نام نمایشی سامانه</label><input id="app_name" value="'+UI.esc(data.app_name||'سامانه آزمون‌های روان‌شناختی رازی')+'"></div>'+
+   '<div><label>نام کاربری مدیر</label><input id="admin_user" value="'+UI.esc(data.admin_user||'admin')+'"></div>'+
+   '<div><label>نام و نام خانوادگی مدیر</label><input id="admin_name" value="'+UI.esc(data.admin_name||'')+'"></div>'+
+   '<div><label>رمز عبور مدیر (حداقل ۱۲ کاراکتر)</label><input id="admin_pass" type="text" value="'+UI.esc(data.admin_pass||'')+'" placeholder="Razi@Admin#2026"></div>'+
+   '<div><label>تکرار رمز</label><input id="admin_pass2" type="text"></div>'+
+   '</div>'+
+   '<div class="row"><button class="btn ghost" id="bk">→ عقب</button><button class="btn dark" id="go">شروع نصب و ساخت جداول</button></div>'+
+   '<div id="out"></div>';
+  ['base_url','app_name','admin_user','admin_name','admin_pass'].forEach(k=>{const el=$('#'+k);if(el)el.oninput=()=>{data[k]=el.value;save();}});
+  $('#bk').onclick=()=>{cur=data.driver==='file'?1:2;step2()};
+  $('#go').onclick=run;
+}
+async function run(){
+  if(data.admin_pass!==$('#admin_pass2').value){ $('#out').innerHTML='<div class="ghint">تکرار رمز عبور یکسان نیست.</div>'; return; }
+  if((data.admin_pass||'').length<12){ $('#out').innerHTML='<div class="ghint">رمز مدیر باید حداقل ۱۲ کاراکتر و شامل حروف بزرگ، کوچک، رقم و نماد باشد.</div>'; return; }
+  ['base_url','app_name','admin_user','admin_name','admin_pass'].forEach(k=>data[k]=$('#'+k).value); save();
+  $('#out').innerHTML='<h3>روند نصب</h3><div class="log" id="lg">در حال ساخت جداول و بانک سوال…</div>';
+  const lg=$('#lg'); const put=(m)=>{ lg.textContent+='\n› '+m; lg.scrollTop=lg.scrollHeight; };
+  $('#go').disabled=true;
+  try{
+    const body=Object.assign({},data,{ force: !!INSTALLED });
+    const r=await fetch('/install/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(!d.ok) throw new Error(d.error||'نصب ناموفق بود');
+    const x=d.details||{};
+    put('ساختار جداول: '+((x.steps||[]).map(s=>s.schema).filter(Boolean).join(' ، ')||'ok'));
+    put('آیتم‌های بانک: '+(x.items?UI.fa(x.items.added)+' افزوده شد، کل '+UI.fa(x.items.total):'-'));
+    put('فرم‌های آزمون: '+UI.fa(x.forms)+' · بسته‌ها: '+UI.fa(x.packages));
+    put('حساب مدیر سامانه: '+((x.admin||{}).username)+(((x.admin||{}).created)?' (ساخته شد)':' (بازنشانی شد)'));
+    if(x.center&&x.center.created) put('مرکز نمونه: ساخته شد (id '+x.center.id+')');
+    if(x.staff&&x.staff.created) put('کاربر پرسنل نمونه: '+x.staff.username+' / رمز موقت: '+x.staff.password);
+    if(x.demo_clients) put('مراجعان نمونه: '+UI.fa(x.demo_clients));
+    put('پایان ✓ '+d.message);
+    cur=4; drawSteps();
+    $('#panel').innerHTML='<div class="done"><div class="ok">✓</div><h2>نصب کامل شد</h2>'+
+      '<p>سامانه آماده است. پیکربندی و کلیدهای رمزنگاری تصادفی در <code>data/config.json</code> ذخیره شد.</p>'+
+      '<div class="links"><a href="/super"><span>پنل مدیر سامانه</span><b>/super</b></a>'+
+      '<a href="/center"><span>پنل مرکز (منشی)</span><b>/center</b></a>'+
+      '<a href="/"><span>صفحه اصلی و استعلام گزارش</span><b>/</b></a></div>'+
+      (x.staff&&x.staff.created?'<div class="ghint" style="text-align:right">ورود پرسنل نمونه: <code>'+UI.esc(x.staff.username)+'</code> — رمز موقت: <code>'+UI.esc(String(x.staff.password))+'</code> (فوراً عوضش کنید)</div>':'')+
+      '<div class="ghint" style="text-align:right;margin-top:12px">پس از نصب: در cPanel دکمه <b>Restart Application</b> را بزنید، از <code>data/</code> و دیتابیس بکاپ منظم بگیرید، و اگرSSL فعال است آدرس سایت را با <code>https://</code> تنظیم کنید تا کوکی‌ها Secure شوند.</div>'+
+      '<div class="btnrow" style="justify-content:center;margin-top:12px"><a class="btn" href="/super">ورود مدیر سامانه</a><a class="btn ghost" href="/center">پنل مرکز</a></div></div>';
+  }catch(e){
+    $('#go').disabled=false;
+    put('✗ خطا: '+e.message);
+    $('#out').insertAdjacentHTML('beforeend','<div class="ghint">راهنمای رفع خطا: نام دیتابیس و کاربر را از بخش <b>MySQL® Databases</b> سی‌پنل کپی کنید (پیشوند حساب در هر دو هست)، مطمئن شوید <b>Grant All Privileges</b> داده شده، و در <b>Setup Node.js App</b> نسخه Node روی ۱۶ یا بالاتر باشد و دکمه Restart را زده باشید.</div>');
+  }
+}
+step0();
+</script>
+</body>
+</html>

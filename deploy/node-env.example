@@ -1,0 +1,17 @@
+# در cPanel → Setup Node.js App → Environment Variables این مقادیر را وارد کنید.
+# (در صورت وجود data/config.json که ویزارد ساخته، اولویت با همان فایل است.)
+RAZI_ENV=production
+RAZI_DRIVER=mysql
+RAZI_DB_HOST=localhost
+RAZI_DB_PORT=3306
+RAZI_DB_USER=cpanel_razi
+RAZI_DB_NAME=cpanel_razi_db
+RAZI_DB_PREFIX=razi_
+# با openssl rand -hex 32 بسازید
+RAZI_SECRET=
+RAZI_REPORT_SECRET=
+RAZI_SECURE_COOKIES=1
+# فقط اگر اپ در زیرمسیر نصب شده است:
+# RAZI_BASE_PATH=/razi
+# فقط اگر خواستید داده بیرون از پوشه وب باشد:
+# RAZI_DATA_DIR=/home/USER/razi-data

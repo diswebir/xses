@@ -1,0 +1,75 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه رازی — پلتفرم آزمون‌های روان‌شناختی</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+body{background:linear-gradient(160deg,#0b1220,#12224a 60%,#0b1220);color:#e2e8f0;min-height:100vh}
+.wrap{width:min(1040px,100%);margin:0 auto;padding:40px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.top b{font-size:1.1rem}
+.top .sp{flex:1}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0 0 10px;line-height:1.4}
+.lead{color:#93c5fd;max-width:70ch;font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:28px}
+.c{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:18px;color:#fff}
+.c h3{margin:0 0 6px}
+.c p{margin:0 0 12px;color:#cbd5e1;font-size:.9rem}
+.c a{display:inline-flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:.9rem}
+.c.gh a{background:rgba(255,255,255,.12)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:26px}
+.f{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#cbd5e1}
+.f i{color:#38bdf8;font-style:normal}
+.vf{margin-top:34px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.22);border-radius:16px;padding:18px}
+.vf input{background:rgba(2,6,23,.5);border-color:rgba(148,163,184,.3);color:#fff}
+.out{margin-top:12px;font-size:.9rem}
+footer{margin-top:40px;color:#64748b;font-size:.82rem;display:flex;gap:14px;flex-wrap:wrap}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="mark">ر</div><div><b id="appname">سامانه رازی</b><div style="font-size:.75rem;color:#93c5fd">پلتفرم SaaS آزمون‌های روان‌شناختی</div></div><span class="sp"></span><span class="pill" id="h">…</span></div>
+  <h1>آزمون‌های استاندارد شخصیت، با اجرای امن و گزارش تحلیلی</h1>
+  <p class="lead">مدیریت چندمرکزی، بسته و سهمیه، صدور QR برای مراجع، اجرای تطبیقی آزمون پنج‌عاملی با بانک سوال هوشمند، پایش ضدتقلب و گزارش تفسیری چاپی.</p>
+  <div class="cards">
+    <div class="c"><h3>پنل مدیر سامانه</h3><p>مراکز، بسته‌ها، کاربران، بانک سوال، نظارت و گزارش‌گیری کل.</p><a href="/super">ورود مدیر ←</a></div>
+    <div class="c"><h3>پنل مرکز (منشی / روان‌شناس)</h3><p>ثبت مراجع، صدور QR، مانیتورینگ جلسه و مشاهده گزارش‌ها.</p><a href="/center">ورود مرکز ←</a></div>
+    <div class="c gh"><h3>شروع آزمون</h3><p>اگر QR را از مرکز دریافت کرده‌اید، آن را اسکن کنید یا کد ۲۲ رقمی را وارد نمایید.</p><a href="#" id="goExam">کد دعوت را وارد کنید</a></div>
+  </div>
+  <div class="feat">
+    <div class="f"><i>◈</i><span>انتخاب هوشمند سوال تا رسیدن به دقت خواسته (بانک ۵۰ آیتمی هر دامنه)</span></div>
+    <div class="f"><i>◈</i><span>ایزولاسیون کامل داده مراکز و سهمیه مراجع/آزمون</span></div>
+    <div class="f"><i>◈</i><span>تمام‌صفحه، پایش تب، زمان واکنش، سوال‌های سنجش دقت و دروغ‌سنج</span></div>
+    <div class="f"><i>◈</i><span>گزارش T-Score با بازه اطمینان، ۳۰ خرده‌مقیاس و تفسیر روایی</span></div>
+    <div class="f"><i>◈</i><span>کد اصالت گزارش برای استعلام عمومی</span></div>
+    <div class="f"><i>◈</i><span>نصب خودکار روی cPanel بدون SSH</span></div>
+  </div>
+  <div class="vf">
+    <h3>استعلام اصالت گزارش</h3>
+    <div class="row"><input id="rcode" placeholder="کد گزارش مثلاً R7K2M9QX" style="max-width:260px"><button class="btn" id="vbtn">بررسی</button></div>
+    <div class="out" id="vout"></div>
+  </div>
+  <footer><span>© سامانه رازی</span><span>نصب: <a style="color:#93c5fd" href="/install">ویزارد</a></span><span>این سامانه جایگزین ارزیابی بالینی متخصص نیست.</span></footer>
+</div>
+<script src="/assets/ui.js"></script>
+<script>
+(async()=>{ try{ const h=await UI.api('/api/health',{silent:true}); UI.setCsrf(null);
+  document.getElementById('h').innerHTML='وضعیت: <b>'+(h.db?'آنلاین':'قطعی دیتابیس')+'</b> · درایر: '+h.driver+(h.installed?'':' · <a href="/install">نصب نشده — نصب</a>');
+  if(h.app) document.getElementById('appname').textContent=h.app;
+}catch(e){ document.getElementById('h').textContent='متصل نیست'; } })();
+document.getElementById('goExam').onclick=async()=>{
+  const t=await UI.prompt('ورود با کد دعوت',[{key:'token',label:'کد دعوت (زیر QR یا در لینک)',ph:'مثلاً 4kQ2mZ…',hint:'کل لینک QR را هم می‌توانید جای‌کپی کنید'}]);
+  if(t&&t.token){ const m=/\/e\/([A-Za-z0-9]+)/.exec(t.token); location.href='/e/'+(m?m[1]:t.token.trim()); }
+};
+document.getElementById('vbtn').onclick=async()=>{
+  const c=document.getElementById('rcode').value.trim(); if(!c)return;
+  const out=document.getElementById('vout'); out.innerHTML='در حال بررسی…';
+  try{ const r=await UI.api('/api/public/verify?code='+encodeURIComponent(c));
+   out.innerHTML=r.valid?'<span class="tag ok">✓ معتبر</span> '+UI.esc(r.message)+' — مرکز '+UI.esc(r.center)+' · '+UI.esc(r.test||'')+' · صادره در '+r.issued_jalali || UI.jalali(String(r.issued_at||'').slice(0,10))
+    :'<span class="tag bad">✗ '+ (r.valid===false?'نامعتبر':'یافت نشد') +'</span> '+UI.esc(r.message);
+  }catch(e){ out.innerHTML='<span class="tag bad">'+UI.esc(e.message)+'</span>'; }
+};
+</script>
+</body>
+</html>
