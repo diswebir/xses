@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(package(-lock)?\.json|server\.js|AGENTS\.md)$">
+  Require all denied
+</FilesMatch>
