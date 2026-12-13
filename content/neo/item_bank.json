@@ -1,0 +1,2768 @@
+{
+  "test_key": "ipip_neo_300",
+  "title_fa": "آزمون شخصیت پنج‌عاملی IPIP-NEO (۳۰۰ سؤال)",
+  "source": "International Personality Item Pool (IPIP-NEO-300), public domain. Persian text: local translation, requires expert review before clinical use.",
+  "scale": [
+    {
+      "value": 1,
+      "label_fa": "خیلی نادرست"
+    },
+    {
+      "value": 2,
+      "label_fa": "تا حدی نادرست"
+    },
+    {
+      "value": 3,
+      "label_fa": "نه درست نه نادرست"
+    },
+    {
+      "value": 4,
+      "label_fa": "تا حدی درست"
+    },
+    {
+      "value": 5,
+      "label_fa": "خیلی درست"
+    }
+  ],
+  "domains": {
+    "N": "روان‌رنجوری",
+    "E": "برون‌گرایی",
+    "O": "گشودگی به تجربه",
+    "A": "توافق‌پذیری",
+    "C": "وظیفه‌شناسی"
+  },
+  "facets": {
+    "N1": "اضطراب",
+    "N2": "خشم",
+    "N3": "افسردگی",
+    "N4": "خودآگاهی اجتماعی",
+    "N5": "کنترل تکانه و پرخوری",
+    "N6": "آسیب‌پذیری در برابر فشار",
+    "E1": "دوستانه بودن",
+    "E2": "اجتماعی بودن",
+    "E3": "قاطعیت و رهبری",
+    "E4": "سطح فعالیت",
+    "E5": "هیجان‌طلبی",
+    "E6": "شادمانی",
+    "O1": "تخیل",
+    "O2": "علایق هنری",
+    "O3": "هیجان‌پذیری و خودآگاهی احساسی",
+    "O4": "ماجراجویی و تنوع‌طلبی",
+    "O5": "کنجکاوی فکری",
+    "O6": "گشودگی ارزشی",
+    "A1": "اعتماد",
+    "A2": "صداقت و اخلاق‌مداری",
+    "A3": "نوع‌دوستی",
+    "A4": "همکاری",
+    "A5": "فروتنی",
+    "A6": "همدلی",
+    "C1": "خودکارآمدی",
+    "C2": "نظم‌جویی",
+    "C3": "وظیفه‌مداری",
+    "C4": "تلاش برای موفقیت",
+    "C5": "خودانضباطی",
+    "C6": "احتیاط"
+  },
+  "items": [
+    {
+      "id": 1,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": 1,
+      "text_en": "Worry about things.",
+      "text_fa": "درباره‌ی چیزها نگران می‌شوم."
+    },
+    {
+      "id": 2,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": 1,
+      "text_en": "Fear for the worst.",
+      "text_fa": "می‌ترسم که بدترین اتفاق بیفتد."
+    },
+    {
+      "id": 3,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": 1,
+      "text_en": "Am afraid of many things.",
+      "text_fa": "از خیلی چیزها می‌ترسم."
+    },
+    {
+      "id": 4,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": 1,
+      "text_en": "Get stressed out easily.",
+      "text_fa": "زود استرس می‌گیرم."
+    },
+    {
+      "id": 5,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": 1,
+      "text_en": "Get caught up in my problems.",
+      "text_fa": "درگیر مشکلاتم می‌شوم و نمی‌توانم رهایشان کنم."
+    },
+    {
+      "id": 6,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": -1,
+      "text_en": "Am not easily bothered by things.",
+      "text_fa": "به‌راحتی از چیزها ناراحت نمی‌شوم."
+    },
+    {
+      "id": 7,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": -1,
+      "text_en": "Am relaxed most of the time.",
+      "text_fa": "بیشتر وقت‌ها آرام هستم."
+    },
+    {
+      "id": 8,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": -1,
+      "text_en": "Am not easily disturbed by events.",
+      "text_fa": "اتفاقات به‌راحتی آرامشم را به هم نمی‌ریزند."
+    },
+    {
+      "id": 9,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": -1,
+      "text_en": "Don't worry about things that have already happened.",
+      "text_fa": "درباره‌ی کارهایی که گذشته‌اند، نگران نمی‌شوم."
+    },
+    {
+      "id": 10,
+      "domain": "N",
+      "facet": "N1",
+      "facet_name": "Anxiety",
+      "key": -1,
+      "text_en": "Adapt easily to new situations.",
+      "text_fa": "به موقعیت‌های تازه به‌راحتی عادت می‌کنم."
+    },
+    {
+      "id": 11,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": 1,
+      "text_en": "Get angry easily.",
+      "text_fa": "زود عصبانی می‌شوم."
+    },
+    {
+      "id": 12,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": 1,
+      "text_en": "Get irritated easily.",
+      "text_fa": "زود کلافه می‌شوم."
+    },
+    {
+      "id": 13,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": 1,
+      "text_en": "Get upset easily.",
+      "text_fa": "زود ناراحت یا برافروخته می‌شوم."
+    },
+    {
+      "id": 14,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": 1,
+      "text_en": "Am often in a bad mood.",
+      "text_fa": "اغلب خلق بدی دارم."
+    },
+    {
+      "id": 15,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": 1,
+      "text_en": "Lose my temper.",
+      "text_fa": "اعصابم را از دست می‌دهم."
+    },
+    {
+      "id": 16,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": -1,
+      "text_en": "Rarely get irritated.",
+      "text_fa": "به‌ندرت کلافه می‌شوم."
+    },
+    {
+      "id": 17,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": -1,
+      "text_en": "Seldom get mad.",
+      "text_fa": "به‌ندرت خیلی عصبانی می‌شوم."
+    },
+    {
+      "id": 18,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": -1,
+      "text_en": "Am not easily annoyed.",
+      "text_fa": "به‌راحتی آزرده نمی‌شوم."
+    },
+    {
+      "id": 19,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": -1,
+      "text_en": "Keep my cool.",
+      "text_fa": "خونسردی خودم را حفظ می‌کنم."
+    },
+    {
+      "id": 20,
+      "domain": "N",
+      "facet": "N2",
+      "facet_name": "Anger",
+      "key": -1,
+      "text_en": "Rarely complain.",
+      "text_fa": "به‌ندرت شکایت می‌کنم."
+    },
+    {
+      "id": 21,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Often feel blue.",
+      "text_fa": "اغلب احساس غم یا دلتنگی می‌کنم."
+    },
+    {
+      "id": 22,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Dislike myself.",
+      "text_fa": "از خودم خوشم نمی‌آید."
+    },
+    {
+      "id": 23,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Am often down in the dumps.",
+      "text_fa": "اغلب افسرده و بی‌حال هستم."
+    },
+    {
+      "id": 24,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Have a low opinion of myself.",
+      "text_fa": "نظر خوبی درباره‌ی خودم ندارم."
+    },
+    {
+      "id": 25,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Have frequent mood swings.",
+      "text_fa": "خلقم زود و زیاد عوض می‌شود."
+    },
+    {
+      "id": 26,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Feel desperate.",
+      "text_fa": "احساس ناامیدی شدید می‌کنم."
+    },
+    {
+      "id": 27,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": 1,
+      "text_en": "Feel that my life lacks direction.",
+      "text_fa": "احساس می‌کنم زندگی‌ام هدف روشنی ندارد."
+    },
+    {
+      "id": 28,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": -1,
+      "text_en": "Seldom feel blue.",
+      "text_fa": "به‌ندرت احساس غم می‌کنم."
+    },
+    {
+      "id": 29,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": -1,
+      "text_en": "Feel comfortable with myself.",
+      "text_fa": "با خودم احساس راحتی می‌کنم."
+    },
+    {
+      "id": 30,
+      "domain": "N",
+      "facet": "N3",
+      "facet_name": "Depression",
+      "key": -1,
+      "text_en": "Am very pleased with myself.",
+      "text_fa": "از خودم خیلی راضی هستم."
+    },
+    {
+      "id": 31,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Am easily intimidated.",
+      "text_fa": "به‌راحتی می‌ترسم یا زیر فشار دیگران کم می‌آورم."
+    },
+    {
+      "id": 32,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Am afraid that I will do the wrong thing.",
+      "text_fa": "می‌ترسم کار اشتباهی انجام دهم."
+    },
+    {
+      "id": 33,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Find it difficult to approach others.",
+      "text_fa": "نزدیک شدن به دیگران برایم سخت است."
+    },
+    {
+      "id": 34,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Am afraid to draw attention to myself.",
+      "text_fa": "از اینکه توجه دیگران به من جلب شود، می‌ترسم."
+    },
+    {
+      "id": 35,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Only feel comfortable with friends.",
+      "text_fa": "فقط با دوستان نزدیکم احساس راحتی می‌کنم."
+    },
+    {
+      "id": 36,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": 1,
+      "text_en": "Stumble over my words.",
+      "text_fa": "هنگام حرف زدن، کلمات را گیر می‌اندازم."
+    },
+    {
+      "id": 37,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": -1,
+      "text_en": "Am not embarrassed easily.",
+      "text_fa": "به‌راحتی خجالت‌زده نمی‌شوم."
+    },
+    {
+      "id": 38,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": -1,
+      "text_en": "Am comfortable in unfamiliar situations.",
+      "text_fa": "در موقعیت‌های ناآشنا احساس راحتی می‌کنم."
+    },
+    {
+      "id": 39,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": -1,
+      "text_en": "Am not bothered by difficult social situations.",
+      "text_fa": "از موقعیت‌های سخت اجتماعی ناراحت نمی‌شوم."
+    },
+    {
+      "id": 40,
+      "domain": "N",
+      "facet": "N4",
+      "facet_name": "Self-Consciousness",
+      "key": -1,
+      "text_en": "Am able to stand up for myself.",
+      "text_fa": "می‌توانم از خودم دفاع کنم."
+    },
+    {
+      "id": 41,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": 1,
+      "text_en": "Often eat too much.",
+      "text_fa": "اغلب بیش از حد غذا می‌خورم."
+    },
+    {
+      "id": 42,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": 1,
+      "text_en": "Don't know why I do some of the things I do.",
+      "text_fa": "نمی‌دانم چرا بعضی کارها را انجام می‌دهم."
+    },
+    {
+      "id": 43,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": 1,
+      "text_en": "Do things I later regret.",
+      "text_fa": "کارهایی می‌کنم که بعداً پشیمان می‌شوم."
+    },
+    {
+      "id": 44,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": 1,
+      "text_en": "Go on binges.",
+      "text_fa": "گاهی به‌طور کنترل‌نشده زیاده‌روی می‌کنم."
+    },
+    {
+      "id": 45,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": 1,
+      "text_en": "Love to eat.",
+      "text_fa": "عاشق خوردن هستم."
+    },
+    {
+      "id": 46,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": -1,
+      "text_en": "Rarely overindulge.",
+      "text_fa": "به‌ندرت زیاده‌روی می‌کنم."
+    },
+    {
+      "id": 47,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": -1,
+      "text_en": "Easily resist temptations.",
+      "text_fa": "به‌راحتی وسوسه‌ها را کنار می‌زنم."
+    },
+    {
+      "id": 48,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": -1,
+      "text_en": "Am able to control my cravings.",
+      "text_fa": "می‌توانم میل‌های شدید خودم را کنترل کنم."
+    },
+    {
+      "id": 49,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": -1,
+      "text_en": "Never spend more than I can afford.",
+      "text_fa": "هرگز بیش از توانم خرج نمی‌کنم."
+    },
+    {
+      "id": 50,
+      "domain": "N",
+      "facet": "N5",
+      "facet_name": "Immoderation",
+      "key": -1,
+      "text_en": "Never splurge.",
+      "text_fa": "هرگز ولخرجی نمی‌کنم."
+    },
+    {
+      "id": 51,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": 1,
+      "text_en": "Panic easily.",
+      "text_fa": "زود دچار وحشت یا هول شدن می‌شوم."
+    },
+    {
+      "id": 52,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": 1,
+      "text_en": "Become overwhelmed by events.",
+      "text_fa": "از اتفاقات زیاد، زود کلافه و درمانده می‌شوم."
+    },
+    {
+      "id": 53,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": 1,
+      "text_en": "Feel that I'm unable to deal with things.",
+      "text_fa": "احساس می‌کنم از پس کارها برنمی‌آیم."
+    },
+    {
+      "id": 54,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": 1,
+      "text_en": "Can't make up my mind.",
+      "text_fa": "نمی‌توانم تصمیم قطعی بگیرم."
+    },
+    {
+      "id": 55,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": 1,
+      "text_en": "Get overwhelmed by emotions.",
+      "text_fa": "احساساتم خیلی قوی می‌شوند و کنترلشان سخت است."
+    },
+    {
+      "id": 56,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": -1,
+      "text_en": "Remain calm under pressure.",
+      "text_fa": "زیر فشار آرام می‌مانم."
+    },
+    {
+      "id": 57,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": -1,
+      "text_en": "Can handle complex problems.",
+      "text_fa": "از پس مشکلات پیچیده برمی‌آیم."
+    },
+    {
+      "id": 58,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": -1,
+      "text_en": "Know how to cope.",
+      "text_fa": "بلدم با سختی‌ها کنار بیایم."
+    },
+    {
+      "id": 59,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": -1,
+      "text_en": "Readily overcome setbacks.",
+      "text_fa": "به‌راحتی از شکست‌ها و ناکامی‌ها عبور می‌کنم."
+    },
+    {
+      "id": 60,
+      "domain": "N",
+      "facet": "N6",
+      "facet_name": "Vulnerability",
+      "key": -1,
+      "text_en": "Am calm even in tense situations.",
+      "text_fa": "حتی در موقعیت‌های پرتنش آرامم."
+    },
+    {
+      "id": 61,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": 1,
+      "text_en": "Make friends easily.",
+      "text_fa": "به‌راحتی دوست پیدا می‌کنم."
+    },
+    {
+      "id": 62,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": 1,
+      "text_en": "Warm up quickly to others.",
+      "text_fa": "زود با دیگران صمیمی می‌شوم."
+    },
+    {
+      "id": 63,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": 1,
+      "text_en": "Feel comfortable around people.",
+      "text_fa": "در جمع آدم‌ها احساس راحتی می‌کنم."
+    },
+    {
+      "id": 64,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": 1,
+      "text_en": "Act comfortably with others.",
+      "text_fa": "با دیگران راحت رفتار می‌کنم."
+    },
+    {
+      "id": 65,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": 1,
+      "text_en": "Cheer people up.",
+      "text_fa": "به دیگران روحیه می‌دهم."
+    },
+    {
+      "id": 66,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": -1,
+      "text_en": "Am hard to get to know.",
+      "text_fa": "شناخته شدنم برای دیگران سخت است."
+    },
+    {
+      "id": 67,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": -1,
+      "text_en": "Often feel uncomfortable around others.",
+      "text_fa": "اغلب در کنار دیگران احساس ناراحتی می‌کنم."
+    },
+    {
+      "id": 68,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": -1,
+      "text_en": "Avoid contacts with others.",
+      "text_fa": "از ارتباط با دیگران دوری می‌کنم."
+    },
+    {
+      "id": 69,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": -1,
+      "text_en": "Am not really interested in others.",
+      "text_fa": "واقعاً به دیگران علاقه‌ای ندارم."
+    },
+    {
+      "id": 70,
+      "domain": "E",
+      "facet": "E1",
+      "facet_name": "Friendliness",
+      "key": -1,
+      "text_en": "Keep others at a distance.",
+      "text_fa": "دیگران را از خودم دور نگه می‌دارم."
+    },
+    {
+      "id": 71,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": 1,
+      "text_en": "Love large parties.",
+      "text_fa": "مهمانی‌های بزرگ را دوست دارم."
+    },
+    {
+      "id": 72,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": 1,
+      "text_en": "Talk to a lot of different people at parties.",
+      "text_fa": "در مهمانی‌ها با آدم‌های زیادی حرف می‌زنم."
+    },
+    {
+      "id": 73,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": 1,
+      "text_en": "Enjoy being part of a group.",
+      "text_fa": "عضو یک گروه بودن را دوست دارم."
+    },
+    {
+      "id": 74,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": 1,
+      "text_en": "Involve others in what I am doing.",
+      "text_fa": "دیگران را در کارهایم شرکت می‌دهم."
+    },
+    {
+      "id": 75,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": 1,
+      "text_en": "Love surprise parties.",
+      "text_fa": "جشن‌های غافلگیرکننده را دوست دارم."
+    },
+    {
+      "id": 76,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": -1,
+      "text_en": "Prefer to be alone.",
+      "text_fa": "تنها بودن را ترجیح می‌دهم."
+    },
+    {
+      "id": 77,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": -1,
+      "text_en": "Want to be left alone.",
+      "text_fa": "دوست دارم مرا تنها بگذارند."
+    },
+    {
+      "id": 78,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": -1,
+      "text_en": "Don't like crowded events.",
+      "text_fa": "مراسم شلوغ را دوست ندارم."
+    },
+    {
+      "id": 79,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": -1,
+      "text_en": "Avoid crowds.",
+      "text_fa": "از جمعیت زیاد دوری می‌کنم."
+    },
+    {
+      "id": 80,
+      "domain": "E",
+      "facet": "E2",
+      "facet_name": "Gregariousness",
+      "key": -1,
+      "text_en": "Seek quiet.",
+      "text_fa": "دنبال آرامش و سکوت هستم."
+    },
+    {
+      "id": 81,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": 1,
+      "text_en": "Take charge.",
+      "text_fa": "مسئولیت را به عهده می‌گیرم."
+    },
+    {
+      "id": 82,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": 1,
+      "text_en": "Try to lead others.",
+      "text_fa": "سعی می‌کنم دیگران را هدایت کنم."
+    },
+    {
+      "id": 83,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": 1,
+      "text_en": "Can talk others into doing things.",
+      "text_fa": "می‌توانم دیگران را برای انجام کاری قانع کنم."
+    },
+    {
+      "id": 84,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": 1,
+      "text_en": "Seek to influence others.",
+      "text_fa": "دنبال تأثیرگذاری بر دیگران هستم."
+    },
+    {
+      "id": 85,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": 1,
+      "text_en": "Take control of things.",
+      "text_fa": "کنترل امور را در دست می‌گیرم."
+    },
+    {
+      "id": 86,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": -1,
+      "text_en": "Wait for others to lead the way.",
+      "text_fa": "منتظر می‌مانم دیگران راه را نشان دهند."
+    },
+    {
+      "id": 87,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": -1,
+      "text_en": "Keep in the background.",
+      "text_fa": "در پس‌زمینه می‌مانم."
+    },
+    {
+      "id": 88,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": -1,
+      "text_en": "Have little to say.",
+      "text_fa": "کم حرف می‌زنم."
+    },
+    {
+      "id": 89,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": -1,
+      "text_en": "Don't like to draw attention to myself.",
+      "text_fa": "دوست ندارم توجه‌ها به سمت من جلب شود."
+    },
+    {
+      "id": 90,
+      "domain": "E",
+      "facet": "E3",
+      "facet_name": "Assertiveness",
+      "key": -1,
+      "text_en": "Hold back my opinions.",
+      "text_fa": "نظرم را کمتر بیان می‌کنم."
+    },
+    {
+      "id": 91,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": 1,
+      "text_en": "Am always busy.",
+      "text_fa": "همیشه مشغولم."
+    },
+    {
+      "id": 92,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": 1,
+      "text_en": "Am always on the go.",
+      "text_fa": "همیشه در حال رفت‌وآمد و تحرک هستم."
+    },
+    {
+      "id": 93,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": 1,
+      "text_en": "Do a lot in my spare time.",
+      "text_fa": "در وقت آزادم کارهای زیادی انجام می‌دهم."
+    },
+    {
+      "id": 94,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": 1,
+      "text_en": "Can manage many things at the same time.",
+      "text_fa": "می‌توانم چند کار را همزمان انجام دهم."
+    },
+    {
+      "id": 95,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": 1,
+      "text_en": "React quickly.",
+      "text_fa": "سریع واکنش نشان می‌دهم."
+    },
+    {
+      "id": 96,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": -1,
+      "text_en": "Like to take it easy.",
+      "text_fa": "دوست دارم با آرامش و بی‌عجله باشم."
+    },
+    {
+      "id": 97,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": -1,
+      "text_en": "Like to take my time.",
+      "text_fa": "دوست دارم با خیال راحت کارها را انجام دهم."
+    },
+    {
+      "id": 98,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": -1,
+      "text_en": "Like a leisurely lifestyle.",
+      "text_fa": "سبک زندگی آرام و بی‌شتاب را دوست دارم."
+    },
+    {
+      "id": 99,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": -1,
+      "text_en": "Let things proceed at their own pace.",
+      "text_fa": "اجازه می‌دهم کارها با سرعت خودشان پیش بروند."
+    },
+    {
+      "id": 100,
+      "domain": "E",
+      "facet": "E4",
+      "facet_name": "Activity Level",
+      "key": -1,
+      "text_en": "React slowly.",
+      "text_fa": "کند واکنش نشان می‌دهم."
+    },
+    {
+      "id": 101,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Love excitement.",
+      "text_fa": "هیجان را دوست دارم."
+    },
+    {
+      "id": 102,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Seek adventure.",
+      "text_fa": "دنبال ماجراجویی هستم."
+    },
+    {
+      "id": 103,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Love action.",
+      "text_fa": "فعالیت‌های پرجنب‌وجوش را دوست دارم."
+    },
+    {
+      "id": 104,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Enjoy being part of a loud crowd.",
+      "text_fa": "عضو یک جمع پرسروصدا بودن را دوست دارم."
+    },
+    {
+      "id": 105,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Enjoy being reckless.",
+      "text_fa": "از کارهای بی‌پروا لذت می‌برم."
+    },
+    {
+      "id": 106,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Act wild and crazy.",
+      "text_fa": "دیوانه‌وار و بی‌قاعده رفتار می‌کنم."
+    },
+    {
+      "id": 107,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Willing to try anything once.",
+      "text_fa": "حاضرم یک‌بار هم که شده هر تجربه‌ای را امتحان کنم."
+    },
+    {
+      "id": 108,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": 1,
+      "text_en": "Seek danger.",
+      "text_fa": "به دنبال خطر می‌روم."
+    },
+    {
+      "id": 109,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": -1,
+      "text_en": "Would never go hang gliding or bungee jumping.",
+      "text_fa": "هرگز سراغ پرواز با چتر یا بانجی‌جامپینگ نمی‌روم."
+    },
+    {
+      "id": 110,
+      "domain": "E",
+      "facet": "E5",
+      "facet_name": "Excitement-Seeking",
+      "key": -1,
+      "text_en": "Dislike loud music.",
+      "text_fa": "موسیقی بلند را دوست ندارم."
+    },
+    {
+      "id": 111,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Radiate joy.",
+      "text_fa": "شادی از من ساطع می‌شود."
+    },
+    {
+      "id": 112,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Have a lot of fun.",
+      "text_fa": "خیلی خوش می‌گذرانم."
+    },
+    {
+      "id": 113,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Express childlike joy.",
+      "text_fa": "شادی کودکانه‌ام را آشکارا نشان می‌دهم."
+    },
+    {
+      "id": 114,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Laugh my way through life.",
+      "text_fa": "زندگی را با خنده پیش می‌برم."
+    },
+    {
+      "id": 115,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Love life.",
+      "text_fa": "زندگی را دوست دارم."
+    },
+    {
+      "id": 116,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Look at the bright side of life.",
+      "text_fa": "به جنبه‌ی روشن زندگی نگاه می‌کنم."
+    },
+    {
+      "id": 117,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Laugh aloud.",
+      "text_fa": "با صدای بلند می‌خندم."
+    },
+    {
+      "id": 118,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": 1,
+      "text_en": "Amuse my friends.",
+      "text_fa": "دوستانم را سرگرم می‌کنم."
+    },
+    {
+      "id": 119,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": -1,
+      "text_en": "Am not easily amused.",
+      "text_fa": "به‌راحتی سرگرم یا خوشحال نمی‌شوم."
+    },
+    {
+      "id": 120,
+      "domain": "E",
+      "facet": "E6",
+      "facet_name": "Cheerfulness",
+      "key": -1,
+      "text_en": "Seldom joke around.",
+      "text_fa": "به‌ندرت شوخی می‌کنم."
+    },
+    {
+      "id": 121,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Have a vivid imagination.",
+      "text_fa": "تخیل قوی‌ای دارم."
+    },
+    {
+      "id": 122,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Enjoy wild flights of fantasy.",
+      "text_fa": "از خیال‌پردازی‌های بی‌پایان لذت می‌برم."
+    },
+    {
+      "id": 123,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Love to daydream.",
+      "text_fa": "عاشق خیال‌بافی هستم."
+    },
+    {
+      "id": 124,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Like to get lost in thought.",
+      "text_fa": "دوست دارم در فکر فرو بروم."
+    },
+    {
+      "id": 125,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Indulge in my fantasies.",
+      "text_fa": "به خیال‌هایم میدان می‌دهم."
+    },
+    {
+      "id": 126,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": 1,
+      "text_en": "Spend time reflecting on things.",
+      "text_fa": "وقت زیادی را صرف فکر کردن درباره‌ی چیزها می‌کنم."
+    },
+    {
+      "id": 127,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": -1,
+      "text_en": "Seldom daydream.",
+      "text_fa": "به‌ندرت خیال‌بافی می‌کنم."
+    },
+    {
+      "id": 128,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": -1,
+      "text_en": "Do not have a good imagination.",
+      "text_fa": "تخیل خوبی ندارم."
+    },
+    {
+      "id": 129,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": -1,
+      "text_en": "Seldom get lost in thought.",
+      "text_fa": "به‌ندرت در فکر غرق می‌شوم."
+    },
+    {
+      "id": 130,
+      "domain": "O",
+      "facet": "O1",
+      "facet_name": "Imagination",
+      "key": -1,
+      "text_en": "Have difficulty imagining things.",
+      "text_fa": "تصور کردن چیزها برایم سخت است."
+    },
+    {
+      "id": 131,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": 1,
+      "text_en": "Believe in the importance of art.",
+      "text_fa": "به اهمیت هنر باور دارم."
+    },
+    {
+      "id": 132,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": 1,
+      "text_en": "Like music.",
+      "text_fa": "موسیقی را دوست دارم."
+    },
+    {
+      "id": 133,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": 1,
+      "text_en": "See beauty in things that others might not notice.",
+      "text_fa": "زیبایی‌هایی را می‌بینم که دیگران شاید نبینند."
+    },
+    {
+      "id": 134,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": 1,
+      "text_en": "Love flowers.",
+      "text_fa": "گل‌ها را دوست دارم."
+    },
+    {
+      "id": 135,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": 1,
+      "text_en": "Enjoy the beauty of nature.",
+      "text_fa": "از زیبایی طبیعت لذت می‌برم."
+    },
+    {
+      "id": 136,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": -1,
+      "text_en": "Do not like art.",
+      "text_fa": "هنر را دوست ندارم."
+    },
+    {
+      "id": 137,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": -1,
+      "text_en": "Do not like poetry.",
+      "text_fa": "شعر را دوست ندارم."
+    },
+    {
+      "id": 138,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": -1,
+      "text_en": "Do not enjoy going to art museums.",
+      "text_fa": "رفتن به موزه‌ی هنر برایم لذت‌بخش نیست."
+    },
+    {
+      "id": 139,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": -1,
+      "text_en": "Do not like concerts.",
+      "text_fa": "کنسرت را دوست ندارم."
+    },
+    {
+      "id": 140,
+      "domain": "O",
+      "facet": "O2",
+      "facet_name": "Artistic Interests",
+      "key": -1,
+      "text_en": "Do not enjoy watching dance performances.",
+      "text_fa": "تماشای رقص برایم لذت‌بخش نیست."
+    },
+    {
+      "id": 141,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": 1,
+      "text_en": "Experience my emotions intensely.",
+      "text_fa": "احساساتم را خیلی شدید تجربه می‌کنم."
+    },
+    {
+      "id": 142,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": 1,
+      "text_en": "Feel others' emotions.",
+      "text_fa": "احساسات دیگران را حس می‌کنم."
+    },
+    {
+      "id": 143,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": 1,
+      "text_en": "Am passionate about causes.",
+      "text_fa": "به آرمان‌ها و هدف‌هایم با شور زیاد پایبندم."
+    },
+    {
+      "id": 144,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": 1,
+      "text_en": "Enjoy examining myself and my life.",
+      "text_fa": "از بررسی خودم و زندگی‌ام لذت می‌برم."
+    },
+    {
+      "id": 145,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": 1,
+      "text_en": "Try to understand myself.",
+      "text_fa": "سعی می‌کنم خودم را بهتر بشناسم."
+    },
+    {
+      "id": 146,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": -1,
+      "text_en": "Seldom get emotional.",
+      "text_fa": "به‌ندرت احساساتی می‌شوم."
+    },
+    {
+      "id": 147,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": -1,
+      "text_en": "Am not easily affected by my emotions.",
+      "text_fa": "احساساتم به‌راحتی روی من اثر نمی‌گذارد."
+    },
+    {
+      "id": 148,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": -1,
+      "text_en": "Rarely notice my emotional reactions.",
+      "text_fa": "به‌ندرت واکنش‌های احساسی خودم را متوجه می‌شوم."
+    },
+    {
+      "id": 149,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": -1,
+      "text_en": "Experience very few emotional highs and lows.",
+      "text_fa": "اوج و فرود احساسی زیادی ندارم."
+    },
+    {
+      "id": 150,
+      "domain": "O",
+      "facet": "O3",
+      "facet_name": "Emotionality",
+      "key": -1,
+      "text_en": "Don't understand people who get emotional.",
+      "text_fa": "آدم‌های احساساتی را درک نمی‌کنم."
+    },
+    {
+      "id": 151,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": 1,
+      "text_en": "Prefer variety to routine.",
+      "text_fa": "تنوع را به تکرار ترجیح می‌دهم."
+    },
+    {
+      "id": 152,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": 1,
+      "text_en": "Like to visit new places.",
+      "text_fa": "دوست دارم به جاهای تازه بروم."
+    },
+    {
+      "id": 153,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": 1,
+      "text_en": "Interested in many things.",
+      "text_fa": "به چیزهای زیادی علاقه دارم."
+    },
+    {
+      "id": 154,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": 1,
+      "text_en": "Like to begin new things.",
+      "text_fa": "دوست دارم کارهای تازه را شروع کنم."
+    },
+    {
+      "id": 155,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Prefer to stick with things that I know.",
+      "text_fa": "ترجیح می‌دهم به چیزهای آشنا بچسبم."
+    },
+    {
+      "id": 156,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Dislike changes.",
+      "text_fa": "از تغییر خوشم نمی‌آید."
+    },
+    {
+      "id": 157,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Don't like the idea of change.",
+      "text_fa": "ایده‌ی تغییر را دوست ندارم."
+    },
+    {
+      "id": 158,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Am a creature of habit.",
+      "text_fa": "به عادت‌هایم وابسته هستم."
+    },
+    {
+      "id": 159,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Dislike new foods.",
+      "text_fa": "غذاهای تازه را دوست ندارم."
+    },
+    {
+      "id": 160,
+      "domain": "O",
+      "facet": "O4",
+      "facet_name": "Adventurousness",
+      "key": -1,
+      "text_en": "Am attached to conventional ways.",
+      "text_fa": "به روش‌های سنتی و معمول پایبندم."
+    },
+    {
+      "id": 161,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": 1,
+      "text_en": "Like to solve complex problems.",
+      "text_fa": "حل مسئله‌های پیچیده را دوست دارم."
+    },
+    {
+      "id": 162,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": 1,
+      "text_en": "Love to read challenging material.",
+      "text_fa": "خواندن مطالب چالش‌برانگیز را دوست دارم."
+    },
+    {
+      "id": 163,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": 1,
+      "text_en": "Have a rich vocabulary.",
+      "text_fa": "واژگان زیادی بلدم."
+    },
+    {
+      "id": 164,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": 1,
+      "text_en": "Can handle a lot of information.",
+      "text_fa": "از پس حجم زیادی از اطلاعات برمی‌آیم."
+    },
+    {
+      "id": 165,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": 1,
+      "text_en": "Enjoy thinking about things.",
+      "text_fa": "از فکر کردن درباره‌ی چیزها لذت می‌برم."
+    },
+    {
+      "id": 166,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": -1,
+      "text_en": "Am not interested in abstract ideas.",
+      "text_fa": "به ایده‌های انتزاعی علاقه‌ای ندارم."
+    },
+    {
+      "id": 167,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": -1,
+      "text_en": "Avoid philosophical discussions.",
+      "text_fa": "از بحث‌های فلسفی دوری می‌کنم."
+    },
+    {
+      "id": 168,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": -1,
+      "text_en": "Have difficulty understanding abstract ideas.",
+      "text_fa": "فهم ایده‌های انتزاعی برایم سخت است."
+    },
+    {
+      "id": 169,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": -1,
+      "text_en": "Am not interested in theoretical discussions.",
+      "text_fa": "به بحث‌های نظری علاقه‌ای ندارم."
+    },
+    {
+      "id": 170,
+      "domain": "O",
+      "facet": "O5",
+      "facet_name": "Intellect",
+      "key": -1,
+      "text_en": "Avoid difficult reading material.",
+      "text_fa": "از مطالب سخت خواندن دوری می‌کنم."
+    },
+    {
+      "id": 171,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": 1,
+      "text_en": "Tend to vote for liberal political candidates.",
+      "text_fa": "معمولاً به نامزدهای سیاسی با گرایش لیبرال رأی می‌دهم."
+    },
+    {
+      "id": 172,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": 1,
+      "text_en": "Believe that there is no absolute right or wrong.",
+      "text_fa": "باور دارم هیچ درست یا غلط مطلقی وجود ندارد."
+    },
+    {
+      "id": 173,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": 1,
+      "text_en": "Believe that criminals should receive help rather than punishment.",
+      "text_fa": "باور دارم به جای مجازات، مجرمان باید کمک شوند."
+    },
+    {
+      "id": 174,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Believe in one true religion.",
+      "text_fa": "به یک دین حقیقی باور دارم."
+    },
+    {
+      "id": 175,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Tend to vote for conservative political candidates.",
+      "text_fa": "معمولاً به نامزدهای سیاسی محافظه‌کار رأی می‌دهم."
+    },
+    {
+      "id": 176,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Believe that too much tax money goes to support artists.",
+      "text_fa": "باور دارم پول مالیات بیش از حد صرف حمایت از هنرمندان می‌شود."
+    },
+    {
+      "id": 177,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Believe laws should be strictly enforced.",
+      "text_fa": "باور دارم قوانین باید به‌شدت اجرا شوند."
+    },
+    {
+      "id": 178,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Believe that we coddle criminals too much.",
+      "text_fa": "باور دارم با مجرمان بیش از حد مدارا می‌کنیم."
+    },
+    {
+      "id": 179,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Believe that we should be tough on crime.",
+      "text_fa": "باور دارم باید با جرم سخت‌گیرانه برخورد کرد."
+    },
+    {
+      "id": 180,
+      "domain": "O",
+      "facet": "O6",
+      "facet_name": "Liberalism",
+      "key": -1,
+      "text_en": "Like to stand during the national anthem.",
+      "text_fa": "دوست دارم هنگام سرود ملی بایستم."
+    },
+    {
+      "id": 181,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Trust others.",
+      "text_fa": "به دیگران اعتماد دارم."
+    },
+    {
+      "id": 182,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Believe that others have good intentions.",
+      "text_fa": "باور دارم دیگران نیت خوب دارند."
+    },
+    {
+      "id": 183,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Trust what people say.",
+      "text_fa": "به حرف مردم اعتماد می‌کنم."
+    },
+    {
+      "id": 184,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Believe that people are basically moral.",
+      "text_fa": "باور دارم مردم در اصل اخلاق‌مدار هستند."
+    },
+    {
+      "id": 185,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Believe in human goodness.",
+      "text_fa": "به خوبی ذاتی انسان باور دارم."
+    },
+    {
+      "id": 186,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": 1,
+      "text_en": "Think that all will be well.",
+      "text_fa": "فکر می‌کنم همه‌چیز خوب پیش می‌رود."
+    },
+    {
+      "id": 187,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": -1,
+      "text_en": "Distrust people.",
+      "text_fa": "به مردم بی‌اعتمادم."
+    },
+    {
+      "id": 188,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": -1,
+      "text_en": "Suspect hidden motives in others.",
+      "text_fa": "به انگیزه‌های پنهان دیگران شک دارم."
+    },
+    {
+      "id": 189,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": -1,
+      "text_en": "Am wary of others.",
+      "text_fa": "نسبت به دیگران محتاط هستم."
+    },
+    {
+      "id": 190,
+      "domain": "A",
+      "facet": "A1",
+      "facet_name": "Trust",
+      "key": -1,
+      "text_en": "Believe that people are essentially evil.",
+      "text_fa": "باور دارم مردم در اصل بد هستند."
+    },
+    {
+      "id": 191,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": 1,
+      "text_en": "Would never cheat on my taxes.",
+      "text_fa": "هرگز در پرداخت مالیات تقلب نمی‌کنم."
+    },
+    {
+      "id": 192,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": 1,
+      "text_en": "Stick to the rules.",
+      "text_fa": "به قوانین پایبند می‌مانم."
+    },
+    {
+      "id": 193,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Use flattery to get ahead.",
+      "text_fa": "برای پیشرفت از تعریف و تملق استفاده می‌کنم."
+    },
+    {
+      "id": 194,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Use others for my own ends.",
+      "text_fa": "دیگران را برای هدف‌های خودم به کار می‌گیرم."
+    },
+    {
+      "id": 195,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Know how to get around the rules.",
+      "text_fa": "بلدم چطور از زیر قوانین در بروم."
+    },
+    {
+      "id": 196,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Cheat to get ahead.",
+      "text_fa": "برای پیشرفت تقلب می‌کنم."
+    },
+    {
+      "id": 197,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Put people under pressure.",
+      "text_fa": "دیگران را زیر فشار قرار می‌دهم."
+    },
+    {
+      "id": 198,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Pretend to be concerned for others.",
+      "text_fa": "وانمود می‌کنم به دیگران اهمیت می‌دهم."
+    },
+    {
+      "id": 199,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Take advantage of others.",
+      "text_fa": "از دیگران سوءاستفاده می‌کنم."
+    },
+    {
+      "id": 200,
+      "domain": "A",
+      "facet": "A2",
+      "facet_name": "Morality",
+      "key": -1,
+      "text_en": "Obstruct others' plans.",
+      "text_fa": "برنامه‌های دیگران را خراب می‌کنم."
+    },
+    {
+      "id": 201,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": 1,
+      "text_en": "Make people feel welcome.",
+      "text_fa": "به مردم احساس خوش‌آمد می‌دهم."
+    },
+    {
+      "id": 202,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": 1,
+      "text_en": "Anticipate the needs of others.",
+      "text_fa": "نیازهای دیگران را پیش‌بینی می‌کنم."
+    },
+    {
+      "id": 203,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": 1,
+      "text_en": "Love to help others.",
+      "text_fa": "دوست دارم به دیگران کمک کنم."
+    },
+    {
+      "id": 204,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": 1,
+      "text_en": "Am concerned about others.",
+      "text_fa": "به دیگران اهمیت می‌دهم."
+    },
+    {
+      "id": 205,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": 1,
+      "text_en": "Have a good word for everyone.",
+      "text_fa": "درباره‌ی همه حرف خوب می‌زنم."
+    },
+    {
+      "id": 206,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": -1,
+      "text_en": "Look down on others.",
+      "text_fa": "به دیگران از بالا نگاه می‌کنم."
+    },
+    {
+      "id": 207,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": -1,
+      "text_en": "Am indifferent to the feelings of others.",
+      "text_fa": "نسبت به احساس دیگران بی‌تفاوت هستم."
+    },
+    {
+      "id": 208,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": -1,
+      "text_en": "Make people feel uncomfortable.",
+      "text_fa": "باعث ناراحتی دیگران می‌شوم."
+    },
+    {
+      "id": 209,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": -1,
+      "text_en": "Turn my back on others.",
+      "text_fa": "به دیگران پشت می‌کنم."
+    },
+    {
+      "id": 210,
+      "domain": "A",
+      "facet": "A3",
+      "facet_name": "Altruism",
+      "key": -1,
+      "text_en": "Take no time for others.",
+      "text_fa": "برای دیگران وقت نمی‌گذارم."
+    },
+    {
+      "id": 211,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": 1,
+      "text_en": "Am easy to satisfy.",
+      "text_fa": "به‌راحتی راضی می‌شوم."
+    },
+    {
+      "id": 212,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": 1,
+      "text_en": "Can't stand confrontations.",
+      "text_fa": "درگیری و رو در رویی را تحمل نمی‌کنم."
+    },
+    {
+      "id": 213,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": 1,
+      "text_en": "Hate to seem pushy.",
+      "text_fa": "از اینکه زورگو به نظر برسم، بیزارم."
+    },
+    {
+      "id": 214,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Have a sharp tongue.",
+      "text_fa": "زبان تندی دارم."
+    },
+    {
+      "id": 215,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Contradict others.",
+      "text_fa": "با دیگران مخالفت می‌کنم."
+    },
+    {
+      "id": 216,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Love a good fight.",
+      "text_fa": "دعوا و مشاجره را دوست دارم."
+    },
+    {
+      "id": 217,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Yell at people.",
+      "text_fa": "سر مردم داد می‌زنم."
+    },
+    {
+      "id": 218,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Insult people.",
+      "text_fa": "به مردم توهین می‌کنم."
+    },
+    {
+      "id": 219,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Get back at others.",
+      "text_fa": "از دیگران انتقام می‌گیرم."
+    },
+    {
+      "id": 220,
+      "domain": "A",
+      "facet": "A4",
+      "facet_name": "Cooperation",
+      "key": -1,
+      "text_en": "Hold a grudge.",
+      "text_fa": "کینه به دل می‌گیرم."
+    },
+    {
+      "id": 221,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": 1,
+      "text_en": "Dislike being the center of attention.",
+      "text_fa": "از اینکه مرکز توجه باشم خوشم نمی‌آید."
+    },
+    {
+      "id": 222,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": 1,
+      "text_en": "Dislike talking about myself.",
+      "text_fa": "از حرف زدن درباره‌ی خودم خوشم نمی‌آید."
+    },
+    {
+      "id": 223,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": 1,
+      "text_en": "Consider myself an average person.",
+      "text_fa": "خودم را آدمی معمولی می‌دانم."
+    },
+    {
+      "id": 224,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": 1,
+      "text_en": "Seldom toot my own horn.",
+      "text_fa": "به‌ندرت از خودم تعریف می‌کنم."
+    },
+    {
+      "id": 225,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Believe that I am better than others.",
+      "text_fa": "باور دارم از دیگران بهترم."
+    },
+    {
+      "id": 226,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Think highly of myself.",
+      "text_fa": "خیلی به خودم اعتماد دارم و خودم را بالا می‌دانم."
+    },
+    {
+      "id": 227,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Have a high opinion of myself.",
+      "text_fa": "نظر خیلی بالایی درباره‌ی خودم دارم."
+    },
+    {
+      "id": 228,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Know the answers to many questions.",
+      "text_fa": "جواب خیلی از سوال‌ها را می‌دانم."
+    },
+    {
+      "id": 229,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Boast about my virtues.",
+      "text_fa": "از خوبی‌های خودم فخر می‌فروشم."
+    },
+    {
+      "id": 230,
+      "domain": "A",
+      "facet": "A5",
+      "facet_name": "Modesty",
+      "key": -1,
+      "text_en": "Make myself the center of attention.",
+      "text_fa": "خودم را مرکز توجه قرار می‌دهم."
+    },
+    {
+      "id": 231,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": 1,
+      "text_en": "Sympathize with the homeless.",
+      "text_fa": "با بی‌خانمان‌ها همدردی می‌کنم."
+    },
+    {
+      "id": 232,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": 1,
+      "text_en": "Feel sympathy for those who are worse off than myself.",
+      "text_fa": "برای کسانی که از من وضع بدتری دارند دلسوزی می‌کنم."
+    },
+    {
+      "id": 233,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": 1,
+      "text_en": "Value cooperation over competition.",
+      "text_fa": "همکاری را بیشتر از رقابت ارزش می‌دهم."
+    },
+    {
+      "id": 234,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": 1,
+      "text_en": "Suffer from others' sorrows.",
+      "text_fa": "از غم دیگران رنج می‌برم."
+    },
+    {
+      "id": 235,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Am not interested in other people's problems.",
+      "text_fa": "به مشکلات دیگران اهمیتی نمی‌دهم."
+    },
+    {
+      "id": 236,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Tend to dislike soft-hearted people.",
+      "text_fa": "معمولاً آدم‌های مهربان و نرم‌دل را دوست ندارم."
+    },
+    {
+      "id": 237,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Believe in an eye for an eye.",
+      "text_fa": "باور دارم باید عین همان را پس داد."
+    },
+    {
+      "id": 238,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Try not to think about the needy.",
+      "text_fa": "سعی می‌کنم به نیازمندان فکر نکنم."
+    },
+    {
+      "id": 239,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Believe people should fend for themselves.",
+      "text_fa": "باور دارم مردم باید خودشان روی پای خودشان بایستند."
+    },
+    {
+      "id": 240,
+      "domain": "A",
+      "facet": "A6",
+      "facet_name": "Sympathy",
+      "key": -1,
+      "text_en": "Can't stand weak people.",
+      "text_fa": "آدم‌های ضعیف را تحمل نمی‌کنم."
+    },
+    {
+      "id": 241,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Complete tasks successfully.",
+      "text_fa": "کارها را با موفقیت تمام می‌کنم."
+    },
+    {
+      "id": 242,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Excel in what I do.",
+      "text_fa": "در کارهایی که انجام می‌دهم خوب عمل می‌کنم."
+    },
+    {
+      "id": 243,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Handle tasks smoothly.",
+      "text_fa": "کارها را بی‌دردسر انجام می‌دهم."
+    },
+    {
+      "id": 244,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Am sure of my ground.",
+      "text_fa": "در کارهایم به توانایی‌ام اطمینان دارم."
+    },
+    {
+      "id": 245,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Come up with good solutions.",
+      "text_fa": "راه‌حل‌های خوبی پیدا می‌کنم."
+    },
+    {
+      "id": 246,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": 1,
+      "text_en": "Know how to get things done.",
+      "text_fa": "بلدم چطور کارها را به نتیجه برسانم."
+    },
+    {
+      "id": 247,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": -1,
+      "text_en": "Misjudge situations.",
+      "text_fa": "موقعیت‌ها را اشتباه ارزیابی می‌کنم."
+    },
+    {
+      "id": 248,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": -1,
+      "text_en": "Don't understand things.",
+      "text_fa": "چیزها را خوب نمی‌فهمم."
+    },
+    {
+      "id": 249,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": -1,
+      "text_en": "Have little to contribute.",
+      "text_fa": "سهم کمی در کارها دارم."
+    },
+    {
+      "id": 250,
+      "domain": "C",
+      "facet": "C1",
+      "facet_name": "Self-Efficacy",
+      "key": -1,
+      "text_en": "Don't see the consequences of things.",
+      "text_fa": "پیامدهای کارها را پیش‌بینی نمی‌کنم."
+    },
+    {
+      "id": 251,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": 1,
+      "text_en": "Like order.",
+      "text_fa": "نظم را دوست دارم."
+    },
+    {
+      "id": 252,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": 1,
+      "text_en": "Like to tidy up.",
+      "text_fa": "دوست دارم مرتب کنم."
+    },
+    {
+      "id": 253,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": 1,
+      "text_en": "Want everything to be \"just right.\"",
+      "text_fa": "دوست دارم همه‌چیز دقیقاً سر جای خودش باشد."
+    },
+    {
+      "id": 254,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": 1,
+      "text_en": "Love order and regularity.",
+      "text_fa": "عاشق نظم و برنامه‌ی منظم هستم."
+    },
+    {
+      "id": 255,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": 1,
+      "text_en": "Do things according to a plan.",
+      "text_fa": "کارها را طبق برنامه انجام می‌دهم."
+    },
+    {
+      "id": 256,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": -1,
+      "text_en": "Often forget to put things back in their proper place.",
+      "text_fa": "اغلب یادم می‌رود وسایل را سر جایشان بگذارم."
+    },
+    {
+      "id": 257,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": -1,
+      "text_en": "Leave a mess in my room.",
+      "text_fa": "اتاقم را به هم می‌ریزم."
+    },
+    {
+      "id": 258,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": -1,
+      "text_en": "Leave my belongings around.",
+      "text_fa": "وسایلم را هرجا رها می‌کنم."
+    },
+    {
+      "id": 259,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": -1,
+      "text_en": "Am not bothered by messy people.",
+      "text_fa": "از آدم‌های نامرتب ناراحت نمی‌شوم."
+    },
+    {
+      "id": 260,
+      "domain": "C",
+      "facet": "C2",
+      "facet_name": "Orderliness",
+      "key": -1,
+      "text_en": "Am not bothered by disorder.",
+      "text_fa": "از بی‌نظمی ناراحت نمی‌شوم."
+    },
+    {
+      "id": 261,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": 1,
+      "text_en": "Try to follow the rules.",
+      "text_fa": "سعی می‌کنم از قوانین پیروی کنم."
+    },
+    {
+      "id": 262,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": 1,
+      "text_en": "Keep my promises.",
+      "text_fa": "به قولم عمل می‌کنم."
+    },
+    {
+      "id": 263,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": 1,
+      "text_en": "Pay my bills on time.",
+      "text_fa": "قبوض و بدهی‌هایم را به‌موقع پرداخت می‌کنم."
+    },
+    {
+      "id": 264,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": 1,
+      "text_en": "Tell the truth.",
+      "text_fa": "راست می‌گویم."
+    },
+    {
+      "id": 265,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": 1,
+      "text_en": "Listen to my conscience.",
+      "text_fa": "به وجدانم گوش می‌دهم."
+    },
+    {
+      "id": 266,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": -1,
+      "text_en": "Break rules.",
+      "text_fa": "قوانین را زیر پا می‌گذارم."
+    },
+    {
+      "id": 267,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": -1,
+      "text_en": "Break my promises.",
+      "text_fa": "به قولم عمل نمی‌کنم."
+    },
+    {
+      "id": 268,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": -1,
+      "text_en": "Get others to do my duties.",
+      "text_fa": "وظایفم را به دیگران واگذار می‌کنم."
+    },
+    {
+      "id": 269,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": -1,
+      "text_en": "Do the opposite of what is asked.",
+      "text_fa": "برعکس آنچه خواسته می‌شود عمل می‌کنم."
+    },
+    {
+      "id": 270,
+      "domain": "C",
+      "facet": "C3",
+      "facet_name": "Dutifulness",
+      "key": -1,
+      "text_en": "Misrepresent the facts.",
+      "text_fa": "واقعیت‌ها را تحریف می‌کنم."
+    },
+    {
+      "id": 271,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Go straight for the goal.",
+      "text_fa": "مستقیم به سمت هدف می‌روم."
+    },
+    {
+      "id": 272,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Work hard.",
+      "text_fa": "سخت کار می‌کنم."
+    },
+    {
+      "id": 273,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Turn plans into actions.",
+      "text_fa": "برنامه‌ها را به عمل تبدیل می‌کنم."
+    },
+    {
+      "id": 274,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Plunge into tasks with all my heart.",
+      "text_fa": "با تمام وجود به کارها می‌پردازم."
+    },
+    {
+      "id": 275,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Do more than what's expected of me.",
+      "text_fa": "بیشتر از انتظار دیگران کار می‌کنم."
+    },
+    {
+      "id": 276,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Set high standards for myself and others.",
+      "text_fa": "برای خودم و دیگران معیارهای بالایی می‌گذارم."
+    },
+    {
+      "id": 277,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": 1,
+      "text_en": "Demand quality.",
+      "text_fa": "کیفیت را مطالبه می‌کنم."
+    },
+    {
+      "id": 278,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": -1,
+      "text_en": "Am not highly motivated to succeed.",
+      "text_fa": "انگیزه‌ی زیادی برای موفقیت ندارم."
+    },
+    {
+      "id": 279,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": -1,
+      "text_en": "Do just enough work to get by.",
+      "text_fa": "فقط به اندازه‌ای کار می‌کنم که کارم راه بیفتد."
+    },
+    {
+      "id": 280,
+      "domain": "C",
+      "facet": "C4",
+      "facet_name": "Achievement-Striving",
+      "key": -1,
+      "text_en": "Put little time and effort into my work.",
+      "text_fa": "وقت و تلاش کمی برای کارم می‌گذارم."
+    },
+    {
+      "id": 281,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": 1,
+      "text_en": "Get chores done right away.",
+      "text_fa": "کارهای خانه یا روزمره را فوراً انجام می‌دهم."
+    },
+    {
+      "id": 282,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": 1,
+      "text_en": "Am always prepared.",
+      "text_fa": "همیشه آماده هستم."
+    },
+    {
+      "id": 283,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": 1,
+      "text_en": "Start tasks right away.",
+      "text_fa": "کارها را فوراً شروع می‌کنم."
+    },
+    {
+      "id": 284,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": 1,
+      "text_en": "Get to work at once.",
+      "text_fa": "فوراً سر کار می‌روم یا شروع به کار می‌کنم."
+    },
+    {
+      "id": 285,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": 1,
+      "text_en": "Carry out my plans.",
+      "text_fa": "برنامه‌هایم را اجرا می‌کنم."
+    },
+    {
+      "id": 286,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": -1,
+      "text_en": "Find it difficult to get down to work.",
+      "text_fa": "شروع کار برایم سخت است."
+    },
+    {
+      "id": 287,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": -1,
+      "text_en": "Waste my time.",
+      "text_fa": "وقتم را هدر می‌دهم."
+    },
+    {
+      "id": 288,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": -1,
+      "text_en": "Need a push to get started.",
+      "text_fa": "برای شروع کار به هل دادن نیاز دارم."
+    },
+    {
+      "id": 289,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": -1,
+      "text_en": "Have difficulty starting tasks.",
+      "text_fa": "شروع کارها برایم دشوار است."
+    },
+    {
+      "id": 290,
+      "domain": "C",
+      "facet": "C5",
+      "facet_name": "Self-Discipline",
+      "key": -1,
+      "text_en": "Postpone decisions.",
+      "text_fa": "تصمیم‌گیری را به تعویق می‌اندازم."
+    },
+    {
+      "id": 291,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": 1,
+      "text_en": "Avoid mistakes.",
+      "text_fa": "از اشتباه کردن دوری می‌کنم."
+    },
+    {
+      "id": 292,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": 1,
+      "text_en": "Choose my words with care.",
+      "text_fa": "حرف‌هایم را با دقت انتخاب می‌کنم."
+    },
+    {
+      "id": 293,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": 1,
+      "text_en": "Stick to my chosen path.",
+      "text_fa": "به مسیری که انتخاب کرده‌ام پایبند می‌مانم."
+    },
+    {
+      "id": 294,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Jump into things without thinking.",
+      "text_fa": "بدون فکر وارد کارها می‌شوم."
+    },
+    {
+      "id": 295,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Make rash decisions.",
+      "text_fa": "تصمیم‌های عجولانه می‌گیرم."
+    },
+    {
+      "id": 296,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Like to act on a whim.",
+      "text_fa": "دوست دارم هوسی عمل کنم."
+    },
+    {
+      "id": 297,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Rush into things.",
+      "text_fa": "عجولانه وارد کارها می‌شوم."
+    },
+    {
+      "id": 298,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Do crazy things.",
+      "text_fa": "کارهای دیوانه‌وار انجام می‌دهم."
+    },
+    {
+      "id": 299,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Act without thinking.",
+      "text_fa": "بدون فکر عمل می‌کنم."
+    },
+    {
+      "id": 300,
+      "domain": "C",
+      "facet": "C6",
+      "facet_name": "Cautiousness",
+      "key": -1,
+      "text_en": "Often make last-minute plans.",
+      "text_fa": "اغلب در لحظه‌ی آخر برنامه‌ریزی می‌کنم."
+    }
+  ]
+}

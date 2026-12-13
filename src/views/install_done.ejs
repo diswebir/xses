@@ -1,0 +1,11 @@
+<%- include('_head', { title, user: null, csrf: null }) %>
+<section class="card">
+  <h1>نصب با موفقیت انجام شد</h1>
+  <ul>
+    <li>جداول دیتابیس ساخته شد و مدیر اصلی ثبت شد.</li>
+    <li>فایل <code>.env</code> و قفل نصب <code>install.lock</code> ایجاد شد. ویزارد دیگر در دسترس نیست.</li>
+    <li><strong>مهم:</strong> فایل <code>.env</code> را خصوصی نگه دارید؛ کلید <code>ENCRYPTION_KEY</code> داخل آن برای خواندن شماره تماس مراجعین لازم است و نباید گم شود.</li>
+  </ul>
+  <p><a class="btn" href="/login">ورود به سامانه</a></p>
+</section>
+<%- include('_foot') %>

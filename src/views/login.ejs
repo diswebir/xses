@@ -1,0 +1,12 @@
+<%- include('_head', { title, user: null, csrf: locals.csrf }) %>
+<section class="card narrow">
+  <h1>ورود به سامانه</h1>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <form method="post" action="/login" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>ایمیل <input type="email" name="email" required autocomplete="username" dir="ltr"></label>
+    <label>رمز عبور <input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+    <button class="btn">ورود</button>
+  </form>
+</section>
+<%- include('_foot') %>

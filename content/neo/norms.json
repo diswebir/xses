@@ -1,0 +1,6 @@
+{
+  "status": "pending",
+  "source_fa": "هنوز نرم معتبر بارگذاری نشده است. پس از افزودن نرم، گزارش صدک‌ها (Percentile) محاسبه می‌شود.",
+  "format": "scale_code -> { \"mean\": number, \"sd\": number } بر پایه‌ی میانگین آیتم‌ها (مقیاس ۱ تا ۵)",
+  "scales": {}
+}

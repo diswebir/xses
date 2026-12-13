@@ -1,0 +1,69 @@
+<%- include('_head', { title, user, csrf }) %>
+<h1>مدیریت سامانه</h1>
+<% if (flash) { %><p class="alert ok"><%= flash %></p><% } %>
+<div class="grid2">
+<section class="card">
+  <h2>ایجاد مرکز و مدیر آن</h2>
+  <form method="post" action="/admin/centers" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>نام مرکز <input name="name" required></label>
+    <label>تلفن <input name="phone" dir="ltr"></label>
+    <label>آدرس <input name="address"></label>
+    <label>نام مدیر مرکز <input name="owner_name" required></label>
+    <label>ایمیل مدیر مرکز <input type="email" name="owner_email" required dir="ltr"></label>
+    <label>رمز اولیه (حداقل ۱۰ کاراکتر) <input type="password" name="owner_password" minlength="10" required dir="ltr"></label>
+    <button class="btn">ایجاد مرکز</button>
+  </form>
+</section>
+<section class="card">
+  <h2>تعریف پلن (بسته)</h2>
+  <form method="post" action="/admin/plans" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>نام پلن <input name="name" required></label>
+    <label>قیمت (تومان) <input name="price" type="number" min="0" value="0" dir="ltr"></label>
+    <label>سقف تعداد مراجعین <input name="max_patients" type="number" min="1" value="50" dir="ltr" required></label>
+    <label>مدت اعتبار (روز) <input name="duration_days" type="number" min="1" value="30" dir="ltr" required></label>
+    <fieldset><legend>آزمون‌های مجاز</legend>
+      <% Object.keys(tests).forEach(k => { %><label class="check"><input type="checkbox" name="tests" value="<%= k %>" checked> <%= tests[k] %></label><% }) %>
+    </fieldset>
+    <button class="btn">ثبت پلن</button>
+  </form>
+</section>
+</div>
+<section class="card">
+  <h2>فعال‌سازی بسته برای مرکز (پرداخت دستی)</h2>
+  <form method="post" action="/admin/subscriptions" class="row">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>مرکز
+      <select name="center_id" required><% centers.forEach(c => { %><option value="<%= c.id %>"><%= c.name %></option><% }) %></select></label>
+    <label>پلن
+      <select name="plan_id" required><% plans.filter(p => p.active).forEach(p => { %><option value="<%= p.id %>"><%= p.name %> — <%= p.max_patients %> مراجعه / <%= p.duration_days %> روز</option><% }) %></select></label>
+    <label>شماره پیگیری پرداخت <input name="payment_ref" dir="ltr"></label>
+    <button class="btn">فعال‌سازی</button>
+  </form>
+</section>
+<section class="card">
+  <h2>مراکز</h2>
+  <table>
+    <thead><tr><th>مرکز</th><th>وضعیت</th><th>بسته‌ی فعال</th><th>مصرف</th><th>انقضا</th><th></th></tr></thead>
+    <tbody>
+    <% centers.forEach(c => { %>
+      <tr>
+        <td><%= c.name %></td>
+        <td><%= c.status === 'active' ? 'فعال' : 'تعلیق' %></td>
+        <td><%= c.plan_name || '—' %></td>
+        <td><%= c.sub_id ? `${c.patients_used}/${c.patients_quota}` : '—' %></td>
+        <td><%= c.ends_at ? new Date(c.ends_at).toLocaleDateString('fa-IR') : '—' %></td>
+        <td>
+          <form method="post" action="/admin/centers/<%= c.id %>/status" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <input type="hidden" name="status" value="<%= c.status === 'active' ? 'suspended' : 'active' %>">
+            <button class="link"><%= c.status === 'active' ? 'تعلیق' : 'فعال‌سازی' %></button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('_foot') %>

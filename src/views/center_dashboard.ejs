@@ -1,0 +1,31 @@
+<%- include('_head', { title, user, csrf }) %>
+<h1>داشبورد مرکز</h1>
+<% if (msg) { %><p class="alert ok"><%= msg %></p><% } %>
+<section class="card">
+  <h2>وضعیت بسته</h2>
+  <% if (sub) { %>
+    <p>مراجعین باقی‌مانده: <strong><%= sub.remaining %></strong> از <%= sub.patients_quota %> · اعتبار تا: <%= new Date(sub.ends_at).toLocaleDateString('fa-IR') %></p>
+    <% if (sub.remaining > 0 && ['secretary','center_owner'].includes(role)) { %><p><a class="btn" href="/c/assignments/new">ارجاع آزمون و ایجاد QR</a></p><% } %>
+  <% } else { %>
+    <p class="alert">این مرکز بسته‌ی فعال ندارد. برای فعال‌سازی با پشتیبانی تماس بگیرید.</p>
+  <% } %>
+</section>
+<section class="card">
+  <h2>آخرین ارجاع‌ها</h2>
+  <table>
+    <thead><tr><th>#</th><th>آزمون</th><th>مراجعه‌کننده</th><th>وضعیت</th><th>ایجاد</th><th></th></tr></thead>
+    <tbody>
+    <% assignments.forEach(a => { %>
+      <tr>
+        <td><%= a.id %></td>
+        <td><%= a.test_key %></td>
+        <td><%= a.first_name ? a.first_name + ' ' + a.last_name : '—' %></td>
+        <td><%= {pending:'منتظر اسکن', in_progress:'در حال آزمون', completed:'تکمیل شد', expired:'منقضی', cancelled:'لغو'}[a.status] %></td>
+        <td><%= new Date(a.created_at).toLocaleString('fa-IR') %></td>
+        <td><a href="/c/assignments/<%= a.id %>">جزئیات</a></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('_foot') %>

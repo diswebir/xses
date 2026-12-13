@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "instrument": "IPIP-NEO-300 (fa adaptation)",
+  "scale_min": 1,
+  "scale_max": 5,
+  "bands": { "low_upper": 2.5, "high_lower": 3.5 },
+  "adaptive": {
+    "initial_items_per_domain": 4,
+    "min_items_per_facet": 3,
+    "max_items_per_facet": 10,
+    "z": 1.96,
+    "max_total_items": 300
+  },
+  "validity": {
+    "straight_line_run": 15,
+    "fast_response_ms": 700,
+    "fast_response_max_share": 0.15,
+    "focus_loss_max": 5,
+    "acquiescence_mean": 4.0
+  },
+  "notes_fa": "حدود باندها موقت است و تا زمان دریافت نرم‌های معتبر فقط برای تفسیر نسبی استفاده می‌شود."
+}

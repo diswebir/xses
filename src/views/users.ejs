@@ -1,0 +1,36 @@
+<%- include('_head', { title, user, csrf }) %>
+<h1>کاربران مرکز</h1>
+<% if (msg) { %><p class="alert ok"><%= msg %></p><% } %>
+<div class="grid2">
+<section class="card">
+  <h2>افزودن کاربر</h2>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <form method="post" action="/c/users" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>نام و نام خانوادگی <input name="full_name" required></label>
+    <label>ایمیل <input type="email" name="email" required dir="ltr"></label>
+    <label>رمز اولیه (حداقل ۱۰ کاراکتر) <input type="password" name="password" minlength="10" required dir="ltr"></label>
+    <label>نقش
+      <select name="role">
+        <option value="secretary">منشی (ایجاد ارجاع و QR)</option>
+        <option value="clinician">روان‌شناس (مشاهده‌ی گزارش)</option>
+        <option value="center_owner">مدیر مرکز</option>
+      </select></label>
+    <button class="btn">ایجاد</button>
+  </form>
+</section>
+<section class="card">
+  <h2>لیست کاربران</h2>
+  <table>
+    <thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>آخرین ورود</th></tr></thead>
+    <tbody>
+    <% users.forEach(u => { %>
+      <tr><td><%= u.full_name %></td><td dir="ltr"><%= u.email %></td>
+        <td><%= {center_owner:'مدیر مرکز', secretary:'منشی', clinician:'روان‌شناس'}[u.role] %></td>
+        <td><%= u.last_login_at ? new Date(u.last_login_at).toLocaleString('fa-IR') : '—' %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+</div>
+<%- include('_foot') %>

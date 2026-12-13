@@ -1,0 +1,30 @@
+<%- include('_head', { title, user: null, csrf: null }) %>
+<section class="card">
+  <h1>ویزارد نصب</h1>
+  <p class="muted">این صفحه فقط یک‌بار اجرا می‌شود. کلید نصب را از فایل <code>storage/install-key.txt</code> در File Manager هاست بخوانید (نیازی به SSH نیست).</p>
+  <% if (errors && errors.length) { %><ul class="alert"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul><% } %>
+  <form method="post" action="/install" class="grid">
+    <fieldset><legend>۱. کلید نصب</legend>
+      <label>کلید نصب <input name="install_key" required dir="ltr" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>۲. اتصال به MySQL</legend>
+      <label>آدرس سرور (Host) <input name="db_host" value="<%= form.dbHost %>" required dir="ltr"></label>
+      <label>پورت <input name="db_port" value="<%= form.dbPort %>" required dir="ltr"></label>
+      <label>نام دیتابیس <input name="db_name" value="<%= form.dbName || '' %>" required dir="ltr"></label>
+      <label>نام کاربری MySQL <input name="db_user" value="<%= form.dbUser || '' %>" required dir="ltr"></label>
+      <label>رمز MySQL <input type="password" name="db_password" dir="ltr" autocomplete="off"></label>
+      <p class="muted">در cPanel → MySQL Databases دیتابیس و کاربر را بسازید و کاربر را به دیتابیس با تمام دسترسی‌ها متصل کنید.</p>
+    </fieldset>
+    <fieldset><legend>۳. تنظیمات سامانه</legend>
+      <label>آدرس عمومی سایت (مثلاً https://example.com) <input name="base_url" value="<%= form.baseUrl %>" required dir="ltr"></label>
+      <label>نام سامانه <input name="site_name" value="<%= form.siteName || '' %>"></label>
+    </fieldset>
+    <fieldset><legend>۴. مدیر اصلی سامانه</legend>
+      <label>نام و نام خانوادگی <input name="admin_name" value="<%= form.adminName || '' %>" required></label>
+      <label>ایمیل <input type="email" name="admin_email" value="<%= form.adminEmail || '' %>" required dir="ltr"></label>
+      <label>رمز (حداقل ۱۰ کاراکتر) <input type="password" name="admin_password" required minlength="10" dir="ltr" autocomplete="new-password"></label>
+    </fieldset>
+    <button class="btn wide">نصب و راه‌اندازی</button>
+  </form>
+</section>
+<%- include('_foot') %>

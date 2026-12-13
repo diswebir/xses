@@ -1,0 +1,18 @@
+<%- include('_head', { title, user, csrf }) %>
+<section class="card narrow">
+  <h1>ارجاع آزمون جدید</h1>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <% if (!sub) { %>
+    <p class="alert">بسته‌ی فعال ندارید.</p>
+  <% } else { %>
+  <form method="post" action="/c/assignments" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>آزمون
+      <select name="test_key" required><% available.forEach(t => { %><option value="<%= t.key %>"><%= t.title %></option><% }) %></select>
+    </label>
+    <p class="muted">با ساخت QR، یک مراجعه از سهمیه‌ی بسته کم می‌شود. لینک ۷۲ ساعت اعتبار دارد و فقط یک‌بار استفاده می‌شود.</p>
+    <button class="btn" <%= sub.remaining <= 0 ? 'disabled' : '' %>>ساخت QR</button>
+  </form>
+  <% } %>
+</section>
+<%- include('_foot') %>

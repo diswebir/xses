@@ -1,0 +1,31 @@
+<%- include('_head', { title, user: null, csrf: locals.csrf, bodyClass: 'patient' }) %>
+<section class="card">
+  <h1>ثبت‌نام قبل از آزمون</h1>
+  <p><strong><%= test %></strong></p>
+  <p class="muted">این آزمون حدود ۳۰ تا ۴۵ دقیقه طول می‌کشد. با یک بار پاسخ دادن به هر سؤال، آن را انتخاب کنید. پاسخ‌ها را نمی‌توان به عقب برگرداند و بهتر است در محیط آرام و بدون عجله انجام شود.</p>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <form method="post" action="/t/<%= token %>/register" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="grid2">
+      <label>نام <input name="first_name" required maxlength="100" value="<%= form.first_name || '' %>"></label>
+      <label>نام خانوادگی <input name="last_name" required maxlength="100" value="<%= form.last_name || '' %>"></label>
+      <label>سال تولد (میلادی) <input name="birth_year" type="number" required min="1900" max="2025" dir="ltr" value="<%= form.birth_year || '' %>"></label>
+      <label>جنسیت
+        <select name="gender">
+          <option value="unspecified">ترجیح می‌دهم نگویم</option>
+          <option value="female">زن</option>
+          <option value="male">مرد</option>
+          <option value="other">سایر</option>
+        </select></label>
+      <label>تحصیلات <input name="education" maxlength="100" value="<%= form.education || '' %>"></label>
+      <label>شماره تماس (اختیاری) <input name="phone" type="tel" maxlength="20" dir="ltr" value="<%= form.phone || '' %>"></label>
+    </div>
+    <section class="consent">
+      <h2>رضایت‌نامه (نسخه <%= consentVersion %>)</h2>
+      <p>داده‌های شما (نام، سال تولد، پاسخ‌های آزمون و گزارش) تنها برای ارزیابی توسط مرکز مربوط استفاده می‌شود و با دیگر مراکز به اشتراک گذاشته نمی‌شود. تفسیر نتیجه توسط روان‌شناس انجام می‌شود و این آزمون جایگزین تشخیص تخصصی نیست.</p>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required> با پردازش اطلاعات خود برای این آزمون موافقم.</label>
+    </section>
+    <button class="btn wide">ثبت‌نام و شروع آزمون</button>
+  </form>
+</section>
+<%- include('_foot') %>

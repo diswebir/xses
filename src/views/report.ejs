@@ -1,0 +1,55 @@
+<%- include('_head', { title, user, csrf, bodyClass: 'report', guard: true }) %>
+<div class="no-print actions">
+  <button type="button" class="btn" data-action="print">چاپ / ذخیره PDF</button>
+  <% if (!locked && ['center_owner','clinician'].includes(user.role)) { %>
+  <form method="post" action="/c/reports/<%= a.id %>/lock" class="inline" data-confirm="پس از تأیید، گزارش قفل می‌شود. ادامه می‌دهید؟">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn secondary">تأیید نهایی و قفل گزارش</button></form>
+  <% } else if (locked) { %><span class="badge">گزارش تأیید و قفل شده است</span><% } %>
+</div>
+<section class="card report-head">
+  <h1><%= data.title_fa %></h1>
+  <p>شماره ارجاع: <%= a.id %> · تاریخ تکمیل: <%= new Date(data.completed_at).toLocaleString('fa-IR') %></p>
+  <% if (data.patient) { %><p>مراجعه‌کننده: <strong><%= data.patient.name %></strong><%= data.patient.age ? ' · سن: ' + data.patient.age : '' %></p><% } %>
+  <p>تعداد سؤال‌های پاسخ‌داده‌شده: <strong><%= data.items_answered %></strong> از ۳۰۰</p>
+  <% if (data.norms_note_fa) { %><p class="alert"><%= data.norms_note_fa %></p><% } %>
+</section>
+
+<section class="card">
+  <h2>وضعیت اعتبار پاسخ‌ها</h2>
+  <p>سطح اعتبار: <strong><%= {valid:'معتبر', review:'نیاز به بازبینی', unreliable:'نامعتبر (با احتیاط تفسیر شود)'}[data.validity.level] %></strong></p>
+  <% if (data.validity.flags.length) { %>
+    <ul><% data.validity.flags.forEach(f => { %><li><%= f.detail_fa %></li><% }) %></ul>
+  <% } else { %><p class="muted">هیچ نشانه‌ی غیرعادی ثبت نشده است.</p><% } %>
+</section>
+
+<section class="card">
+  <h2>نمرات پنج‌عامل</h2>
+  <% data.domains.forEach(d => { %>
+    <div class="domain">
+      <div class="dhead"><strong><%= d.name %> (<%= d.code %>)</strong>
+        <span><%= d.score_0_100 === null ? '—' : d.score_0_100 + ' / ۱۰۰' %><%= d.percentile !== null ? ' · صدک ' + d.percentile : '' %></span></div>
+      <div class="bar"><div style="width: <%= d.score_0_100 || 0 %>%"></div></div>
+      <p><%= d.narrative_fa || 'داده‌ی کافی برای تفسیر وجود ندارد.' %></p>
+      <table class="facets">
+        <thead><tr><th>بُعد</th><th>امتیاز (۱۰۰)</th><th>تعداد سؤال</th><th>کیفیت</th></tr></thead>
+        <tbody>
+        <% d.facets.forEach(f => { %>
+          <tr>
+            <td><%= f.name %> <small>(<%= f.code %>)</small><br><small class="muted"><%= f.narrative_fa || '' %></small></td>
+            <td><%= f.score_0_100 === null ? '—' : f.score_0_100 %></td>
+            <td><%= f.n %></td>
+            <td><small><%= f.quality_fa %></small></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% }) %>
+</section>
+
+<section class="card">
+  <h2>پیشنهادهای تفسیری</h2>
+  <ul><% data.recommendations_fa.forEach(r => { %><li><%= r %></li><% }) %></ul>
+</section>
+<section class="card disclaimer"><h2>سلب مسئولیت</h2><p><%= data.disclaimer_fa %></p></section>
+<%- include('_foot', { guard: true }) %>

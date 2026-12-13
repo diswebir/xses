@@ -1,0 +1,21 @@
+<%- include('_head', { title, user, csrf }) %>
+<h1>مراجعین مرکز</h1>
+<section class="card">
+  <table>
+    <thead><tr><th>نام</th><th>سال تولد</th><th>جنسیت</th><th>آخرین آزمون</th><th>ثبت‌نام</th><th></th></tr></thead>
+    <tbody>
+    <% patients.forEach(p => { %>
+      <tr>
+        <td><%= p.first_name %> <%= p.last_name %></td>
+        <td><%= p.birth_year || '—' %></td>
+        <td><%= {female:'زن', male:'مرد', other:'سایر', unspecified:'—'}[p.gender] %></td>
+        <td><%= p.completed_at || p.last_completed_at ? new Date(p.last_completed_at || p.completed_at).toLocaleDateString('fa-IR') : 'در انتظار' %></td>
+        <td><%= new Date(p.created_at).toLocaleDateString('fa-IR') %></td>
+        <td><% if (p.last_assignment_id) { %><a href="/c/assignments/<%= p.last_assignment_id %>">جزئیات</a><% } %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <% if (!patients.length) { %><p class="muted">هنوز مراجعه‌کننده‌ای ثبت نشده است.</p><% } %>
+</section>
+<%- include('_foot') %>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title><%= title %> · <%= typeof siteName !== 'undefined' ? siteName : '' %></title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>" <%- typeof bodyAttrs !== 'undefined' ? bodyAttrs : '' %>>
+<header class="topbar">
+  <div class="brand"><a href="/"><%= typeof siteName !== 'undefined' ? siteName : '' %></a></div>
+  <% if (typeof user !== 'undefined' && user) { %>
+  <nav>
+    <% if (user.role === 'super_admin') { %><a href="/admin">مدیریت سامانه</a><% } %>
+    <% if (user.role !== 'super_admin') { %>
+      <a href="/c">داشبورد</a>
+      <a href="/c/assignments/new">ارجاع آزمون</a>
+      <a href="/c/patients">مراجعین</a>
+      <% if (user.role === 'center_owner') { %><a href="/c/users">کاربران</a><% } %>
+    <% } %>
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">خروج</button></form>
+  </nav>
+  <% } %>
+</header>
+<main class="container">

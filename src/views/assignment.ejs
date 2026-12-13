@@ -1,0 +1,26 @@
+<%- include('_head', { title, user, csrf }) %>
+<h1>ارجاع #<%= a.id %></h1>
+<% if (isNew) { %><p class="alert ok">QR ساخته شد. آن را به مراجعه‌کننده نشان دهید.</p><% } %>
+<div class="grid2">
+<section class="card center">
+  <h2>کد QR برای مراجعه‌کننده</h2>
+  <% if (qr) { %>
+    <img src="<%= qr %>" alt="QR" class="qr" width="260" height="260">
+    <p class="muted dir-ltr"><%= link %></p>
+    <p class="muted">پس از اسکن، مراجعه‌کننده ثبت‌نام می‌کند و آزمون را شروع می‌کند.</p>
+  <% } else { %><p class="muted">لینک این ارجاع دیگر قابل نمایش نیست.</p><% } %>
+</section>
+<section class="card">
+  <h2>اطلاعات</h2>
+  <ul class="plain">
+    <li>آزمون: <strong><%= testTitle %></strong></li>
+    <li>وضعیت: <strong><%= {pending:'منتظر اسکن QR', in_progress:'در حال انجام', completed:'تکمیل شده', expired:'منقضی شده', cancelled:'لغو شده'}[a.status] %></strong></li>
+    <li>انقضای لینک: <%= new Date(a.expires_at).toLocaleString('fa-IR') %></li>
+    <% if (a.first_name) { %><li>مراجعه‌کننده: <%= a.first_name %> <%= a.last_name %></li><% } %>
+    <% if (a.completed_at) { %><li>پایان: <%= new Date(a.completed_at).toLocaleString('fa-IR') %></li><% } %>
+  </ul>
+  <% if (canSeeReport && hasReport) { %><p><a class="btn" href="/c/reports/<%= a.id %>">مشاهده‌ی گزارش</a></p>
+  <% } else if (hasReport) { %><p class="muted">نتیجه‌ی آزمون فقط برای روان‌شناس و مدیر مرکز قابل مشاهده است.</p><% } %>
+</section>
+</div>
+<%- include('_foot') %>

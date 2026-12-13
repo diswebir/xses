@@ -1,0 +1,14 @@
+<%- include('_head', { title, user: null, csrf: locals.csrf, bodyClass: 'patient test', bodyAttrs: `data-event-url="/t/${token}/event"`, guard: true }) %>
+<section class="card test">
+  <p class="muted">سؤال <%= answered + 1 %> · پاسخ‌ها را با دقت ولی بدون عجله انتخاب کنید.</p>
+  <h1 class="question"><%= item.text_fa %></h1>
+  <form method="post" action="/t/<%= token %>/answer" class="scale" id="answer-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="item_id" value="<%= item.id %>">
+    <% scale.forEach(s => { %>
+      <button class="choice" name="response" value="<%= s.value %>"><span class="num"><%= s.value %></span> <%= s.label_fa %></button>
+    <% }) %>
+  </form>
+  <p class="muted small">پس از انتخاب هر گزینه، پاسخ ثبت شده و سؤال بعدی نمایش داده می‌شود. امکان بازگشت به سؤال قبلی وجود ندارد.</p>
+</section>
+<%- include('_foot', { guard: true }) %>
