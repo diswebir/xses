@@ -285,6 +285,50 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.strictEqual(unknown.status, 404);
   });
 
+  await t.test('آزمون یک‌طرفه است: ترتیب اجباری و پاسخ قبلی قابل تغییر نیست', async () => {
+    // ساخت کارت و شروع جلسه تازه
+    const np = await centerAgent.get('/center/tokens/new');
+    await centerAgent.post('/center/tokens').type('form').send({ _csrf: csrfOf(np.text), client_name: 'یک‌طرفه', ttl_hours: '2' });
+    const tok = await db.get().get("SELECT public_code FROM tokens WHERE status = 'open' ORDER BY id DESC LIMIT 1");
+    const g = request.agent(app);
+    const tp = await g.get('/t/' + tok.public_code);
+    const reg = await g.post('/t/' + tok.public_code + '/start').type('form').send({
+      _csrf: csrfOf(tp.text), given: 'علی', family: 'آزمون', mobile: '09123334444', gender: 'male', consent: 'on',
+    });
+    assert.strictEqual(reg.status, 302);
+    const uuid = reg.headers.location.split('/').pop();
+
+    const d1 = JSON.parse((await g.get('/exam/' + uuid + '/data')).text).data;
+    const q1 = d1.question.id;
+
+    // پاسخ صحیح اول
+    const a1 = await g.post('/exam/' + uuid + '/answer').send({ question_id: q1, value: 2, reaction_ms: 800 });
+    assert.strictEqual(a1.status, 200);
+
+    const d2 = JSON.parse((await g.get('/exam/' + uuid + '/data')).text).data;
+    const q2 = d2.question.id;
+
+    // تغییر پاسخ قبلی ممنوع
+    const change = await g.post('/exam/' + uuid + '/answer').send({ question_id: q1, value: 4, reaction_ms: 300 });
+    assert.strictEqual(change.status, 409);
+    assert.strictEqual(JSON.parse(change.text).error.code, 'ANSWER_LOCKED');
+
+    // پرش به سوال دیگر ممنوع
+    const far = await db.get().all('SELECT id FROM questions ORDER BY id LIMIT 6');
+    const skip = far.map((x) => x.id).find((id) => id !== q1 && id !== q2);
+    const skipRes = await g.post('/exam/' + uuid + '/answer').send({ question_id: skip, value: 2, reaction_ms: 800 });
+    assert.strictEqual(skipRes.status, 409);
+    assert.strictEqual(JSON.parse(skipRes.text).error.code, 'ORDER');
+
+    // پاسخ درست بعدی مجاز
+    const a2 = await g.post('/exam/' + uuid + '/answer').send({ question_id: q2, value: 2, reaction_ms: 900 });
+    assert.strictEqual(a2.status, 200);
+
+    // تکرار همان درخواست (قطعی شبکه) مجاز و بی‌اثر
+    const replay = await g.post('/exam/' + uuid + '/answer').send({ question_id: q2, value: 2, reaction_ms: 1100 });
+    assert.strictEqual(replay.status, 200);
+  });
+
   await t.test('چرخه سهمیه: ساخت، لغو و انقضای کارت', async () => {
     const before = await db.get().get('SELECT clients_used FROM licenses LIMIT 1');
     const base = Number(before.clients_used);

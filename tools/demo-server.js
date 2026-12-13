@@ -150,7 +150,7 @@ async function boot() {
   const port = Number(process.env.PORT || 3000);
   app.listen(port, '0.0.0.0', () => {
     console.log(`[demo] روان‌سنج روی http://0.0.0.0:${port} اجرا شد`);
-    console.log('[demo] admin/Admin12345 | aramesh/Center12345 | mehr/Center12345');
+    console.log('[demo] admin/Admin12345 | aramesh/Center12345 | mehr/Center12345 | pars/Center12345');
     console.log('[demo] لینک آزمون: /t/OPENTOKEN1');
   });
 }

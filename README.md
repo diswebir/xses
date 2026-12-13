@@ -56,7 +56,7 @@
 ```bash
 npm install
 npm install --no-save lite4mariadb supertest   # فقط برای تست
-npm test                                       # ۴۰ تست
+npm test                                       # ۵۳ تست
 node tools/demo-server.js                      # http://localhost:3000 با داده نمونه
 ```
 

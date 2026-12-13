@@ -245,23 +245,36 @@ async function submitAnswer({ sessionId, guest, questionId, value, reactionMs, p
      FROM responses r JOIN questions q ON q.id = r.question_id WHERE r.session_id = ? ORDER BY r.position`,
     [session.id]
   );
-  const inPlan = (planObj.plan || []).some((p) => p.question_id === Number(questionId));
   const already = responses.some((r) => r.question_id === Number(questionId));
-  if (!inPlan && !already) {
-    // سوال تطبیقی ممکن است خارج از plan اولیه باشد ولی باید در ترتیب پاسخ‌ها باشد
-    // در این حالت فقط اگر سوال «بعدی» محاسبه‌شده باشد مجاز است
+
+  if (already) {
+    // پاسخ تکراری فقط برای «آخرین سوال پاسخ‌داده‌شده» مجاز است (تکرار درخواست پس از قطع شبکه).
+    // پاسخ سوالات قبلی قابل تغییر نیست تا آزمون یک‌طرفه بماند.
+    const last = responses[responses.length - 1];
+    if (!last || last.question_id !== Number(questionId)) {
+      throw new ConflictError('پاسخ این سوال قبلاً ثبت شده و قابل تغییر نیست.', 'ANSWER_LOCKED');
+    }
+  } else {
+    // هر پاسخ جدید باید دقیقاً «سوال بعدی» موتور تطبیقی باشد (ترتیب و طرح اجباری است)
     const expected = engine.nextItem({ plan: planObj.plan, responses });
     if (!expected || expected.question_id !== Number(questionId)) {
       throw new ConflictError('ترتیب سوالات معتبر نیست.', 'ORDER');
     }
   }
-  const position = responses.length + 1;
+  const position = already ? responses[responses.length - 1].position : responses.length + 1;
   if (already) {
-    // پاسخ تکراری (رفرش): به‌روزرسانی
-    await db.get().run(
-      'UPDATE responses SET value = ?, reaction_ms = ?, answered_at = ? WHERE session_id = ? AND question_id = ?',
-      [v, reactionMs || null, now, session.id, q.id]
-    );
+    // تکرار درخواست (قطعی شبکه): همان مقدار دوباره ارسال می‌شود.
+    // مقدار پاسخ هرگز تغییر نمی‌کند تا آزمون یک‌طرفه بماند.
+    const last = responses[responses.length - 1];
+    if (Number(last.value) !== Number(v)) {
+      throw new ConflictError('پاسخ این سوال قبلاً ثبت شده و قابل تغییر نیست.', 'ANSWER_LOCKED');
+    }
+    await db.get().run('UPDATE responses SET reaction_ms = COALESCE(reaction_ms, ?), answered_at = ? WHERE session_id = ? AND question_id = ?', [
+      reactionMs || null,
+      now,
+      session.id,
+      q.id,
+    ]);
   } else {
     await db.get().run(
       `INSERT INTO responses (session_id, question_id, position, value, reaction_ms, presented_at, answered_at)

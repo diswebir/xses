@@ -139,6 +139,21 @@ test('تعداد صفحات EJS با انتظار هم‌خوان است', () =>
   assert.ok(n >= 30, `تعداد صفحات: ${n}`);
 });
 
+test('قواعد ضدتقلب سمت سرور و کلاینت حفظ شده‌اند', () => {
+  const session = fs.readFileSync(path.join(__dirname, '..', 'src/services/exam/session.js'), 'utf8');
+  assert.match(session, /ANSWER_LOCKED/, 'قفل تغییر پاسخ باید وجود داشته باشد');
+  assert.match(session, /'ORDER'/, 'اجبار ترتیب باید وجود داشته باشد');
+  assert.match(session, /engine\.nextItem\(/, 'اعتبارسنجی پاسخ جدید با nextItem');
+  const start = session.indexOf('async function getQuestionView');
+  const view = session.slice(start, start + 400);
+  assert.ok(!/facet_code|domain_code|reverse|validity_type/.test(view), 'getQuestionView نباید فراداده برگرداند');
+
+  const js = fs.readFileSync(path.join(__dirname, '..', 'public/js/exam.js'), 'utf8');
+  for (const ev of ['contextmenu', 'copy', 'paste', 'visibilitychange', 'blur']) {
+    assert.ok(js.includes(ev), 'رخداد ضدتقلب گم شده: ' + ev);
+  }
+});
+
 test('هیچ قالب EJS خام (بدون layout) در views اصلی وجود ندارد', () => {
   // همه صفحات باید از یکی از layoutها استفاده کنند یا partial باشند
   const layouts = ['layout.ejs', 'public-layout.ejs', 'exam-layout.ejs', 'install/layout.ejs'];

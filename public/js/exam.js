@@ -134,6 +134,7 @@
   }
 
   async function loadNext() {
+    submitting = false;
     try {
       const res = await fetch('/exam/' + uuid + '/data', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const data = await res.json();
@@ -170,6 +171,13 @@
         if (data.error && data.error.code === 'RATE_LIMIT') {
           toast('سرعت پاسخ‌دهی بسیار زیاد است. کمی درنگ کنید.', 'warning');
           return;
+        }
+        // ناهمگامی با سرور (مثلاً باز بودن آزمون در تب دیگر): همگام‌سازی دوباره
+        if (data.error && (data.error.code === 'ORDER' || data.error.code === 'ANSWER_LOCKED')) {
+          toast('وضعیت آزمون به‌روزرسانی شد.', 'info');
+          selected = null;
+          renderOptions();
+          return loadNext();
         }
         return showError((data.error && data.error.message) || 'خطا در ثبت پاسخ');
       }
