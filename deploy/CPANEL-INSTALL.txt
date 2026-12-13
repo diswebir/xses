@@ -1,0 +1,9 @@
+نصب روی cPanel (بدون SSH)
+1) در cPanel دیتابیس و کاربر MySQL بسازید و دسترسی کامل لازم را بدهید.
+2) File Manager > public_html یا پوشه خصوصی اپ: ZIP را آپلود و Extract کنید.
+3) cPanel > Setup Node.js App: Node 18+، مسیر اپ، startup file=src/server.js. دکمه Run NPM Install را بزنید.
+4) دامنه/SSL را به اپ وصل کنید و اپ را Start/Restart کنید.
+5) باز کنید https://دامنه/setup و فرم اتصال MySQL را تکمیل کنید.
+6) پس از موفقیت اپ را Restart کنید تا متغیرهای محیطی بارگیری شوند؛ سپس login.
+7) مسیر /setup را با قواعد cPanel/IP محدود کنید. فایل .env باید بیرون document root باشد.
+توجه: cPanel باید Node.js App/Passenger را ارائه کند؛ ZIP به‌تنهایی Node را روی هاست فاقد پشتیبانی نصب نمی‌کند. کد فعلی پیش‌نمایش MVP است؛ اطلاعات واقعی مراجعین وارد نکنید.
