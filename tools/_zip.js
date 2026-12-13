@@ -158,3 +158,57 @@ class ZipWriter {
 }
 
 module.exports = { ZipWriter, crc32 };
+
+/**
+ * Minimal ZIP reader — only what verify.js needs: the central directory, plus
+ * per-entry CRC/size checks and an inflate for the content hash.
+ */
+function readZip(buf) {
+  const EOCD_SIG = 0x06054b50;
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= 0 && i > buf.length - 66000; i--) {
+    if (buf.readUInt32LE(i) === EOCD_SIG) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('not a zip file (no end-of-central-directory record)');
+  const count = buf.readUInt16LE(eocd + 10);
+  const cdSize = buf.readUInt32LE(eocd + 12);
+  const cdOffset = buf.readUInt32LE(eocd + 16);
+  const entries = [];
+  let p = cdOffset;
+  for (let n = 0; n < count; n++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('central directory entry ' + n + ' is corrupt');
+    const method = buf.readUInt16LE(p + 10);
+    const crc = buf.readUInt32LE(p + 16);
+    const compSize = buf.readUInt32LE(p + 20);
+    const size = buf.readUInt32LE(p + 24);
+    const nameLen = buf.readUInt16LE(p + 28);
+    const extraLen = buf.readUInt16LE(p + 30);
+    const commentLen = buf.readUInt16LE(p + 32);
+    const extAttr = buf.readUInt32LE(p + 38);
+    const local = buf.readUInt32LE(p + 42);
+    const name = buf.toString('utf8', p + 46, p + 46 + nameLen);
+    entries.push({ name, method, crc, compSize, size, extAttr, local });
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return { entries, count, cdSize, cdOffset };
+}
+
+/** returns a Buffer of the entry's bytes, verifying its CRC32 */
+function extract(buf, entry) {
+  const local = entry.local;
+  if (buf.readUInt32LE(local) !== 0x04034b50) throw new Error('bad local header for ' + entry.name);
+  const nameLen = buf.readUInt16LE(local + 26);
+  const extraLen = buf.readUInt16LE(local + 28);
+  const start = local + 30 + nameLen + extraLen;
+  const raw = buf.slice(start, start + entry.compSize);
+  let data;
+  if (entry.method === 8) data = zlib.inflateRawSync(raw);
+  else if (entry.method === 0) data = raw;
+  else throw new Error('unsupported compression method ' + entry.method + ' for ' + entry.name);
+  const crc = crc32(data);
+  if (crc !== entry.crc) throw new Error('CRC mismatch for ' + entry.name + ' (stored ' + entry.crc + ', computed ' + crc + ')');
+  if (data.length !== entry.size) throw new Error('size mismatch for ' + entry.name);
+  return data;
+}
+
+module.exports = { ZipWriter, crc32, readZip, extract };

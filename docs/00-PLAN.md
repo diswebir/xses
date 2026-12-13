@@ -84,7 +84,7 @@ XSES یک پلتفرم **چندمستأجیره (Multi-Tenant SaaS)** برای *
  │ Pool + Tx        │                 │ AES-256-GCM, HMAC    │
  └──────────────────┘                 └──────────────────────┘
         ▲
-        │ (每日) CronJob cPanel → /cron/run?token=...
+        │ (هر روز) CronJob cPanel → /cron/run?token=...
  ┌──────┴───────────┐
  │ Scheduler: expiry │  subscription lapse, session GC, retention purge,
  │ /retention/GC     │  usage reset, daily digest
@@ -245,7 +245,7 @@ SE(θ) = 1 / sqrt( Σ_{i∈A} I_i(θ) + 1/σ₀² )  ← پیش‌شکل نوی�
 ### ۶.۲ قوانین توقف (Termination Rules) — برای هر پارامتر
 `stop(param)` اگر **همه** برقرار باشند:
 1. `n_items ≥ min_items` (پیش‌فرض **۲۰**)
-2. `SE(θ) ≤ se_threshold` (پیش‌فرض **0.25**; معادل可靠性 ≈ 0.94)
+2. `SE(θ) ≤ se_threshold` (پیش‌فرض **0.25**; معادل اتکاپذیری ≈ 0.94)
 3. **ثبات باند**: باندهای تفسیری ۵ گانه → `max_k P(band_k) ≥ 0.85` در ۳ مرحله اخیر
 4. **پوشش facet**: هر ۶ facet آن عامل ≥ `facet_min` (پیش‌فرض ۳) مشاهده با `|fit|` قابل قبول
 5. `n_items < max_items` (پیش‌فرض **۳۴**)، در غیر این صورت توقف اجباری با وضعیت `truncated_low_confidence`
@@ -325,7 +325,7 @@ score(candidate) =
 - **SE هر نمره گزارش می‌شود** و اگر `SE > 0.35` یا `CONFIDENCE < 0.75` تکیه‌گاه آماری نمره با «⚠︎ دقت پایین» نمایش داده می‌شود (نه پنهان).
 - **Facet-level narrative** برای ۳۰ facet، انتخاب‌شده از `content_blocks` با واریانت‌های متعدد (تا گزارش‌ها کپی هم نباشند).
 - **ترکیب‌ها (Configural)**: قواعد سطح بالا مثل `N↑ & C↓ → آسیب‌پذیری در استرس / ریسک تعویق`, `E↑ & A↓ → سبک تعامل رقابتی`, `O↑ & C↓ → ایده‌های زیاد، اجرای کم`. (حداقل ۴۵ قاعده در v1)
-- **شاخص‌های خروجی**: ۵ دامنه + ۳۰ facet + ۵ نمایه اعتبار + «پروفایل بحرانی» + «سبک تصمیم» + «توصیه‌های رشد ۳ ماهه» + «پیشنهادهای مداخله» + «پرسش‌های پیشنهادی برای جلسه反馈» + «هشدار ارجاع» (مثلاً N3 T≥۷۰ → ارجاع بالینی فوری در متن جدا، با لحن غیرترس‌آلود).
+- **شاخص‌های خروجی**: ۵ دامنه + ۳۰ facet + ۵ نمایه اعتبار + «پروفایل بحرانی» + «سبک تصمیم» + «توصیه‌های رشد ۳ ماهه» + «پیشنهادهای مداخله» + «پرسش‌های پیشنهادی برای جلسه بازخورد» + «هشدار ارجاع» (مثلاً N3 T≥۷۰ → ارجاع بالینی فوری در متن جدا، با لحن غیرترس‌آلود).
 - خروجی: صفحه HTML چاپی A4 RTL، PDF (از طریق چاپ مرورگر + `@media print`)، PNG نمودار رادار سمت سرور (SVG)، لینک اصالت‌سنجی (کد گزارش + رمز ۴ رقمی).
 
 ---
@@ -434,7 +434,7 @@ score(candidate) =
 4) Save & Restart → باز کردن https://psyz.example.com/install
 ```
 ### ۱۰.۳ ویزارد نصب (`/install`) — ۵ مرحله، با نوار پیشرفت
-| مرحله | محتوا |自己的行为 |
+| مرحله | محتوا |رفتار سامانه |
 |-------|-------|-------|
 | ۱. کنترل پیش‌نیاز | Node version، نسخه MySQL، `utf8mb4`, وضعیت `sql_mode`, دسترسی `CREATE/ALTER/INDEX`, نوشتن در `config/`, HTTPS, `gd/bcmath` نامربوط، زمان‌بندی، `max_allowed_packet`, `open_basedir` | هر مورد ✅/⚠︎/❌ با **دستور رفع** فارسی |
 | ۲. اتصال MySQL | host (پیش‌فرض `localhost`)، پورت، نام DB، کاربر، رمز + **تست اتصال زنده** (`SELECT VERSION()`) + نمایش نسخه و `user()` | اگر SSL در دسترس → پیشنهاد |
@@ -484,8 +484,8 @@ score(candidate) =
 |-----|-------|
 | Unit | crypto, scrypt verify, validators, adaptive SE/termination, item selection scoring, band classification, GRM probability, mirror-pair spacing, T-score mapping |
 | Integration | installer migrations idempotency, session lifecycle, offline sync dedup, quota atomicity (race test), report snapshotting |
-| **Isolation Test** | ۲ مرکز × ۱۵ endpoint → انتظار ۴۰۳/۴۰۴؛ تلاش برای篡改 `center_id` در body/cookie |
-| Psychometric Sim | ۵,۰۰۰ جلسه شبیه‌سازی‌شده با θ شناخته‌شده → MAE،覆盖率، تعداد آیتم، SE، recall/precision کشف فیک (L/F/Random) |
+| **Isolation Test** | ۲ مرکز × ۱۵ endpoint → انتظار ۴۰۳/۴۰۴؛ تلاش برای دستکاری `center_id` در body/cookie |
+| Psychometric Sim | ۵,۰۰۰ جلسه شبیه‌سازی‌شده با θ شناخته‌شده → MAE، پوشش، تعداد آیتم، SE، recall/precision کشف فیک (L/F/Random) |
 | Readability CI | قوانین بخش ۷.۲ روی ۲۵۰ آیتم |
 | Security | brute-force, session fixation, CSRF missing/invalid, XSS in stems, IDOR on tokens, rate-limit, header check, path traversal on static |
 | Load | 200 همزمان `answer` با wrk-style script (`tools/loadtest.js`) |
@@ -509,7 +509,7 @@ score(candidate) =
 | نداشتن Passenger در هاست کاربر | عدم امکان اجرا | تست پیش از خرید: چک‌لیست + راهنمای شناسایی + حالت Backup (VPS/Proxy) |
 | نسخه Node پایین روی هاست (12) | crash | کد ES2018-safe؛ تست syntax با `--target`؛ چک در ویزارد |
 | **اعتبار هنجار ایرانی** | تفسیر غلط | جداول هنجار **قابل ویرایش و نسخه‌دار** + نمایش منبع هنجار در گزارش + هشدار «هنجار بومی‌سازی‌شده نیاز به بازهنجاریابی» |
-| کپی‌رایت محتوای NEO | حقوقی | آیتم‌ها **بازنویسی‌شده** (paraphrase) و نه ترجمه تحت‌اللفظی; درج سلب مسئولیت؛ پنل允许 جایگزینی بانک با نسخه رسمی خریداری‌شده (Import) |
+| کپی‌رایت محتوای NEO | حقوقی | آیتم‌ها **بازنویسی‌شده** (paraphrase) و نه ترجمه تحت‌اللفظی; درج سلب مسئولیت؛ پنل امکان جایگزینی بانک با نسخه رسمی خریداری‌شده (Import) |
 | افشای آیتم توسط کاربران | کاهش تمایز | Rotation + Usage stats + retirement workflow |
 | گزارش‌های طولانی در موبایل | UX | Pagination + Accordion + چاپ A4 جدا |
 | دیرکرد پرداخت بسته | قطعی سرویس | Grace ۷ روزه + قفل‌نرم (فقط خواندن) + اعلان |
