@@ -285,6 +285,24 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.strictEqual(unknown.status, 404);
   });
 
+  await t.test('قطع پایگاه‌داده: ۵۰۳ با پیام کنش‌پذیر، نه ۵۰۰ مبهم', async () => {
+    const orig = db.get;
+    const boom = () => {
+      const e = new Error('connect ECONNREFUSED 127.0.0.1:3306');
+      e.code = 'ECONNREFUSED';
+      throw e;
+    };
+    db.get = () => ({ all: async () => boom(), get: async () => boom(), run: async () => boom(), scalar: async () => boom(), tx: async () => boom() });
+    try {
+      const api = await request(app).get('/exam/00000000-0000-0000-0000-000000000000/data').set('Accept', 'application/json');
+      assert.strictEqual(api.status, 503);
+      assert.strictEqual(api.body.error.code, 'DB_UNAVAILABLE');
+      assert.match(api.body.error.message, /محفوظ/);
+    } finally {
+      db.get = orig;
+    }
+  });
+
   await t.test('SEO: صفحه عمومی ایندکس‌پذیر است و صفحات خصوصی نه', async () => {
     const home = await request(app).get('/');
     assert.strictEqual(home.status, 200);

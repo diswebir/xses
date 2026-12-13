@@ -47,7 +47,7 @@
                   <form method="post" action="/admin/centers/<%= center.id %>/reset-password" class="mt-1">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <input type="hidden" name="account_id" value="<%= a.id %>">
-                    <input class="input ltr" name="password" placeholder="رمز جدید" minlength="8" required>
+                    <input class="input ltr" name="password" placeholder="رمز جدید" aria-label="رمز عبور جدید" autocomplete="new-password" minlength="8" required>
                     <button class="btn btn-primary btn-sm mt-1" type="submit">ذخیره</button>
                   </form>
                 </details>

@@ -10,7 +10,7 @@
 
 <form method="get" action="/admin/centers" class="card card-pad mb-2">
   <div class="flex gap-1 wrap items-center">
-    <input class="input" name="q" value="<%= q %>" placeholder="جستجو: نام، موبایل، شهر" style="max-width:280px">
+    <input class="input" name="q" value="<%= q %>" placeholder="جستجو: نام، موبایل، شهر" aria-label="جستجوی مراکز" style="max-width:280px">
     <select class="input" name="status" style="max-width:160px">
       <option value="">همه وضعیت‌ها</option>
       <option value="active" <%= status === 'active' ? 'selected':'' %>>فعال</option>

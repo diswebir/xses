@@ -234,6 +234,37 @@ function createApp() {
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
     const status = err.status || err.statusCode || 500;
+    // قطع اتصال پایگاه‌داده: پیام فارسی و کنش‌پذیر، نه «خطای غیرمنتظره»
+    const dbDown =
+      err.code === 'ECONNREFUSED' ||
+      err.code === 'PROTOCOL_CONNECTION_LOST' ||
+      err.code === 'ER_ACCESS_DENIED_ERROR' ||
+      err.code === 'ETIMEDOUT' ||
+      err.code === 'POOL_CLOSED' ||
+      /connect ECONNREFUSED|Connection lost|Pool is closed/i.test(err.message || '');
+    if (dbDown) {
+      // eslint-disable-next-line no-console
+      console.error('[db-down]', req.method, req.originalUrl, err.code || err.message);
+      if (req.accepts('json') && req.path.startsWith('/exam/')) {
+        return res.status(503).json({
+          ok: false,
+          error: {
+            message: 'ارتباط با سرور موقتاً برقرار نیست. پاسخ‌های ثبت‌شده شما محفوظ است؛ لطفاً چند لحظه بعد دوباره تلاش کنید.',
+            code: 'DB_UNAVAILABLE',
+          },
+        });
+      }
+      if (req.accepts('html')) {
+        return renderErrorPage(
+          req,
+          res,
+          503,
+          'سرور موقتاً در دسترس نیست',
+          'ارتباط با پایگاه‌داده برقرار نشد. اگر چند دقیقه بعد هم ادامه داشت، با پشتیبانی تماس بگیرید. داده‌های ثبت‌شده شما حفظ می‌شود.'
+        );
+      }
+      return res.status(503).json({ ok: false, error: { message: 'Service temporarily unavailable', code: 'DB_UNAVAILABLE' } });
+    }
     if (status >= 500) {
       // eslint-disable-next-line no-console
       console.error('[error]', req.method, req.originalUrl, err.message);
