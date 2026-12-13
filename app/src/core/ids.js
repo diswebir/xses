@@ -76,57 +76,156 @@ function toEnDigits(input) {
     .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 }
 
-/** Jalali conversion (standard algorithm, accurate 1789–2262 CE) */
-function toJalali(dateLike) {
-  const d = dateLike instanceof Date ? dateLike : new Date(dateLike);
-  const gy = d.getUTCFullYear(), gm = d.getUTCMonth() + 1, gd = d.getUTCDate();
-  const gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  let jy = gy <= 1029 ? 0 : 64;
-  let gy2 = gy > 0 ? gy - 1 : -gy + 1;
-  let days = 355666 + 365 * gy + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100)
-    + Math.floor((gy2 + 399) / 400) + gd + gdm[gm - 1];
-  jy = 400 * Math.floor(days / 146097);
-  days %= 146097;
-  if (days > 36524) { jy += 100 * Math.floor((days - 1) / 36524); days = (days - 1) % 36524; }
-  jy += 4 * Math.floor(days / 1461);
-  days %= 1461;
-  if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
-  const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
-  const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
-  return { jy, jm, jd };
+/* --------------------------------------------------------------------------
+   Jalali (Persian calendar) conversion — the jalaali-js reference algorithm
+   (leap years by the 29-year sub-cycles of the 33-year period, break table
+   from -61 AP to 3178 AP). Accurate for roughly 1789–2262 CE, which is far
+   beyond any assessment record we keep.
+   -------------------------------------------------------------------------- */
+
+/* jalaali-js truncates toward zero, and g2d/d2g feed it negative arguments
+   (div(gm - 8, 6)), so Math.floor is NOT equivalent here — keep trunc(). */
+function div(a, b) { return Math.trunc(a / b); }
+function mod(a, b) { return a - Math.trunc(a / b) * b; }
+
+const JAL_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635,
+  2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+
+/**
+ * @param jy Jalali year
+ * @returns {{leap:number, gy:number, m:number}} gy/m = Gregorian date of the
+ *          year's first day (usually 20 or 21 March), leap = 1 if jy is a leap year
+ */
+function jalCal(jy) {
+  const bl = JAL_BREAKS.length;
+  const gy = jy + 621;
+  let leapJ = -14;
+  let jp = JAL_BREAKS[0];
+  let jump = 0;
+  for (let i = 1; i < bl; i += 1) {
+    const jm = JAL_BREAKS[i];
+    jump = jm - jp;
+    if (jy < jm) break;
+    leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+    jp = jm;
+  }
+  let n = jy - jp;
+  leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+  if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+
+  const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+  const m = 20 + leapJ - leapG;
+
+  if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+  let leap = mod(mod(n + 1, 33) - 1, 4);
+  if (leap === -1) leap = 4;
+  return { leap, gy, m };
 }
 
-function fromJalali(jyIn, jmIn, jdIn) {
-  const gdm = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
-  let jy = Math.round(+jyIn), jm = Math.round(+jmIn), jd = Math.round(+jdIn);
-  jy = jy <= 1685 ? jy + 16 : jy - 16;
-  let jdays = 35 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4) + jd + (jm > 7 ? (jm - 1) * 30 : (jm - 1) * 31);
-  let gy = 400 * Math.floor(jdays / 146097);
-  jdays %= 146097;
-  if (jdays > 36524) { gy += 100 * Math.floor(--jdays / 36524); jdays %= 36524; if (jdays < 365) jdays++; }
-  gy += 4 * Math.floor(jdays / 1461);
-  jdays %= 1461;
-  if (jdays > 365) { gy += Math.floor(--jdays / 365); jdays %= 365; }
-  let gd = jdays + 1;
-  let gm;
-  for (gm = 1; gm < 13 && gd > gdm[gm]; gm++) gd -= gdm[gm] || 31;
+/** Gregorian → Julian day number (Fliegel–Van Flandern) */
+function g2d(gy, gm, gd) {
+  let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+    + div(153 * mod(gm + 9, 12) + 2, 5)
+    + gd - 34840408;
+  d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+  return d;
+}
+
+/** Julian day number → Gregorian */
+function d2g(jdn) {
+  let j = 4 * jdn + 139361631;
+  j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  const i = div(mod(j, 1461), 4) * 5 + 308;
+  const gd = div(mod(i, 153), 5) + 1;
+  const gm = mod(div(i, 153), 12) + 1;
+  const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
   return { gy, gm, gd };
 }
 
+/**
+ * Note on jalCal()'s return value: `m` is the DAY of March on which Nowruz of
+ * that year falls (20 or 21), not a month number — hence g2d(gy, 3, m + …).
+ */
+
+/** Jalali → Julian day number */
+function jalToJdn(jy, jm, jd) {
+  const r = jalCal(jy);
+  const day = (jm <= 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186) + jd - 1;
+  return g2d(r.gy, 3, r.m + day);
+}
+
+/** Julian day number → Jalali */
+function jdnToJal(jdn) {
+  let jy = d2g(jdn).gy - 621;
+  let r = jalCal(jy);
+  let k = jdn - g2d(r.gy, 3, r.m);
+  if (k < 0) {
+    jy -= 1;
+    r = jalCal(jy);
+    k = jdn - g2d(r.gy, 3, r.m);
+  }
+  if (k <= 185) return { jy, jm: 1 + div(k, 31), jd: mod(k, 31) + 1 };
+  const k2 = k - 186;
+  return { jy, jm: 7 + div(k2, 30), jd: mod(k2, 30) + 1 };
+}
+
+function toJalali(dateLike) {
+  const d = dateLike instanceof Date ? dateLike : new Date(dateLike);
+  if (Number.isNaN(d.getTime())) return { jy: 0, jm: 0, jd: 0, invalid: true };
+  return jdnToJal(g2d(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()));
+}
+
+/** @returns {year, month, day} Jalali — also usable for range checks */
+function jalaliParts(dateLike) {
+  const j = toJalali(dateLike);
+  return { year: j.jy, month: j.jm, day: j.jd, monthName: PERSIAN_MONTHS[(j.jm || 1) - 1] };
+}
+
+/**
+ * Jalali → Gregorian. Accepts (jy, jm, jd) or an object.
+ * @returns {{gy:number, gm:number, gd:number, iso:string, date:Date}}
+ */
+function fromJalali(jyIn, jmIn, jdIn) {
+  let jy = jyIn, jm = jmIn, jd = jdIn;
+  if (jyIn && typeof jyIn === 'object') { jy = jyIn.jy || jyIn.year; jm = jyIn.jm || jyIn.month; jd = jyIn.jd || jyIn.day; }
+  let y = Math.round(Number(jy) || 0);
+  let mo = Math.round(Number(jm) || 1);
+  let d = Math.round(Number(jd) || 1);
+  if (!y || mo < 1 || mo > 12 || d < 1 || d > 31) return { gy: 0, gm: 0, gd: 0, iso: '', date: null, invalid: true };
+  if (mo <= 7 && d > 31) return { gy: 0, gm: 0, gd: 0, iso: '', date: null, invalid: true };
+  if (mo > 7 && d > 30) return { gy: 0, gm: 0, gd: 0, iso: '', date: null, invalid: true };
+  const g = d2g(jalToJdn(y, mo, d));
+  return {
+    gy: g.gy, gm: g.gm, gd: g.gd,
+    iso: g.gy + '-' + String(g.gm).padStart(2, '0') + '-' + String(g.gd).padStart(2, '0'),
+    date: new Date(Date.UTC(g.gy, g.gm - 1, g.gd))
+  };
+}
+
+/** Jalali "1404-01-01" or "1404/01/01" → Date (UTC midnight) */
+function jalaliToDate(input) {
+  const m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec(toEnDigits(String(input || '')).trim());
+  if (!m) return null;
+  const g = fromJalali(+m[1], +m[2], +m[3]);
+  return g.invalid ? null : g.date;
+}
+
+/** «جمعه ۱ فروردین ۱۴۰۵ — ۱۲:۳۰» */
 function faDate(dateLike, withWeekday) {
   if (!dateLike) return '—';
   const d = dateLike instanceof Date ? dateLike : new Date(dateLike);
   if (Number.isNaN(d.getTime())) return '—';
   const j = toJalali(d);
   const tehran = shiftTime(d, 3.5);
-  const out = `${j.jy}/${String(j.jm).padStart(2, '0')}/${String(j.jd).padStart(2, '0')} — ${tehran}`;
+  const out = toFaDigits(j.jd) + ' ' + (PERSIAN_MONTHS[j.jm - 1] || '') + ' ' + toFaDigits(j.jy) + ' — ' + tehran;
   if (!withWeekday) return out;
-  return `${PERSIAN_WEEK[d.getUTCDay()]} ${out}`;
+  return PERSIAN_WEEK[d.getUTCDay()] + ' ' + out;
 }
+/** «۱۴۰۵/۰۱/۰۱» — the compact form for tables and print headers */
 function faDateShort(dateLike) {
   if (!dateLike) return '—';
   const j = toJalali(dateLike instanceof Date ? dateLike : new Date(dateLike));
-  return `${j.jy}/${String(j.jm).padStart(2, '0')}/${String(j.jd).padStart(2, '0')}`;
+  return toFaDigits(j.jy) + '/' + toFaDigits(String(j.jm).padStart(2, '0')) + '/' + toFaDigits(String(j.jd).padStart(2, '0'));
 }
 function faTime(dateLike) {
   if (!dateLike) return '—';
@@ -312,7 +411,7 @@ function toCsv(rows, headers) {
 module.exports = {
   code, token, slugify, b32,
   now, sqlDate, futureSql, periodKey, dayKey,
-  toJalali, fromJalali, faDate, faDateShort, faTime, faDateTime, faRelative, faDuration,
+  toJalali, jalaliParts, jalaliToDate, fromJalali, faDate, faDateShort, faTime, faDateTime, faRelative, faDuration,
   toFaDigits, toEnDigits, faNumber, faPrice, PERSIAN_MONTHS, PERSIAN_WEEK,
   escapeHtml, escapeAttr, nl2br, jsonForHtml, bidi, ltr,
   clamp, sum, mean, sd, round, shuffleSeeded, pick, hashUnit, normalCdf, invNormal,
