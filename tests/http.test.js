@@ -285,6 +285,24 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.strictEqual(unknown.status, 404);
   });
 
+  await t.test('SEO: صفحه عمومی ایندکس‌پذیر است و صفحات خصوصی نه', async () => {
+    const home = await request(app).get('/');
+    assert.strictEqual(home.status, 200);
+    assert.match(home.text, /name="robots" content="index, follow"/);
+    assert.match(home.text, /name="description" content="[^"]{40,}"/);
+    assert.match(home.text, /property="og:title"/);
+    assert.match(home.text, /property="og:description"/);
+
+    const login = await request(app).get('/login');
+    assert.match(login.text, /name="robots" content="noindex, nofollow"/);
+    assert.ok(!/property="og:title"/.test(login.text), 'صفحه ورود نباید تگ OG عمومی داشته باشد');
+
+    const robots = await request(app).get('/robots.txt');
+    assert.strictEqual(robots.status, 200);
+    assert.match(robots.text, /Disallow: \/admin/);
+    assert.match(robots.text, /Disallow: \/t\//);
+  });
+
   await t.test('لایسنس منقضی: گزارش‌های قبلی می‌مانند، آزمون جدید مسدود می‌شود', async () => {
     const lic = await db.get().get("SELECT * FROM licenses WHERE status = 'active' LIMIT 1");
     assert.ok(lic);

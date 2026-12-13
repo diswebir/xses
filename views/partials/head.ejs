@@ -1,7 +1,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5b4bdb">
-<meta name="robots" content="noindex, nofollow">
+<%
+  // فقط صفحه عمومی معرفی قابل ایندکس است؛ همه صفحات پنل و آزمون خصوصی‌اند.
+  const isPublicLanding = typeof publicPage !== 'undefined' && publicPage === true;
+  const pageDesc = typeof description !== 'undefined' && description
+    ? description
+    : 'روان‌سنج — پلتفرم اجرای آزمون شخصیت NEO PI-R با سنجش تطبیقی، سوالات اعتبارسنجی و گزارش تحلیلی حرفه‌ای برای مراکز مشاوره.';
+%>
+<meta name="robots" content="<%= isPublicLanding ? 'index, follow' : 'noindex, nofollow' %>">
+<% if (isPublicLanding) { %>
+<meta name="description" content="<%= pageDesc %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= app.name %>">
+<meta property="og:title" content="<%= typeof ogTitle !== 'undefined' && ogTitle ? ogTitle : (typeof title !== 'undefined' && title ? title : app.name) %>">
+<meta property="og:description" content="<%= pageDesc %>">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= typeof title !== 'undefined' && title ? title : app.name %>">
+<meta name="twitter:description" content="<%= pageDesc %>">
+<% } %>
 <title><%= typeof title !== 'undefined' && title ? title + ' | ' : '' %><%= app.name %></title>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/app.css">

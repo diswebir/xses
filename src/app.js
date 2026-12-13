@@ -174,7 +174,7 @@ function createApp() {
 
   // آیا نصب شده؟ قبل از همه مسیرهای پنل بررسی می‌شود
   app.use((req, res, next) => {
-    if (req.path.startsWith('/install') || req.path.startsWith('/css') || req.path.startsWith('/js') || req.path.startsWith('/fonts') || req.path.startsWith('/img') || req.path.startsWith('/favicon') || req.path === '/healthz') {
+    if (req.path.startsWith('/install') || req.path.startsWith('/css') || req.path.startsWith('/js') || req.path.startsWith('/fonts') || req.path.startsWith('/img') || req.path.startsWith('/favicon') || req.path === '/healthz' || req.path === '/robots.txt') {
       return next();
     }
     if (!isInstalled()) return res.redirect('/install');
@@ -184,9 +184,33 @@ function createApp() {
   // عمومی
   app.get('/', (req, res, next) => {
     if (req.user) return res.redirect(req.user.role === 'superadmin' ? '/admin' : '/center');
-    res.render('public/home', { title: 'خانه', layout: 'public-layout' });
+    res.render('public/home', {
+      title: 'خانه',
+      ogTitle: 'روان‌سنج — پلتفرم حرفه‌ای آزمون شخصیت NEO PI-R برای مراکز مشاوره',
+      layout: 'public-layout',
+      publicPage: true,
+      description: 'اجرای آزمون شخصیت NEO PI-R با سنجش تطبیقی، سوالات اعتبارسنجی پنهان و گزارش تحلیلی جامع، مخصوص مراکز مشاوره و روان‌شناسی. اجرای آزمون با کارت QR و موبایل مراجع.',
+    });
   });
   app.get('/healthz', (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+
+  // robots.txt — صفحه عمومی برای موتورهای جست‌وجو، بخش‌های خصوصی مسدود
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain; charset=utf-8').send(
+      [
+        'User-agent: *',
+        'Allow: /$',
+        'Allow: /public/',
+        'Disallow: /admin',
+        'Disallow: /center',
+        'Disallow: /exam',
+        'Disallow: /t/',
+        'Disallow: /install',
+        'Disallow: /login',
+        '',
+      ].join('\n')
+    );
+  });
 
   // احراز هویت
   app.use('/', require('./routes/auth'));
