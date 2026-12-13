@@ -1,0 +1,20 @@
+# --- dependencies (bundled into dist/*.zip by tools/build-package.js) --------
+node_modules/
+
+# --- runtime state that must never be committed -----------------------------
+app/config/app.json
+app/config/secret.json
+app/config/install.lock
+app/data/
+data/
+dist/
+
+# --- test + editor noise ----------------------------------------------------
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/
+.nyc_output/

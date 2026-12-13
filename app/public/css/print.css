@@ -1,0 +1,69 @@
+/* =========================================================================
+   XSES print sheet — the report is designed to be printed on A4 and handed
+   to the client, so this file owns pagination, headers and ink-friendly
+   colours. Loaded only for print media.
+   ========================================================================= */
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm 12mm;
+}
+@page :first { margin-top: 10mm; }
+
+html, body {
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+* { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+/* the app chrome never belongs on paper */
+.side, .top, .pf, .ph, .crumbs, .rp-actions, .rp-panel, .flash, .toolbar, .tabs,
+.pager, .searchf, .btn, .burger, .imp, .no-print, .err-act, .test-bar, .test-gate,
+.fsteps, .fa-foot, .fa-top, .help-card, .modal { display: none !important; }
+
+#main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+.rp { box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+
+/* running footer with the report code (only when the browser supports it) */
+.rp-digest {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  border-top: .4pt solid #999; padding-top: 3mm; font-size: 8pt; color: #555;
+}
+
+/* every top-level section starts a new page only where it improves readability */
+.rp-sec { break-inside: avoid; page-break-inside: avoid; margin-bottom: 6mm; }
+.rp-sec.rp-forced { break-after: page; page-break-after: always; }
+.rp-fgroup, .rp-dom, .rp-combo, .rp-ref li { break-inside: avoid; page-break-inside: avoid; }
+.rp-sign { break-inside: avoid; page-break-inside: avoid; }
+.rp-method { break-before: auto; }
+details { display: block; }
+details > summary { display: none; }
+details > * { display: block !important; }
+
+/* tables: repeat the header, never break a row */
+table.tb { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.tb thead { display: table-header-group; }
+table.tb tr, table.tb td, table.tb th { break-inside: avoid; page-break-inside: avoid; }
+table.tb th { background: #f0f2f5 !important; border-bottom: .6pt solid #666; }
+table.tb td { border-bottom: .3pt solid #ccc; }
+.tw { overflow: visible !important; max-height: none !important; }
+
+/* charts must keep their vector crispness and not be clipped */
+.rp-svg, .trend, .svg-spark { max-width: 100%; height: auto; }
+.rp-bars li, .rp-facet, .bar-row, .stack-row { break-inside: avoid; }
+.rp-bars .bt i, .rp-facet .ft i, .bar-t i, .stack i { border: .3pt solid rgba(0,0,0,.25); }
+
+/* badges and bands print as bordered chips so meaning survives greyscale */
+.bdg { border: .4pt solid #999 !important; background: #f4f5f7 !important; color: #111 !important; }
+.bd.band-VH, .bdg.band-VH { background: #f6dcd9 !important; }
+.bd.band-VL, .bdg.band-VL { background: #dde8fb !important; }
+
+/* respondent-facing pages print as a plain statement, not as the app */
+body.fa .fa-main { max-width: none; padding: 0; }
+.fcard { box-shadow: none; border: .4pt solid #bbb; }
+
+/* QR card prints centred on the page with its OTP */
+.qrwrap { display: block; }
+.qr-side { display: none; }
+.qr-card { border: .6pt solid #333; page-break-inside: avoid; max-width: 92mm; margin: 0 auto; }

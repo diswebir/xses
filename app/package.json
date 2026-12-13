@@ -1,0 +1,32 @@
+{
+  "name": "xses-platform",
+  "version": "1.0.0",
+  "description": "XSES — Multi-tenant SaaS platform for psychological assessments (cPanel / shared-hosting friendly, no SSH, no native deps).",
+  "private": true,
+  "main": "app.js",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "APP_ENV=development node app.js",
+    "doctor": "node ../tools/doctor.js",
+    "test": "node tests/http-smoke.js"
+  },
+  "dependencies": {
+    "mysql2": "3.14.0",
+    "qrcode-generator": "1.5.0"
+  },
+  "author": "XSES",
+  "license": "UNLICENSED",
+  "keywords": [
+    "psychometrics",
+    "neo-pi-r",
+    "assessment",
+    "multi-tenant",
+    "saas",
+    "cpanel",
+    "mysql",
+    "adaptive-testing"
+  ]
+}
