@@ -128,6 +128,19 @@ test('report.build: فرم ثابت → برچسب درست حالت', () => {
   assert.strictEqual(r.identity.form, 'classic-70');
 });
 
+test('report.build: ستون answers خالی → ضمیمه از asked پر می‌شود (باگ واقعی که رفع شد)', () => {
+  const s = makeSession(12);
+  s.answers = [];                       // همان چیزی که در دیتابیس جلسه خالی است
+  const r = report.build(s, OPTS);
+  assert.ok(r.items.length >= 100, 'ضمیمه نباید خالی بماند: ' + r.items.length);
+  assert.strictEqual(r.items.length, s.asked.length);
+  // اگر answers پر بود، همان اولویت دارد (چون متن و گزینه را هم دارد)
+  s.answers = s.asked.map((a) => Object.assign({}, a, { text: B.byCode[a.code].text, option_label: 'موافقم' }));
+  const r2 = report.build(s, OPTS);
+  assert.strictEqual(r2.items.length, s.answers.length);
+  assert.ok(r2.items[0].text && r2.items[0].option_label, 'متن و برچسب گزینه از answers می‌آید');
+});
+
 test('renderHtml: صفحه کامل، راست‌به‌چپ، و بدون اسکریپت خارجی', () => {
   const r = report.build(makeSession(6), OPTS);
   const html = report.renderHtml(r, { title: 'گزارش' });

@@ -363,9 +363,11 @@ r.get('/result', async (req, res, next) => {
     const s = await findSession(req.query.token || (req.cookies && req.cookies.razi_e));
     const center = await db.centers.findOne({ where: { id: s.center_id } });
     const rep = await db.center(s.center_id).reports.findOne({ where: { session_id: s.id }, scopeBypass: true });
+    const showReport = !!(center.settings && center.settings.show_report_to_client);
     res.json({
-      ok: true, status: s.status, show_report: !!(center.settings && center.settings.show_report_to_client),
-      report_code: rep ? rep.code : null, submitted_at: s.submitted_at,
+      ok: true, status: s.status, show_report: showReport,
+      // کد گزارش مثل کلید دسترسی است؛ وقتی مرکز اجازه نمایش به مراجع را نداده، نباید فاش شود
+      report_code: showReport && rep ? rep.code : null, submitted_at: s.submitted_at,
       summary: s.scores ? Object.keys(s.scores.domains || {}).map((d) => ({ d, label: DATA.DOMAIN_LABEL[d], T: s.scores.domains[d].T, band: BANDF[s.scores.domains[d].band] })) : null,
       verdict: s.validity ? s.validity.verdict_label : null,
     });

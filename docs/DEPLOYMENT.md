@@ -111,7 +111,7 @@ cPanel → **MySQL® Databases**:
 
 اگر لازم شد از نو نصب کنید: `/install` با گزینه «نصب مجدد» یا
 `rm data/config.json` سپس تکرار مراحل. برای نصب مجدد با force از API:
-`POST /api/install/run { force: true }` (داده اجرایی پاک می‌شود).
+`POST /install/run` با بدنه `{ force: true }` (داده اجرایی پاک می‌شود).
 
 ---
 
@@ -156,6 +156,30 @@ cPanel → **MySQL® Databases**:
 | QR باز نمی‌شود روی موبایل مراجع | دامنه باید از بیرون قابل دسترس باشد (نه `localhost`) |
 | گزارش HTML باز نمی‌شود | توکن گزارش/امضا نامعتبر؛ از `/center` دوباره صادر کنید |
 | خطای ۵۰۰ نامشخص | انتهای `data/logs/app.log` را ببینید (stack کامل همان‌جا نوشته می‌شود) |
+
+## ۶.۱) بررسی خودکار بسته (هر بار پس از ساخت بسته)
+
+اگر روی ماشین خودتان Node دارید، همین‌طور که بسته را روی هاست اجرا می‌کنید می‌توانید تست کنید:
+
+```bash
+unzip razi-deploy-1.0.0-*.zip && cd razi-deploy
+RAZI_DRIVER=file RAZI_ENV=production PORT=3977 node app.js
+# در ترمینال دیگر:
+curl -s http://127.0.0.1:3977/api/public/info      # باید ok:true بدهد
+curl -s -X POST http://127.0.0.1:3977/install/run \
+  -H 'Content-Type: application/json' \
+  -d '{"driver":"file","admin_user":"root","admin_pass":"Razi@Root#2026","app_name":"test","base_url":"http://127.0.0.1:3977"}'
+```
+
+بسته سالم باید: در `<title>` صفحه `/install` واژه «نصب» را نشان دهد، `data/.htaccess` داشته باشد،
+و پس از نصب، `/api/super/overview` مقدار `items: 267` برگرداند.
+
+## ۶.۲) پوشه deploy
+
+`deploy/htaccess.public_html.example` (قفل `data/` و `server/`، هدر امنیتی، فشرده‌سازی)،
+`deploy/node-env.example` (متغیرهای محیطی cPanel) و `deploy/backup.sh.example` (بکاپ mysqldump + data).
+
+---
 
 دستورات مفید (اگر Terminal در cPanel فعال است):
 

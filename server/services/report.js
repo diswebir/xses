@@ -121,7 +121,8 @@ function build(session, opts = {}) {
   };
 
   // ۹) ضمیمه پاسخ‌نامه (بایگانی و ممیزی — اگر داده پاسخ در جلسه باشد)
-  for (const a of (session.answers || session.asked || [])) {
+  const annex = (session.answers && session.answers.length ? session.answers : session.asked) || [];
+  for (const a of annex) {
     items.push({
       code: a.code, domain: a.d || null, facet: a.f || null, kind: a.kind || 'normal',
       option: a.k != null ? a.k : (a.option != null ? a.option : null),

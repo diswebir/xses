@@ -199,6 +199,7 @@ async function asWho(fn, creds) {
   if (n.result) has(n.result, ['items', 'reason', 'table', 'verdict', 'message'], 'answer.result');
   const rs = await api('/api/client/result?token=' + who.tok);
   has(rs, ['status', 'show_report', 'summary', 'verdict'], 'client/result');
+  ok('کد گزارش به مراجع داده نمی‌شود مگر مرکز اجازه داده باشد', rs.show_report === true || !rs.report_code, 'show_report=' + rs.show_report + ' code=' + rs.report_code);
   if (rs.summary && rs.summary.length) has(rs.summary[0], ['d', 'label', 'T', 'band'], 'result.summary[0]');
   const badPin = await (async () => { try { return { code: (await api('/api/client/enroll', { method: 'POST', body: { token: who.tok, first_name: 'ا', last_name: 'ب', gender: 'm', consent: true, pin: '0000' } })).ok ? 200 : 999 }; } catch (e) { return { code: e.status }; } })();
   ok('رد PIN اشتباه (' + badPin.code + ')', badPin.code >= 400);

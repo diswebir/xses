@@ -23,10 +23,11 @@ out/
 smoke-report.html
 report-*.html
 
-# ---- بسته‌های نصب ----
+# ---- بسته‌های نصب (خروجی npm run zip) ----
 razi-full-src-*.zip
 razi-deploy-*.zip
 /razi-deploy/
+.build/
 
 # ---- محیط و ابزار ----
 .env
