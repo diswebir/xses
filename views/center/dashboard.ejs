@@ -1,7 +1,7 @@
 <div class="page-head">
   <div><h1>داشبورد مرکز</h1><p class="sub">خلاصه فعالیت <%= center ? 'مرکز ' + center.name : '' %></p></div>
   <div class="head-actions">
-    <a href="/center/tokens/new" class="btn btn-primary">+ کارت آزمون جدید</a>
+    <% if (!licenseInactive) { %><a href="/center/tokens/new" class="btn btn-primary">+ کارت آزمون جدید</a><% } %>
   </div>
 </div>
 

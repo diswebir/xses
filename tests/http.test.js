@@ -285,6 +285,28 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.strictEqual(unknown.status, 404);
   });
 
+  await t.test('لایسنس منقضی: گزارش‌های قبلی می‌مانند، آزمون جدید مسدود می‌شود', async () => {
+    const lic = await db.get().get("SELECT * FROM licenses WHERE status = 'active' LIMIT 1");
+    assert.ok(lic);
+    const origExpiry = lic.expires_at;
+    try {
+      await db.get().run("UPDATE licenses SET expires_at = '2020-01-01 00:00:00' WHERE id = ?", [lic.id]);
+
+      const dash = await centerAgent.get('/center');
+      assert.strictEqual(dash.status, 200, 'داشبورد باید باز باشد');
+      assert.match(dash.text, /منقضی/, 'بنر تمدید باید نمایش داده شود');
+      assert.ok(!/کارت آزمون جدید/.test(dash.text), 'دکمه ساخت کارت باید پنهان شود');
+
+      const reports = await centerAgent.get('/center/reports');
+      assert.strictEqual(reports.status, 200, 'گزارش‌های قبلی باید در دسترس بمانند');
+
+      const newToken = await centerAgent.get('/center/tokens/new');
+      assert.strictEqual(newToken.status, 403, 'ساخت کارت جدید باید مسدود شود');
+    } finally {
+      await db.get().run('UPDATE licenses SET expires_at = ? WHERE id = ?', [origExpiry, lic.id]);
+    }
+  });
+
   await t.test('آزمون یک‌طرفه است: ترتیب اجباری و پاسخ قبلی قابل تغییر نیست', async () => {
     // ساخت کارت و شروع جلسه تازه
     const np = await centerAgent.get('/center/tokens/new');

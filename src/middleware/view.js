@@ -25,6 +25,8 @@ function viewLocals(req, res, next) {
   res.locals.user = req.user || res.locals.user || null;
   res.locals.center = req.user && req.user.role === 'center' ? req.user._center : null;
   res.locals.license = req.license || (req.user && req.user._license) || null;
+  res.locals.licenseInactive = !!req.licenseInactive;
+  res.locals.licenseBanner = res.locals.licenseBanner || null;
   res.locals.csrfToken = makeCsrf(config.app.appSecret, fp);
   res.locals.currentPath = req.path;
   res.locals.query = req.query || {};

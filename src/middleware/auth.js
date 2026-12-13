@@ -94,6 +94,21 @@ function requireCenter(req, res, next) {
  * - لایسنس فعال و منقضی‌نشده
  * - سهمیه مراجعین
  */
+/**
+ * آیا این مسیر از دسته «فقط خواندن گزارش‌های موجود» است؟
+ * با لایسنس منقضی، این مسیرها باز می‌مانند تا مرکز به داده خود دسترسی داشته باشد.
+ */
+function isReadOnlyReportRoute(req) {
+  if (req.method !== 'GET') return false;
+  const p = req.path || '';
+  return (
+    /^\/reports(\/\d+)?$/.test(p) ||
+    /^\/sessions\/\d+$/.test(p) ||
+    p === '/account' ||
+    p === '/'
+  );
+}
+
 async function centerLicenseGuard(req, res, next) {
   try {
     if (!req.user || req.user.role !== 'center' || !req.user._center) return next();
@@ -115,7 +130,19 @@ async function centerLicenseGuard(req, res, next) {
     }
     const now = db.nowUtc();
     const expired = license.expires_at && license.expires_at < now;
-    if (license.status === 'revoked' || license.status === 'expired' || expired) {
+    const inactive = license.status === 'revoked' || license.status === 'expired' || expired;
+    if (inactive) {
+      // معمولاً «خواندن گزارش‌های موجود» مسدود نمی‌شود: داده ثبت‌شده متعلق به مرکز است
+      // و قطع دسترسی به آن، هم غیرمنصفانه است و هم برای تمدید انگیزه‌ای باقی نمی‌گذارد.
+      req.license = license;
+      req.licenseInactive = true;
+      // viewLocals پیش از این middleware اجرا شده است؛ بنابراین اینجا هم به‌روزرسانی می‌کنیم
+      res.locals.licenseInactive = true;
+      res.locals.license = license;
+      if (isReadOnlyReportRoute(req)) {
+        res.locals.licenseBanner = 'دوره اعتبار بسته این مرکز به پایان رسیده است؛ امکان مشاهده گزارش‌های قبلی وجود دارد اما اجرای آزمون جدید و ساخت کارت غیرفعال است. برای تمدید با پشتیبانی تماس بگیرید.';
+        return next();
+      }
       return res.status(403).render('errors/message', {
         title: 'لایسنس منقضی شده است',
         message: 'دوره اعتبار بسته این مرکز به پایان رسیده است. برای تمدید با پشتیبانی تماس بگیرید.',

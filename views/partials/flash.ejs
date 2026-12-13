@@ -3,3 +3,9 @@
     <div class="toast <%= flash.type || 'info' %>" data-autohide><%= flash.message %></div>
   </div>
 <% } %>
+<% if (typeof licenseBanner !== 'undefined' && licenseBanner) { %>
+  <div class="alert alert-warning no-print" style="margin:16px 0 0">
+    <span class="ico">⏳</span>
+    <div><b>بسته منقضی شده است.</b> <%= licenseBanner %></div>
+  </div>
+<% } %>
