@@ -430,10 +430,18 @@ function routes(router) {
       time: ids.sqlDate(new Date())
     };
   });
-  router.get('/readyz', { public: true, csrf: false }, async () => {
-    if (!config.isInstalled()) throw E.internal('not installed');
-    await db.ping();
-    return { ready: true };
+  router.get('/readyz', { public: true, csrf: false }, async (ctx) => {
+    // Readiness is a probe, not a fault: a monitor watching this URL must see
+    // 503 + a reason while the wizard is still open or MySQL is briefly away,
+    // never a 500 that looks like the app crashed.
+    if (!config.isInstalled()) return ctx.json({ ready: false, reason: 'not_installed' }, 503);
+    try { await db.ping(); }
+    catch (e) { return ctx.json({ ready: false, reason: 'database_unreachable', detail: e.code || e.message }, 503); }
+    let items = 0;
+    try { items = await db.value('SELECT COUNT(*) FROM test_items WHERE status = ?', ['active']); }
+    catch (e) { return ctx.json({ ready: false, reason: 'schema_missing', detail: e.code || e.message }, 503); }
+    if (!(items > 0)) return ctx.json({ ready: false, reason: 'empty_item_bank' }, 503);
+    return ctx.json({ ready: true, items: Number(items), node: process.version });
   });
 }
 

@@ -420,7 +420,8 @@ async function main() {
   let r = await G('/healthz', { accept: 'application/json' });
   check('GET /healthz', r.status === 200 && /"status"/.test(r.body), r.status + ' ' + r.body.slice(0, 90));
   r = await G('/readyz', { accept: 'application/json' });
-  check('GET /readyz', r.status === 200 || r.status === 503, r.status + ' ' + clean(r.body));
+  // 503 here would mean the probe cannot see the bank it just used to run a test
+  check('GET /readyz', r.status === 200 && /"ready":\s*true/.test(String(r.body)), r.status + ' ' + clean(r.body));
   for (const f of ['css/app.css', 'css/print.css', 'js/app.js', 'js/respondent.js', 'img/favicon.svg']) {
     r = await G('/assets/' + f);
     check('asset ' + f, r.status === 200 && r.body.length > 400, r.status + ' ' + (r.headers['content-type'] || ''));
