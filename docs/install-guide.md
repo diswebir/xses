@@ -104,7 +104,7 @@ Password:  (رمز انتخابی شما)
 
 | فیلد | مقدار |
 |---|---|
-| Host | `localhost` (تقریباً همیشه) |
+| Host | `localhost` (تقریباً همیشه). اگر فقط سوکت داشت: مسیر کامل مثل `/var/lib/mysql/mysql.sock` |
 | Port | `3306` |
 | نام پایگاه‌داده | `myuser_ravansanj` |
 | نام کاربری | `myuser_ravansanj` |
@@ -170,7 +170,7 @@ Password:  (رمز انتخابی شما)
 |---|---|---|
 | `ER_ACCESS_DENIED` | نام کاربری یا رمز غلط | نام کامل با پیشوند را وارد کنید |
 | `ER_BAD_DB_ERROR` | دیتابیس نیست | ویزارد خودش تلاش می‌کند بسازد؛ اگر نشد در MySQL Databases بسازید و کاربر را وصل کنید |
-| `ECONNREFUSED` | host غلط | `localhost` را امتحان کنید |
+| `ECONNREFUSED` | host غلط یا TCP بسته است | `localhost` را امتحان کنید؛ اگر جواب نداد مسیر سوکت (`/var/lib/mysql/mysql.sock`) را وارد کنید |
 | `ENOTFOUND` | host اشتباه | معمولاً `127.0.0.1` جواب می‌دهد |
 
 ### «دسترسی نوشتن» قرمز است

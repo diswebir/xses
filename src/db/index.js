@@ -55,11 +55,21 @@ const MYSQL_DATE_RE = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
  * ساخت اتصال MySQL واقعی.
  * @param {object} cfg {host, port, user, password, database, connectionLimit}
  */
+/**
+ * مقصد اتصال را از تنظیمات می‌سازد.
+ * اگر «میزبان» یک مسیر باشد (مثلاً /var/run/mysqld/mysqld.sock)، از سوکت یونیکس استفاده می‌شود؛
+ * برخی هاست‌های اشتراکی فقط سوکت MySQL را در دسترس می‌گذارند و TCP را می‌بندند.
+ */
+function endpointOf(cfg) {
+  const hostRaw = String((cfg && cfg.host) || 'localhost').trim();
+  const isSocket = hostRaw.startsWith('/') || /^\/.+\.sock$/.test(hostRaw);
+  return isSocket ? { socketPath: hostRaw } : { host: hostRaw, port: Number(cfg.port) || 3306 };
+}
+
 function createMysql(cfg) {
   if (!mysql2) throw new Error('درایور mysql2 نصب نیست. ابتدا npm install را اجرا کنید.');
   const pool = mysql2.createPool({
-    host: cfg.host || 'localhost',
-    port: Number(cfg.port) || 3306,
+    ...endpointOf(cfg),
     user: cfg.user,
     password: cfg.password || '',
     database: cfg.database,
@@ -333,8 +343,7 @@ async function testConnection(cfg) {
   let conn = null;
   try {
     conn = await mysql2.createConnection({
-      host: cfg.host || 'localhost',
-      port: Number(cfg.port) || 3306,
+      ...endpointOf(cfg),
       user: cfg.user,
       password: cfg.password || '',
       database: cfg.database || undefined,

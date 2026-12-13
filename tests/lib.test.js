@@ -138,6 +138,56 @@ test('تولید QR SVG', () => {
   assert.ok(svg2.length > svg.length);
 });
 
+test('اتصال MySQL: حالت سوکت یونیکس و TCP هر دو پشتیبانی می‌شوند', () => {
+  const db = require('../src/db');
+  const mysql2 = require('mysql2/promise');
+  const orig = mysql2.createPool;
+  let captured = null;
+  mysql2.createPool = (cfg) => {
+    captured = cfg;
+    return { end() {}, query() {}, getConnection() {}, on() {} };
+  };
+  try {
+    db.createMysql({ host: '/var/lib/mysql/mysql.sock', user: 'u', database: 'd' });
+    assert.strictEqual(captured.socketPath, '/var/lib/mysql/mysql.sock', 'مسیر سوکت باید socketPath شود');
+    assert.strictEqual(captured.host, undefined, 'در حالت سوکت host نباید ست شود');
+
+    db.createMysql({ host: 'localhost', port: 3307, user: 'u', database: 'd' });
+    assert.strictEqual(captured.host, 'localhost');
+    assert.strictEqual(captured.port, 3307);
+    assert.strictEqual(captured.socketPath, undefined);
+    assert.strictEqual(captured.timezone, 'Z', 'تاریخ‌ها باید UTC باشند');
+    assert.strictEqual(captured.charset, 'utf8mb4_unicode_ci');
+  } finally {
+    mysql2.createPool = orig;
+  }
+});
+
+test('تست اتصال ویزارد هم سوکت یونیکس را می‌فهمد', async () => {
+  const db = require('../src/db');
+  const mysql2 = require('mysql2/promise');
+  const orig = mysql2.createConnection;
+  let captured = null;
+  mysql2.createConnection = async (cfg) => {
+    captured = cfg;
+    return { query: async () => [[{ version: '8.0.36', charset: 'utf8mb4' }]] };
+  };
+  try {
+    const socketRes = await db.testConnection({ host: '/tmp/mysql.sock', user: 'u', database: 'd' });
+    assert.strictEqual(socketRes.ok, true);
+    assert.strictEqual(captured.socketPath, '/tmp/mysql.sock');
+    assert.strictEqual(captured.host, undefined);
+
+    const tcpRes = await db.testConnection({ host: 'db.example.com', port: 3307, user: 'u', database: 'd' });
+    assert.strictEqual(tcpRes.ok, true);
+    assert.strictEqual(captured.host, 'db.example.com');
+    assert.strictEqual(captured.port, 3307);
+    assert.strictEqual(captured.socketPath, undefined);
+  } finally {
+    mysql2.createConnection = orig;
+  }
+});
+
 test('متن‌های فارسی از حروف عربی استفاده نمی‌کنند (ي/ك/ة)', () => {
   const fs = require('fs');
   const path = require('path');
