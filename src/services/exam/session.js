@@ -115,6 +115,7 @@ async function resolveToken(publicCode, secret) {
   if (secret && sha256(secret) !== token.secret_hash) throw new ForbiddenError('لینک آزمون معتبر نیست.');
   if (token.status === 'revoked') throw new ForbiddenError('این کد آزمون لغو شده است.');
   if (token.status === 'consumed') throw new ConflictError('این کد آزمون قبلاً استفاده شده است و تنها یک بار قابل استفاده است.', 'TOKEN_CONSUMED');
+  if (token.status === 'expired') throw new ConflictError('مهلت استفاده از این کد آزمون به پایان رسیده است. لطفاً از مرکز خود کارت جدید بگیرید.', 'TOKEN_EXPIRED');
   if (db.nowUtc() > token.expires_at) throw new ConflictError('مهلت استفاده از این کد آزمون به پایان رسیده است.', 'TOKEN_EXPIRED');
   const exam = await db.get().get('SELECT * FROM exams WHERE id = ?', [token.exam_id]);
   if (!exam) throw new NotFoundError('آزمون مربوط به این کد یافت نشد.');

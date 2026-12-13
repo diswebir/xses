@@ -138,6 +138,26 @@ test('تولید QR SVG', () => {
   assert.ok(svg2.length > svg.length);
 });
 
+test('متن‌های فارسی از حروف عربی استفاده نمی‌کنند (ي/ك/ة)', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  const dirs = ['src', 'views', 'public/js'];
+  const bad = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (/\.(js|ejs)$/.test(e.name)) {
+        const txt = fs.readFileSync(full, 'utf8');
+        if (/[\u064A\u0643\u0629]/.test(txt)) bad.push(path.relative(root, full));
+      }
+    }
+  };
+  for (const d of dirs) if (fs.existsSync(path.join(root, d))) walk(path.join(root, d));
+  assert.deepStrictEqual(bad, [], 'حروف عربی در این فایل‌ها: ' + bad.join(', '));
+});
+
 test('دیکشنری i18n', () => {
   assert.strictEqual(t('app.name'), 'روان‌سنج');
   assert.strictEqual(t('auth.login'), 'ورود');

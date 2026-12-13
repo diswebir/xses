@@ -319,6 +319,20 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 30px 0; margin-to
 .exam-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 34px 20px; }
 .question-card { width: 100%; max-width: 700px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 40px 42px; }
 @media (max-width: 640px) { .question-card { padding: 28px 22px; } }
+/* موبایل: نوار بالای آزمون فشرده می‌شود تا فضا برای سوال بماند */
+@media (max-width: 560px) {
+  .exam-top { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+  .exam-top .brand small { display: none; }
+  .exam-top .brand { font-size: 0.85rem; }
+  .exam-progress { order: 3; flex-basis: 100%; max-width: none; }
+  .timer { padding: 6px 11px; font-size: 0.82rem; }
+  .exam-main { padding: 18px 12px; align-items: flex-start; }
+  .question-card { padding: 24px 18px; border-radius: 16px; }
+  .q-text { font-size: 1.08rem; line-height: 1.9; min-height: 3em; margin-bottom: 22px; }
+  .likert-opt { padding: 12px 13px; font-size: 0.92rem; gap: 11px; }
+  .exam-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .exam-foot .btn { width: 100%; }
+}
 .q-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--ink-3); margin-bottom: 18px; }
 .q-text { font-size: 1.35rem; font-weight: 700; line-height: 1.85; margin: 0 0 30px; color: var(--ink); min-height: 3.5em; }
 @media (max-width: 640px) { .q-text { font-size: 1.12rem; } }
@@ -352,7 +366,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 30px 0; margin-to
 .score-row .s-name { font-weight: 700; font-size: 0.92rem; }
 .score-row .s-name small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.76rem; }
 .score-bar { position: relative; height: 26px; background: linear-gradient(90deg, #eef0f8 0%, #eef0f8 100%); border-radius: 8px; overflow: hidden; }
-.score-bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; }
+.score-bar .fill { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 8px; }
 .score-bar .fill.high { background: linear-gradient(90deg, #ffb066, #f0832c); }
 .score-bar .fill.very_high { background: linear-gradient(90deg, #ff8a8a, #e5484d); }
 .score-bar .fill.low { background: linear-gradient(90deg, #7cc4ff, #2f8ff0); }
@@ -367,12 +381,16 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 30px 0; margin-to
 .tlevel.low { background: #e8f3ff; color: #1d6fbe; }
 .tlevel.very_low { background: var(--brand-soft); color: var(--brand); }
 .tlevel.average { background: var(--success-soft); color: var(--success); }
+.rec-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; background: #fbfbfe; border: 1px solid var(--line-2); border-radius: 12px; }
+.rec-ico { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--success-soft); color: var(--success); display: grid; place-items: center; font-size: 0.78rem; font-weight: 900; margin-top: 2px; }
+.rec-title { display: block; font-size: 0.93rem; color: var(--ink); margin-bottom: 4px; }
+.rec-text { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.95; }
 .facet-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 26px; }
 @media (max-width: 700px) { .facet-grid { grid-template-columns: 1fr; } }
 .facet-line { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; padding: 6px 0; }
 .facet-line .fname { width: 130px; color: var(--ink-2); flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .facet-line .fbar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
-.facet-line .fbar i { display: block; height: 100%; border-radius: 99px; }
+.facet-line .fbar i { display: block; height: 100%; border-radius: 99px; margin-right: 0; margin-left: auto; }
 .facet-line .fT { width: 34px; text-align: center; font-weight: 700; font-size: 0.8rem; color: var(--ink-2); flex: none; }
 .narrative-block h3 { font-size: 1.02rem; margin-bottom: 8px; }
 .narrative-block p { font-size: 0.94rem; }
@@ -382,13 +400,23 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 30px 0; margin-to
 .callout.attention { background: var(--warning-soft); border: 1px solid #f3e0bc; }
 .callout.info { background: #eef4ff; border: 1px solid #d8e5ff; }
 @media print {
-  .no-print, .sidebar, .topbar, .exam-top, .btn { display: none !important; }
-  body { background: #fff; }
-  .card, .report-hero { box-shadow: none; border: 1px solid #ddd; }
+  .no-print, .sidebar, .topbar, .exam-top, .btn, .toast-wrap, .skip-link, footer { display: none !important; }
+  body { background: #fff; color: #111; font-size: 10.5pt; }
+  .card, .report-hero { box-shadow: none !important; border: 1px solid #ddd; break-inside: avoid; }
   .app-shell { display: block; }
-  .content { padding: 0; }
+  .content { padding: 0; max-width: none; }
+  .container { max-width: none; padding: 0; }
   .report-hero { background: #f3f1ff !important; color: #111 !important; }
   .report-hero h1, .report-hero p, .report-hero .meta, .report-hero .meta b { color: #111 !important; }
+  /* هر بخش گزارش از صفحه جدید شروع نشود، اما وسط صفحه بریده نشود */
+  .card.mt-3 { break-inside: avoid; margin-bottom: 14pt; }
+  .card.mt-3 > .card-head { break-after: avoid; }
+  .card.mt-3 > .card-head h2 { break-after: avoid; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  a[href^="/"]::after { content: ''; }
+  @page { size: A4; margin: 14mm 12mm; }
 }
 
 /* ---------------- Utility ---------------- */
@@ -437,5 +465,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 30px 0; margin-to
 .skip-link:focus { top: 12px; color: #fff; }
 *:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
 
-/* RTL-specific */
-[dir="rtl"] .score-bar .fill { inset: 0 auto 0 0; }
+/* RTL: نوارها از سمت راست رشد می‌کنند (مطابق جهت خواندن) */
+[dir="rtl"] .score-bar .fill { right: 0; left: auto; }
+[dir="rtl"] .facet-line .fbar i { margin-right: 0; margin-left: auto; }
+/* مقدار عددی در انتهای نوار */
+.score-bar::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(24,32,54,.05); }

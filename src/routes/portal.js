@@ -154,6 +154,14 @@ router.get('/exam/:uuid', async (req, res, next) => {
     if (session.status === 'completed') {
       return res.redirect(`/exam/${session.uuid}/report`);
     }
+    if (session.status === 'abandoned') {
+      return res.status(410).render('portal/invalid', {
+        title: 'این آزمون بسته شده است',
+        message:
+          'زمان این آزمون به پایان رسیده یا به دلیل پاسخ‌های ناکافی نیمه‌کاره مانده است. لطفاً از مرکز خود یک کارت آزمون جدید بگیرید.',
+        code: 'SESSION_ABANDONED',
+      });
+    }
     // اگر جلسه تازه ساخته شده، آن را «در حال اجرا» کن و طرح را بساز
     if (session.status === 'created') {
       try {
@@ -164,14 +172,16 @@ router.get('/exam/:uuid', async (req, res, next) => {
         // ادامه می‌دهیم؛ data هم تلاش می‌کند
       }
     }
-    const client = session.client_id ? await db.get().get('SELECT * FROM clients WHERE id = ?', [session.client_id]) : null;
     const exam = await db.get().get('SELECT * FROM exams WHERE id = ?', [session.exam_id]);
     const center = await db.get().get('SELECT * FROM centers WHERE id = ?', [session.center_id]);
     const csrf = require('../lib/http').makeCsrf(config.app.appSecret, require('../lib/http').sessionFingerprint(req));
     res.render('portal/exam', {
       layout: 'exam-layout',
       title: 'آزمون در حال اجرا',
-      session, client, exam, center, csrfToken: csrf,
+      session,
+      exam,
+      center,
+      csrfToken: csrf,
       duration: exam.duration_min || 45,
     });
   } catch (e) {
@@ -316,6 +326,14 @@ router.get('/exam/:uuid/report', async (req, res, next) => {
         title: 'گزارش محرمانه است',
         message: 'برای مشاهده گزارش، از همان مرورگری که آزمون را انجام داده‌اید استفاده کنید. در صورت نیاز با مرکز خود تماس بگیرید.',
         code: 'GUEST_REQUIRED',
+      });
+    }
+    if (session.status === 'abandoned') {
+      return res.status(410).render('portal/invalid', {
+        title: 'گزارشی برای این آزمون صادر نشده',
+        message:
+          'این آزمون تکمیل نشده است (زمان تمام شده یا تعداد پاسخ‌ها کافی نبوده). برای دریافت گزارش، آزمون را از ابتدا و کامل انجام دهید. برای کارت جدید با مرکز خود تماس بگیرید.',
+        code: 'NO_REPORT',
       });
     }
     if (session.status !== 'completed') {

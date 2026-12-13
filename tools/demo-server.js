@@ -140,6 +140,11 @@ async function boot() {
     [1, exam.id, 'OPENTOKEN1', 'x', 'آقای آزمون‌دهنده', '09125556677', 'open', '2027-01-01 00:00:00', now, now]
   );
 
+  // همگام‌سازی سهمیه با تعداد واقعی کارت‌های صادرشده (چون در دمو مستقیم درج شدند)
+  await adapter.run(
+    'UPDATE licenses l SET clients_used = (SELECT COUNT(*) FROM tokens t WHERE t.center_id = l.center_id)'
+  );
+
   const { createApp } = require('../src/app');
   const app = createApp();
   const port = Number(process.env.PORT || 3000);

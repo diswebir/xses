@@ -112,7 +112,7 @@ test('بسته هاست: نام فایل خروجی و نسخه هم‌خوان 
 });
 
 test('اسناد تحویل موجودند', () => {
-  for (const f of ['agent.md', 'README.md', 'docs/blueprint.md', 'docs/install-guide.md', 'docs/api.md']) {
+  for (const f of ['agent.md', 'README.md', 'docs/blueprint.md', 'docs/install-guide.md', 'docs/api.md', 'docs/product-plan.md']) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), f);
   }
 });

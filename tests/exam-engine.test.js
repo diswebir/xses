@@ -212,3 +212,42 @@ test('اعتبارسنجی: پاسخ‌دهی بی‌دقت (attention شکست)
   assert.strictEqual(scores.validity.attention.passed, false);
   assert.ok(scores.validity.flags.length > 0);
 });
+
+test('نقاط قوت هرگز زیرمقیاس روان‌رنجوری نیست و توصیه‌ها ساختارمند هستند', () => {
+  const { computeScores } = require('../src/services/exam/scoring');
+  const { buildNarrative } = require('../src/services/exam/narrative');
+  const { ExamEngine, DEFAULT_SETTINGS } = require('../src/services/exam/engine');
+  const { questionRows } = require('../src/services/exam/loader');
+
+  const items = questionRows().map((r, i) => ({ ...r, id: i + 1 }));
+  const qmap = new Map(items.map((q) => [q.id, q]));
+
+  // پروفایل با روان‌رنجوری بسیار بالا و بقیه متوسط
+  const engine = new ExamEngine({ exam: {}, items, settings: DEFAULT_SETTINGS });
+  const { plan } = engine.createPlan({ seed: 99 });
+  const rs = [];
+  for (let g = 0; g < 400; g++) {
+    const st = { plan, responses: rs };
+    if (engine.isComplete(st).done) break;
+    const n = engine.nextItem(st);
+    if (!n) break;
+    const it = qmap.get(n.question_id);
+    let v = 2;
+    if (it.domain_code === 'N') v = it.reverse ? 0 : 4; // پاسخ‌هایی که N را بالا می‌برند
+    if (it.role === 'validity') v = it.expected_value != null ? Number(it.expected_value) : 1;
+    rs.push({ question_id: it.id, value: v, position: rs.length + 1, facet_code: it.facet_code, role: it.role, reverse: it.reverse, validity_type: it.validity_type });
+  }
+  const scores = computeScores({ questions: qmap, responses: rs });
+  const nar = buildNarrative(scores, { fullName: 'آزمون' });
+
+  const nStrengths = (scores.strengths || []).filter((x) => x.domainFa === 'روان‌رنجوری');
+  assert.deepStrictEqual(nStrengths, [], 'زیرمقیاس روان‌رنجوری نباید نقطه قوت باشد');
+  assert.ok(scores.challenges.some((x) => x.domainFa === 'روان‌رنجوری'), 'N بالا باید در حوزه‌های نیازمند توجه بیاید');
+  assert.ok(nar.recommendations.length > 0);
+  for (const r of nar.recommendations) {
+    assert.strictEqual(typeof r, 'object', 'توصیه باید ساختار {title,text} داشته باشد');
+    assert.ok(r.title && r.text, 'عنوان و متن توصیه الزامی است');
+  }
+  assert.ok(nar.limitations.length >= 4, 'محدودیت‌ها شامل سلب مسئولیت بالینی است');
+  assert.ok(!nar.recommendations.some((r) => /جای مصاحبه بالینی/.test(r.text)), 'سلب مسئولیت نباید در توصیه‌ها تکرار شود');
+});

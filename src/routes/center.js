@@ -28,10 +28,37 @@ function centerIdOf(req) {
 }
 
 /* ---------------------------------- داشبورد ---------------------------------- */
+/**
+ * آزادسازی سهمیه کارت‌های منقضی‌نشده که مهلتشان گذشته و هرگز استفاده نشده‌اند.
+ * بدون این کار، هر کارت رهاشده تا ابد یک واحد سهمیه را حبس می‌کند.
+ */
+async function releaseExpiredTokens(centerId) {
+  try {
+    const now = db.nowUtc();
+    const expired = await db.get().all(
+      "SELECT id FROM tokens WHERE center_id = ? AND status = 'open' AND expires_at < ?",
+      [centerId, now]
+    );
+    if (!expired.length) return 0;
+    for (const t of expired) {
+      await db.get().run("UPDATE tokens SET status = 'expired', updated_at = ? WHERE id = ?", [now, t.id]);
+    }
+    await db.get().run(
+      'UPDATE licenses SET clients_used = GREATEST(0, clients_used - ?), updated_at = ? WHERE center_id = ? AND status = ?',
+      [expired.length, now, centerId, 'active']
+    );
+    await audit({ actorType: 'system', centerId, action: 'token.expire', details: `released=${expired.length}` });
+    return expired.length;
+  } catch (e) {
+    return 0;
+  }
+}
+
 router.get('/', async (req, res, next) => {
   try {
     const cid = centerIdOf(req);
     if (!cid) return res.redirect('/admin');
+    await releaseExpiredTokens(cid);
     const now = db.nowUtc();
     const stats = {
       clients: await db.get().scalar('SELECT COUNT(*) AS c FROM clients WHERE center_id = ?', [cid]),
@@ -74,6 +101,7 @@ router.get('/', async (req, res, next) => {
 router.get('/tokens', async (req, res, next) => {
   try {
     const cid = centerIdOf(req);
+    await releaseExpiredTokens(cid);
     const status = cleanStr(req.query.status, 20);
     let sql = `SELECT t.*, e.name AS exam_name,
       (SELECT full_name FROM clients WHERE id = (SELECT client_id FROM sessions WHERE token_id = t.id)) AS client_name_session

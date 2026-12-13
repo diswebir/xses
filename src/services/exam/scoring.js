@@ -279,10 +279,29 @@ function computeScores({ questions, responses, norms }) {
 
   const overallValid = validityStatus.attention.passed && validityStatus.infrequency.passed && validityStatus.inconsistency.passed;
 
-  // نقاط قوت و چالش (بر اساس T)
+  // نقاط قوت و چالش (بر اساس T و «مطلوب بودن» آن بالا بودن)
+  // توجه: بالا بودن نمره در زیرمقیاس‌های روان‌رنجوری مطلوب نیست و نباید «نقطه قوت» نامیده شود.
+  const DESIRABLE_HIGH = {
+    N: false, // اضطراب، خشم، افسردگی، حساسیت، تکانشگری، آسیب‌پذیری
+    E: true,
+    O: true,
+    A: true,
+    C: true,
+  };
+  const FACET_DESIRABLE_HIGH = {
+    // استثناهای درون‌دامنه‌ای (اگر لازم شد اینجا اضافه شود)
+  };
+  const isDesirableHigh = (f) =>
+    Object.prototype.hasOwnProperty.call(FACET_DESIRABLE_HIGH, f.code)
+      ? FACET_DESIRABLE_HIGH[f.code]
+      : DESIRABLE_HIGH[f.domainCode || f.domain] !== false;
+
   const sortedFacets = facetScores.slice().sort((a, b) => b.T - a.T);
-  const strengths = sortedFacets.filter((f) => f.T >= 60).slice(0, 5);
-  const challenges = sortedFacets.filter((f) => f.T <= 40).slice(-5).reverse();
+  const strengths = sortedFacets.filter((f) => f.T >= 60 && isDesirableHigh(f)).slice(0, 5);
+  // چالش: نمره پایین در ویژگی مطلوب، یا نمره بالا در ویژگی نامطلوب (مثل N)
+  const challenges = sortedFacets
+    .filter((f) => (f.T <= 40 && isDesirableHigh(f)) || (f.T >= 60 && !isDesirableHigh(f)))
+    .slice(0, 5);
 
   // دامنه‌های شاخص
   const sortedDomains = domainScores.slice().sort((a, b) => b.T - a.T);

@@ -99,6 +99,7 @@ docs/                  blueprint.md · install-guide.md · api.md
 
 | سند | محتوا |
 |---|---|
+| [`docs/product-plan.md`](docs/product-plan.md) | سند برنامه و طرح حرفه‌ای: اهداف، دامنه، روش‌شناسی سنجش، سفرهای کاربر، برنامه اجرا، ریسک‌ها |
 | [`agent.md`](agent.md) | راهنمای عامل توسعه: قواعد، تله‌ها، کارهای رایج، چک‌لیست امنیت |
 | [`docs/blueprint.md`](docs/blueprint.md) | بلوپرینت فنی: معماری، مدل داده، الگوریتم موتور، ADRها، نقشه راه |
 | [`docs/install-guide.md`](docs/install-guide.md) | راهنمای گام‌به‌گام نصب روی cPanel + عیب‌یابی |

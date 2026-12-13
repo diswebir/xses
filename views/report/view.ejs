@@ -7,7 +7,7 @@
   const centerName = (center && center.name) || (nar.profile && nar.profile.centerName) || '';
   const dateStr = report && report.generated_at ? jalaliDateTime(report.generated_at) : jalaliDateTime(new Date());
   const levelFa = (lvl) => ({ very_high:'بسیار بالا', high:'بالا', average:'متوسط', low:'پایین', very_low:'بسیار پایین' }[lvl] || 'نامشخص');
-  const barWidth = (T) => Math.round(((T - 20) / 60) * 100); // 20..80 → 0..100
+  const barWidth = (T) => Math.max(2, Math.min(100, Math.round(((Number(T) - 20) / 60) * 100))); // 20..80 → 0..100 (با کلمپ)
   const domainByCode = {};
   doms.forEach(d => domainByCode[d.code] = d);
   const facetsByDomain = {};
@@ -181,7 +181,7 @@
     <section class="mt-3 grid grid-2" style="gap:14px">
       <div class="card card-pad">
         <div class="flex items-center gap-1 mb-1"><span style="font-size:1.2rem">🌟</span><h3 style="margin:0">نقاط قوت شاخص</h3></div>
-        <% if (!nar.strengths || !nar.strengths.length) { %><p class="small muted">هیچ زیرمقیاسی در محدوده «بالا» قرار نگرفت.</p><% } %>
+        <% if (!nar.strengths || !nar.strengths.length) { %><p class="small muted">در این پروفایل زیرمقیاس شاخصی در محدوده بالا (و مطلوب) دیده نشد.</p><% } %>
         <ul style="margin:0; padding-right:18px; font-size:.9rem; line-height:2">
           <% (nar.strengths || []).forEach(s => { %>
             <li><b><%= s.nameFa %></b> <span class="muted small">(<%= s.domainFa %>)</span> — T=<%= faT(s.T) %></li>
@@ -190,7 +190,7 @@
       </div>
       <div class="card card-pad">
         <div class="flex items-center gap-1 mb-1"><span style="font-size:1.2rem">🎯</span><h3 style="margin:0">حوزه‌های نیازمند توجه</h3></div>
-        <% if (!nar.challenges || !nar.challenges.length) { %><p class="small muted">هیچ زیرمقیاسی در محدوده «پایین» قرار نگرفت.</p><% } %>
+        <% if (!nar.challenges || !nar.challenges.length) { %><p class="small muted">در این پروفایل حوزه شاخصی نیازمند توجه ویژه دیده نشد.</p><% } %>
         <ul style="margin:0; padding-right:18px; font-size:.9rem; line-height:2">
           <% (nar.challenges || []).forEach(s => { %>
             <li><b><%= s.nameFa %></b> <span class="muted small">(<%= s.domainFa %>)</span> — T=<%= faT(s.T) %></li>
@@ -244,9 +244,17 @@
     <section class="card mt-3">
       <div class="card-head"><h2>توصیه‌های نهایی</h2></div>
       <div class="card-body">
-        <ul style="margin:0; padding-right:18px; line-height:2.1; font-size:.93rem">
-          <% nar.recommendations.forEach(r => { %><li><%= r %></li><% }) %>
-        </ul>
+        <div class="grid" style="gap:12px">
+          <% nar.recommendations.forEach(r => { %>
+            <div class="rec-item">
+              <div class="rec-ico" aria-hidden="true">✓</div>
+              <div>
+                <b class="rec-title"><%= typeof r === 'string' ? r : r.title %></b>
+                <% if (typeof r !== 'string' && r.text) { %><p class="rec-text"><%= r.text %></p><% } %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
       </div>
     </section>
   <% } %>
@@ -256,7 +264,6 @@
       <h3 style="font-size:.95rem">محدودیت‌ها و یادآوری مهم</h3>
       <ul style="margin:8px 0 0; padding-right:18px; font-size:.83rem; color:var(--ink-2); line-height:2">
         <% (nar.limitations || []).forEach(l => { %><li><%= l %></li><% }) %>
-        <li>این گزارش صرفاً یک ابزار خودگزارشی است و <b>جای تشخیص بالینی یا مشاوره تخصصی را نمی‌گیرد</b>.</li>
       </ul>
       <div class="divider"></div>
       <div class="flex items-center justify-between wrap gap-2 tiny muted">

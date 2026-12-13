@@ -231,5 +231,95 @@ test('جریان کامل HTTP', { skip: skip && 'نصب lite4mariadb و superte
     assert.ok(['ORDER', 'NOT_FOUND'].includes(bad.body.error.code), JSON.stringify(bad.body));
   });
 
+  await t.test('حالت‌های لبه: مهلت، رفرش، توکن نامعتبر، کوکی دستکاری‌شده', async () => {
+    // توکن جدید
+    let r = await centerAgent.get('/center/tokens/new');
+    r = await centerAgent.post('/center/tokens').type('form').send({ _csrf: csrfOf(r.text), client_name: 'تست لبه', ttl_hours: '24' });
+    const token = await db.get().get('SELECT * FROM tokens ORDER BY id DESC LIMIT 1');
+
+    const g = request.agent(app);
+    r = await g.get('/t/' + token.public_code);
+    assert.match(r.text, /شروع|خوش/);
+    r = await g.post('/t/' + token.public_code + '/start').type('form').send({ _csrf: csrfOf(r.text), given: 'الف', family: 'ب', mobile: '09120000011', gender: 'male', consent: '1' });
+    const url = r.headers.location;
+
+    // رفرش لینک کارت: باید به همان جلسه برگردد (نه جلسه جدید)
+    const again = await g.get('/t/' + token.public_code);
+    assert.strictEqual(again.status, 302);
+    assert.strictEqual(again.headers.location, url, 'رفرش نباید جلسه دوم بسازد');
+
+    // چند پاسخ سپس رفرش صفحه آزمون
+    for (let i = 0; i < 5; i++) {
+      const d = await g.get(url + '/data');
+      await g.post(url + '/answer').send({ question_id: d.body.data.question.id, value: 2, reaction_ms: 2000 });
+    }
+    const page = await g.get(url);
+    assert.strictEqual(page.status, 200);
+
+    // کوکی مهمان دستکاری‌شده
+    const session = await db.get().get('SELECT * FROM sessions ORDER BY id DESC LIMIT 1');
+    const bad = request.agent(app);
+    bad.set('Cookie', ['rs_guest=' + session.id + ':wrong-token-value']);
+    const tampered = await bad.get(url + '/data');
+    assert.strictEqual(tampered.status, 403, 'کوکی نامعتبر باید ۴۰۳ بدهد');
+
+    // اتمام مهلت: جلسه abandoned و بدون حلقه ریدایرکت
+    await db.get().run("UPDATE sessions SET deadline_at = '2020-01-01 00:00:00' WHERE id = ?", [session.id]);
+    const afterDeadline = await g.get(url + '/data');
+    assert.strictEqual(afterDeadline.body.data.done, true);
+    assert.strictEqual(afterDeadline.body.data.reason, 'deadline');
+    const answerAfter = await g.post(url + '/answer').send({ question_id: 1, value: 2 });
+    assert.strictEqual(answerAfter.body.ok, false);
+    const st = await db.get().get('SELECT status FROM sessions WHERE id = ?', [session.id]);
+    assert.strictEqual(st.status, 'abandoned');
+
+    // صفحه آزمون و گزارش برای جلسه نیمه‌کاره: پیام روشن، نه ریدایرکت حلقه‌ای
+    const examPage = await g.get(url);
+    assert.strictEqual(examPage.status, 410);
+    const rep = await g.get(url + '/report');
+    assert.strictEqual(rep.status, 410);
+    assert.match(rep.text, /تکمیل نشده|گزارش/);
+
+    // شناسه ناموجود
+    const unknown = await g.get('/exam/00000000-0000-4000-8000-000000000000');
+    assert.strictEqual(unknown.status, 404);
+  });
+
+  await t.test('چرخه سهمیه: ساخت، لغو و انقضای کارت', async () => {
+    const before = await db.get().get('SELECT clients_used FROM licenses LIMIT 1');
+    const base = Number(before.clients_used);
+
+    // ساخت ۳ کارت
+    for (let i = 0; i < 3; i++) {
+      const p = await centerAgent.get('/center/tokens/new');
+      const r = await centerAgent.post('/center/tokens').type('form').send({ _csrf: csrfOf(p.text), client_name: 'سهمیه ' + i, ttl_hours: '1' });
+      assert.strictEqual(r.status, 302);
+    }
+    let lic = await db.get().get('SELECT clients_used FROM licenses LIMIT 1');
+    assert.strictEqual(Number(lic.clients_used), base + 3, 'هر کارت یک واحد سهمیه');
+
+    // لغو یکی → آزادسازی
+    const open = await db.get().get("SELECT id FROM tokens WHERE status = 'open' ORDER BY id LIMIT 1");
+    const page = await centerAgent.get('/center/tokens/' + open.id);
+    const rv = await centerAgent.post('/center/tokens/' + open.id + '/revoke').type('form').send({ _csrf: csrfOf(page.text) });
+    assert.strictEqual(rv.status, 302);
+    lic = await db.get().get('SELECT clients_used FROM licenses LIMIT 1');
+    assert.strictEqual(Number(lic.clients_used), base + 2, 'لغو باید سهمیه را آزاد کند');
+
+    // انقضای بقیه → sweep هنگام باز کردن صفحه کارت‌ها
+    await db.get().run("UPDATE tokens SET expires_at = '2020-01-01 00:00:00' WHERE status = 'open'");
+    const list = await centerAgent.get('/center/tokens');
+    assert.strictEqual(list.status, 200);
+    lic = await db.get().get('SELECT clients_used FROM licenses LIMIT 1');
+    assert.strictEqual(Number(lic.clients_used), base, 'کارت منقضی باید سهمیه را آزاد کند');
+
+    // کارت منقضی به مراجع پیام روشن می‌دهد
+    const dead = await db.get().get("SELECT public_code FROM tokens WHERE status = 'expired' LIMIT 1");
+    assert.ok(dead);
+    const visit = await request(app).get('/t/' + dead.public_code);
+    assert.strictEqual(visit.status, 409);
+    assert.match(visit.text, /مهلت|پایان/);
+  });
+
   await adapter.close();
 });
