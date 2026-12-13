@@ -1,0 +1,22 @@
+<h5>همه جلسات مرکز</h5>
+<div class="card">
+  <div class="card-body">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>مرجع</th><th>آزمون</th><th>شروع</th><th>تکمیل</th><th>تخلف</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+      <tbody>
+        <% for (const s of sessions) { %>
+          <tr>
+            <td><%= s.referral_name %></td><td><%= s.test_name %></td><td><%= s.started_at %></td><td><%= s.completed_at || '—' %></td>
+            <td><span class="badge bg-<%= s.violation_count>0?'warning':'success' %>"><%= s.violation_count %></span></td>
+            <td><span class="badge bg-<%= s.status==='completed'?'success':'primary' %>"><%= s.status %></span></td>
+            <td>
+              <% if (s.status === 'completed') { %>
+                <a href="/test/result?token=<%= s.session_token %>" class="btn btn-sm btn-outline-success">گزارش</a>
+              <% } %>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

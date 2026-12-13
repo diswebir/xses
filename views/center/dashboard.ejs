@@ -1,0 +1,43 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><h6>مراجعین</h6><h2><%= stats.referralsCount %></h2></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><h6>فعال</h6><h2><%= stats.activeReferrals %></h2></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><h6>جلسات</h6><h2><%= stats.sessionsCount %></h2></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><h6>تکمیل شده</h6><h2><%= stats.completedSessions %></h2></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header"><h5>آخرین مراجعین</h5></div>
+      <div class="card-body">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>نام</th><th>کد ملی</th><th>جلسات</th><th>آخرین جلسه</th><th>عملیات</th></tr></thead>
+          <tbody>
+            <% for (const r of recentReferrals) { %>
+              <tr>
+                <td><%= r.full_name %></td><td><%= r.national_id || '—' %></td><td><%= r.session_count || 0 %></td>
+                <td><%= r.last_session || '—' %></td>
+                <td><a href="/center/referrals/<%= r.id %>" class="btn btn-sm btn-outline-primary">مشاهده</a></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header"><h5>آخرین جلسات</h5></div>
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>مرجع</th><th>آزمون</th><th>وضعیت</th></tr></thead>
+          <tbody>
+            <% for (const s of recentSessions) { %>
+              <tr><td><%= s.referral_name %></td><td><%= s.test_name %></td><td><span class="badge bg-<%= s.status==='completed'?'success':'primary' %>"><%= s.status %></span></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

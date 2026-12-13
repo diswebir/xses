@@ -1,0 +1,114 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h4><i class="bi bi-gear me-2"></i>نصب XSES — imposed員یツール</h4>
+        </div>
+        <div class="card-body">
+          <div id="step-1" class="step">
+            <h5>1. بررسی محیط</h5>
+            <p class="text-muted">نصب به صورت وبی است — نیازی به دسترسی SSH نیست.</p>
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Node.js <span class="badge bg-success">در دسترس است</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                MySQL (cPanel) <span class="badge bg-warning text-dark">در انتظار تنظیم</span>
+              </li>
+            </ul>
+            <button class="btn btn-primary w-100" onclick="location.href='/install?step=2'">anjut به تنظیم دیتابیس</button>
+          </div>
+
+          <div id="step-2" class="step d-none">
+            <h5>2. اطلاعات MySQL (cPanel)</h5>
+            <p class="text-muted">دیتابیس و کاربر را از بخش «MySQL Databases» در cPanel بسازید.</p>
+            <form id="dbForm">
+              <div class="mb-3">
+                <label class="form-label">Host</label>
+                <input type="text" name="host" class="form-control" value="localhost" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Port</label>
+                <input type="number" name="port" class="form-control" value="3306" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">کاربر دیتابیس</label>
+                <input type="text" name="user" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">رمز عبور دیتابیس</label>
+                <input type="password" name="password" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">نام دیتابیس</label>
+                <input type="text" name="database" class="form-control" required>
+              </div>
+              <div class="text-danger small mb-2" id="dbError"></div>
+              <button type="button" class="btn btn-primary w-100" onclick="checkDb()">اتصال را تست کن و ادامه ده</button>
+            </form>
+          </div>
+
+          <div id="step-3" class="step d-none">
+            <h5>3. ساخت حسابAdmin Super Admin</h5>
+            <form id="adminForm">
+              <div class="mb-3">
+                <label class="form-label">نام سایت</label>
+                <input type="text" name="siteName" class="form-control" value="XSES پلتفرم آزمون روانشناسی">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">نام کاربری مدیر</label>
+                <input type="text" name="adminUsername" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">ایمیل</label>
+                <input type="email" name="adminEmail" class="form-control">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">رمز عبور مدیر</label>
+                <input type="password" name="adminPassword" class="form-control" required>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" name="seedDemo" value="1" class="form-check-input" id="seedDemo">
+                <label class="form-check-label" for="seedDemo">نمونه مرکز نمایشی بسازد</label>
+              </div>
+              <div class="text-danger small mb-2" id="adminError"></div>
+              <button type="button" class="btn btn-success w-100" onclick="setup()">نصب را تکمیل کن</button>
+            </form>
+          </div>
+
+          <div id="step-done" class="step d-none text-center py-5">
+            <div class="text-success mb-3"><i class="bi bi-check-circle fs-1"></i></div>
+            <h4>نصب با موفقیت انجام شد!</h4>
+            <p class="text-muted">حالا می‌توانید وارد سیستم شوید و مراکز، بسته‌ها و آزمون‌ها را مدیریت کنید.</p>
+            <a href="/" class="btn btn-primary">ورود به داشبورد</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function checkDb() {
+  const form = document.getElementById('dbForm');
+  const data = Object.fromEntries(new FormData(form));
+  const r = await fetch('/install/check-db', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+  const j = await r.json();
+  const err = document.getElementById('dbError');
+  if (!j.ok) { err.textContent = j.error; return; }
+  document.getElementById('step-2').classList.add('d-none');
+  document.getElementById('step-3').classList.remove('d-none');
+}
+async function setup() {
+  const form = document.getElementById('adminForm');
+  const dbForm = document.getElementById('dbForm');
+  const data = { ...Object.fromEntries(new FormData(dbForm)), ...Object.fromEntries(new FormData(form)) };
+  const r = await fetch('/install/setup', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+  const j = await r.json();
+  const err = document.getElementById('adminError');
+  if (!j.ok) { err.textContent = j.error; return; }
+  document.getElementById('step-3').classList.add('d-none');
+  document.getElementById('step-done').classList.remove('d-none');
+}
+</script>

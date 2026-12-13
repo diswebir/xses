@@ -1,0 +1,128 @@
+<div class="container test-container mt-3">
+  <div class="row">
+    <div class="col-12">
+      <div class="card mb-3">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+          <div>
+            <strong><%= test.name %></strong> — <%= referral.full_name %>
+          </div>
+          <div class="text-end">
+            <span id="timer" class="badge bg-danger">00:00</span>
+            <span class="badge bg-info ms-2">سوال <span id="qNum">0</span></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="progress-bar-custom mb-3"><div class="progress-fill" id="progressFill"></div></div>
+          <small class="text-muted">پیشرفت: <span id="progressText">0%</span> |gliederえる فsetها: <span id="facetText">—</span></small>
+
+          <div id="questionArea" class="question-card" style="min-height: 320px;">
+            <div class="text-center py-4"><div class="spinner-border text-primary"></div><div class="mt-2">در حال بارگذاری سوال...</div></div>
+          </div>
+
+          <div id="controls" class="d-none mt-3 text-end">
+            <button class="btn btn-primary" id="nextBtn" onclick="submitAnswer()">پاسخ و سوال بعدی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning d-none" id="violationAlert">
+    <i class="bi bi-exclamation-triangle me-1"></i> <span id="violationMsg">تذکر امنیتی</span>
+  </div>
+
+  <div class="modal fade" id="finishModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header bg-success text-white"><h5>آزمون به پایان رسید</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">تمام بخش‌ها اندازه‌گیری شدند یا زمان تمام شد. گزارش می‌گیرید؟</div>
+      <div class="modal-footer"><a href="/test/result?token=<%= token %>" class="btn btn-success">مشاهده گزارش نهایی</a></div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+const sessionToken = '<%= token %>';
+const timeLimitMinutes = <%= timeLimitMinutes || 45 %>;
+let currentItem = null;
+let violations = 0;
+
+// Anti-cheat: visibility change
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) logViolation('visibility_hidden', 'Tab switched / window hidden');
+});
+window.addEventListener('beforeunload', () => logViolation('fullscreen_exit', 'Page leave attempt'));
+document.addEventListener('copy', () => logViolation('copy_paste', 'Copy attempted'));
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); logViolation('right_click', 'Right click blocked'); });
+
+function logViolation(type, detail) {
+  violations++;
+  fetch('/test/violation', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:sessionToken,type,detail})});
+  const al = document.getElementById('violationAlert');
+  al.classList.remove('d-none'); document.getElementById('violationMsg').textContent = `تذکر ${violations}: ${detail}`;
+}
+
+async function loadItem() {
+  const r = await fetch(`/test/next-item?token=${sessionToken}`);
+  const j = await r.json();
+  if (j.done) {
+    if (j.terminated) { alert('آزمون به دلیل많은 تذکر امنیتی متوقف شد.'); location.href='/'; return; }
+    new bootstrap.Modal(document.getElementById('finishModal')).show();
+    return;
+  }
+  currentItem = j.item;
+  document.getElementById('qNum').textContent = j.progress.totalAsked;
+  document.getElementById('progressFill').style.width = j.progress.percent + '%';
+  document.getElementById('progressText').textContent = j.progress.percent + '%';
+  document.getElementById('facetText').textContent = currentItem.facet_title || currentItem.facet;
+
+  const qa = document.getElementById('questionArea');
+  qa.innerHTML = `
+    <div class="text-danger mb-3"><strong>هشدار:</strong> لطفاً فقط یک بار پاسخ دهید و منوی مرورگر را نبازید.</div>
+    <h5>${escapeHtml(currentItem.content)}</h5>
+    <div class="d-grid">
+      <button class="choice-btn" onclick="selectChoice(this, 1)">1 - به شدت مخالف</button>
+      <button class="choice-btn" onclick="selectChoice(this, 2)">2 - مخالف</button>
+      <button class="choice-btn" onclick="selectChoice(this, 3)">3 - هنوز-care</button>
+      <button class="choice-btn" onclick="selectChoice(this, 4)">4 - موافق</button>
+      <button class="choice-btn" onclick="selectChoice(this, 5)">5 - به شدت موافق</button>
+    </div>
+  `;
+  document.getElementById('controls').classList.add('d-none');
+}
+
+let selectedAnswer = null;
+function selectChoice(btn, val) {
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedAnswer = val;
+  document.getElementById('controls').classList.remove('d-none');
+}
+
+async function submitAnswer() {
+  if (selectedAnswer === null) return alert('یک گزینه انتخاب کنید');
+  const start = window._qStart || Date.now();
+  const rt = Date.now() - start;
+  await fetch('/test/answer', {
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token:sessionToken, item_id: currentItem.id, answer: selectedAnswer, response_time_ms: rt})
+  });
+  selectedAnswer = null;
+  window._qStart = Date.now();
+  loadItem();
+}
+
+window._qStart = Date.now();
+loadItem();
+
+// Timer
+let seconds = timeLimitMinutes * 60;
+setInterval(() => {
+  seconds--;
+  if (seconds <= 0) { clearInterval(); location.href = `/test/result?token=${sessionToken}`; return; }
+  const m = Math.floor(seconds/60).toString().padStart(2,'0');
+  const s = (seconds%60).toString().padStart(2,'0');
+  document.getElementById('timer').textContent = m + ':' + s;
+}, 1000);
+
+function escapeHtml(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+</script>

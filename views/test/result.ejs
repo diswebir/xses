@@ -1,0 +1,80 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+          <h5><i class="bi bi-file-earmark-richtext me-2"></i>گزارش نهایی آزمون NEO PI-R</h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-4">
+            <div class="col-md-6"><p><strong>نام:</strong> <%= (result && result.sessionInfo && result.sessionInfo.referralName) || (referral && referral.full_name) || '—' %></p></div>
+            <div class="col-md-6"><p><strong>مرکز:</strong> <%= (result && result.sessionInfo && result.sessionInfo.centerName) || '—' %></p></div>
+          </div>
+
+          <% if (result) { %>
+            <div class="mb-4">
+              <h6>خلاصه کلی</h6>
+              <pre class="bg-light p-3 rounded"><%= result.overallSummary %></pre>
+            </div>
+
+            <h6>شاخه‌ها (Domains)</h6>
+            <div class="row g-3 mb-4">
+              <% for (const d of result.domainSummary) { %>
+                <div class="col-md-4">
+                  <div class="card text-center">
+                    <div class="card-body">
+                      <h6><%= d.title %></h6>
+                      <div class="fs-4 fw-bold"><%= d.mean.toFixed(2) %></div>
+                      <small>T: <%= d.tScore %> | percentil: <%= d.percentile %></small>
+                      <div class="mt-2"><span class="badge bg-<%= d.band.band==='high'?'success': d.band.band==='average'?'info':'secondary' %>"><%= d.band.label %></span></div>
+                    </div>
+                  </div>
+                </div>
+              <% } %>
+            </div>
+
+            <h6>فsetها (Facets)</h6>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead><tr><th>فset</th><th>نمره خام</th><th>T</th><th>percentil</th><th>وضعیت</th><th>تفسیر</th></tr></thead>
+                <tbody>
+                  <% for (const f of result.facets) { %>
+                    <tr>
+                      <td><strong><%= f.title %></strong></td>
+                      <td><%= f.rawMean.toFixed(2) %></td>
+                      <td><%= f.tScore %></td>
+                      <td><%= f.percentile %></td>
+                      <td><span class="badge bg-<%= f.band.band==='high'?'success': f.band.band==='average'?'info':'secondary' %>"><%= f.band.label %></span></td>
+                      <td><%= f.interpretation %></td>
+                    </tr>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-4">
+              <h6>سنجش صحت پاسخ‌ها</h6>
+              <pre class="bg-light p-3 rounded"><%= result.validity %></pre>
+            </div>
+
+            <div class="mt-4">
+              <h6>توصیه‌ها</h6>
+              <pre class="bg-light p-3 rounded"><%= result.recommendations %></pre>
+            </div>
+
+            <div class="mt-4 text-muted small"><%= result.disclaimer %></div>
+
+          <% } else if (session.status === 'completed') { %>
+            <div class="alert alert-info">گزارش در حال Proses است یا هنوز ثبت نشده است.</div>
+          <% } else { %>
+            <div class="alert alert-warning">آزمون هنوز تکمیل نشده است.</div>
+          <% } %>
+
+        </div>
+        <div class="card-footer">
+          <a href="/" class="btn btn-outline-secondary">بازگشت</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
