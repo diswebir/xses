@@ -50,7 +50,7 @@ node app.js                 # http://localhost:3000  →  /install
 app/          نرم‌افزار اجرایی ← همین داخل ZIP نصبی است
   app.js  server.js  .htaccess  package.json
   config/  database/{migrations,seeds}  data/{logs,cache,exports,uploads}
-  src/{core,http,modules,domain,services}  views/  public/{css,js,img}
+  src/{core,http,modules,domain,services,views}  public/{css,js,img}
 docs/         00-PLAN + راهنماهای فارسی (INSTALL/RUNBOOK/USER-GUIDE)
 tools/        بسته‌سازی، شبیه‌سازی، روان‌سنجی، عیب‌یابی
 tests/        تست دود HTTP

@@ -24,9 +24,9 @@
 | `app/src/core/` | config، logger، ids (تقویم جلالی، uid، slug)، validate، crypto، db |
 | `app/src/http/` | سرور، روتر، sessions، csrf، rate-limit، static |
 | `app/src/modules/` | یک فایل به‌ازای هر نقش: install, admin, centers, center, access, qr, respondent, runtime, reports |
-| `app/src/domain/` | منطق روان‌سنجی: neo-bank (بانک ۲۹۵ آیتم)، neo-meta، scoring، adaptive |
+| `app/src/domain/` | منطق روان‌سنجی: neo-bank (بانک ۲۹۵ آیتم)، neo-meta، neo-text، adaptive، grm، scoring، validity، integrity، narratives، report |
 | `app/src/services/` | jobs (cron)، exports، payment، notify |
-| `app/views/` | توابع HTML سمت سرور (بدون موتور قالب) |
+| `app/src/views/` | توابع HTML سمت سرور (بدون موتور قالب) — داخل `src` است، نه `app/views` |
 | `app/public/js/respondent.js` | صف آفلاین پاسخ‌دهنده + ردپای محیطی |
 | `app/database/migrations/*.sql` | DDL — idempotent (`CREATE TABLE IF NOT EXISTS`) |
 | `app/database/seeds/*.js` | سید بانک و طرح‌ها (QR/OTP با مقدار **رمزنگاری‌شده**) |
@@ -98,9 +98,16 @@ node tools/build-package.js && node tools/verify.js   # دروازهٔ بسته�
 
 ## ۶) کارهای باز (طبق `docs/00-PLAN.md`)
 
-- `docs/01-BLUEPRINT.md` … `docs/12-QA-CHECKLIST.md` (فهرست §۱۶)
+**انجام‌شده:** `docs/01-BLUEPRINT.md` (معماری، چرخهٔ درخواست، ERD، ADRها)،
+`docs/02-DB-SCHEMA.md` (تولیدشده با `tools/gen-schema-doc.js` — بعد از هر تغییر DDL
+دوباره بسازید)، `tools/readability.js`، `tools/neo-import.js`،
+`tools/build-package.js`، `tools/verify.js`، راهنماهای `INSTALL-FA` / `RUNBOOK-FA` /
+`USER-GUIDE-FA`، `README.md`، `AGENTS.md`.
+
+**باقی‌مانده:**
+- `docs/03-API-SPEC.md` … `docs/12-QA-CHECKLIST.md` (فهرست §۱۶)
 - `tools/calibrate.js` (برآورد a/b از دادهٔ انباشته)، `tools/loadtest.js`
 - `.agents/` (تعریف نقش‌ها)، هنجار بومی‌سازی‌شده، درگاه پرداخت
-- حذف دادهٔ واقعاً فیزیکی در پایان `retentionDays` (فعلاً `anonymized`)
+- حذف فیزیکی داده در پایان `retentionDays` (فعلاً `anonymized`)
 
 قبل از شروع هر مورد، این فایل را به‌روز کنید تا عامل بعدی دوباره کشف‌اش نکند.
