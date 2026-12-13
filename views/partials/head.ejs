@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= title %> | <%= siteName %></title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= locals.hideNav ? 'bare' : '' %>"<%= locals.testMode ? ' data-test="1"' : '' %>>
+<% if (!locals.hideNav) { %>
+<header class="top">
+  <div class="brand"><%= siteName %></div>
+  <% if (user) { %>
+  <nav>
+    <% if (user.role === 'superadmin') { %><a href="/admin">پنل مدیر کل</a><% } else { %><a href="/center">پنل مرکز</a><% } %>
+    <span class="muted"><%= user.name %></span>
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">خروج</button></form>
+  </nav>
+  <% } %>
+</header>
+<% } %>
+<main class="wrap">

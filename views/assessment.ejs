@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.text %></div><% } %>
+<section class="card">
+<h1>آزمون: <%= a.full_name %></h1>
+<p>وضعیت: <span class="badge <%= a.status %>"><%= {pending:'منتظر ورود',in_progress:'در حال آزمون',completed:'تکمیل شده',expired:'منقضی'}[a.status] %></span>
+ <span class="muted">پاسخ‌های ثبت‌شده: <%= answered %></span></p>
+<% if (a.status === 'completed') { %>
+  <p><a class="btn" href="/center/assessments/<%= a.id %>/print" target="_blank">مشاهده و چاپ گزارش</a></p>
+<% } else if (a.status !== 'expired') { %>
+<div class="grid2">
+<div>
+  <p>این QR را به مراجعه‌کننده نشان دهید یا لینک را بفرستید:</p>
+  <img class="qr" src="<%= qr %>" alt="QR آزمون" width="260" height="260">
+  <div class="link-box"><%= link %></div>
+</div>
+<div>
+  <h2>راهنما برای منشی</h2>
+  <ul>
+    <li>مراجعه‌کننده با گوشی QR را اسکن می‌کند.</li>
+    <li>ثبت‌نام کوتاه و تأیید رضایت انجام می‌شود.</li>
+    <li>آزمون حدود ۲۰ تا ۳۰ دقیقه طول می‌کشد.</li>
+    <li>لینک تا <strong>۷۲ ساعت</strong> معتبر است.</li>
+    <li>نتیجه فقط برای مرکز قابل مشاهده است.</li>
+  </ul>
+  <% if (a.status === 'pending') { %>
+  <form method="post" action="/center/assessments/<%= a.id %>/regenerate"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn secondary">ساخت QR جدید (لینک قبلی باطل شود)</button></form>
+  <% } %>
+</div></div>
+<% } else { %>
+  <div class="flash error">مهلت این آزمون گذشته است. آزمون جدید بسازید.</div>
+<% } %>
+</section>
+<%- include('partials/foot') %>

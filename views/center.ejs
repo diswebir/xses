@@ -1,0 +1,52 @@
+<%- include('partials/head') %>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.text %></div><% } %>
+<section class="card">
+<h1><%= center.name %></h1>
+<div class="grid-cards">
+  <div class="stat"><span class="muted">بسته</span><b style="font-size:1rem"><%= pkg ? pkg.name : 'بدون بسته' %></b></div>
+  <div class="stat"><span class="muted">باقی‌مانده مراجعه</span><b><%= status.ok ? status.remaining : 0 %></b></div>
+  <div class="stat"><span class="muted">اعتبار تا</span><b style="font-size:1rem"><%= center.package_expires_at ? new Date(center.package_expires_at).toISOString().slice(0,10) : '—' %></b></div>
+</div>
+<% if (!status.ok) { %><div class="flash error"><%= status.reason %></div><% } %>
+</section>
+
+<section class="card">
+<h2>ثبت مراجعه و ساخت QR آزمون</h2>
+<p class="muted">برای هر مراجعه یک QR ساخته می‌شود. مراجعه‌کننده با اسکن آن، ثبت‌نام می‌کند و آزمون را انجام می‌دهد.</p>
+<form method="post" action="/center/patients" class="grid2">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>نام مراجعه‌کننده<input name="full_name" required minlength="2"></label>
+<label>تلفن (اختیاری)<input name="phone"></label>
+<div class="full"><button class="btn" <%= status.ok ? '' : 'disabled' %>>ساخت آزمون و QR</button></div>
+</form>
+</section>
+
+<section class="card">
+<h2>مراجعین مرکز</h2>
+<% if (!patients.length) { %><p class="muted">هنوز مراجعه‌ای ثبت نشده است.</p><% } else { %>
+<table><thead><tr><th>نام</th><th>تلفن</th><th>آخرین وضعیت</th><th></th></tr></thead><tbody>
+<% patients.forEach(function(p){ %>
+<tr><td><%= p.full_name %></td><td><%= p.phone || '' %></td>
+<td><% if (p.last_status) { %><span class="badge <%= p.last_status %>"><%= {pending:'منتظر ورود',in_progress:'در حال آزمون',completed:'تکمیل شده',expired:'منقضی'}[p.last_status] %></span><% } else { %>—<% } %></td>
+<td><% if (p.last_assessment_id) { %><a href="/center/assessments/<%= p.last_assessment_id %>">مشاهده</a><% } %></td></tr>
+<% }) %></tbody></table>
+<% } %>
+</section>
+
+<% if (user.role === 'owner') { %>
+<section class="card">
+<h2>منشی‌ها</h2>
+<form method="post" action="/center/staff" class="grid2">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>نام<input name="name" required></label>
+<label>ایمیل<input type="email" name="email" required></label>
+<label class="full">رمز (حداقل ۱۰ کاراکتر)<input type="password" name="password" minlength="10" required></label>
+<div class="full"><button class="btn secondary">افزودن منشی</button></div>
+</form>
+<table><tbody>
+<% staff.forEach(function(s){ %><tr><td><%= s.name %></td><td dir="ltr"><%= s.email %></td><td><span class="badge <%= s.status === 'active' ? 'valid' : 'invalid' %>"><%= s.status === 'active' ? 'فعال' : 'غیرفعال' %></span></td>
+<td><form method="post" action="/center/staff/<%= s.id %>/status" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn secondary"><%= s.status === 'active' ? 'غیرفعال' : 'فعال' %></button></form></td></tr><% }) %>
+</tbody></table>
+</section>
+<% } %>
+<%- include('partials/foot') %>

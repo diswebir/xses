@@ -1,0 +1,12 @@
+<%- include('partials/head', { hideNav: true }) %>
+<section class="card narrow">
+<h1>ورود</h1>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/login">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>ایمیل<input type="email" name="email" required autocomplete="username"></label>
+<label>رمز عبور<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="btn">ورود</button>
+</form>
+</section>
+<%- include('partials/foot') %>

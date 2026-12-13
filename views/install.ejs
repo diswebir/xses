@@ -1,0 +1,34 @@
+<%- include('partials/head', { hideNav: true }) %>
+<section class="card narrow">
+<h1>نصب‌کننده پلتفرم</h1>
+<p class="muted">این مرحله فقط یک‌بار اجرا می‌شود. اطلاعات دیتابیس MySQL را از بخش cPanel → MySQL Databases بردارید.</p>
+<h2>۱. بررسی محیط</h2>
+<ul class="checks">
+<% checks.forEach(function(c){ %><li class="<%= c.ok ? 'ok' : 'bad' %>"><%= c.ok ? '✔' : '✖' %> <%= c.label %>: <%= c.value %></li><% }) %>
+</ul>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/install" id="installForm">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<h2>۲. اتصال به MySQL</h2>
+<div class="grid2">
+<label>Host<input name="dbHost" value="<%= values.dbHost || 'localhost' %>" required></label>
+<label>Port<input name="dbPort" value="<%= values.dbPort || 3306 %>" required></label>
+<label>نام دیتابیس<input name="dbName" value="<%= values.dbName || '' %>" required></label>
+<label>نام کاربری MySQL<input name="dbUser" value="<%= values.dbUser || '' %>" required></label>
+<label class="full">رمز MySQL<input type="password" name="dbPass" value=""></label>
+</div>
+<button type="button" class="btn secondary" id="testDb">تست اتصال</button>
+<span id="testResult" class="muted"></span>
+<h2>۳. تنظیمات سایت و مدیر کل</h2>
+<div class="grid2">
+<label>نام پلتفرم / کلینیک<input name="siteName" value="<%= values.siteName || 'پلتفرم آزمون‌های روان‌شناسی' %>"></label>
+<label>آدرس عمومی سایت (اختیاری)<input name="baseUrl" placeholder="https://example.com" value="<%= values.baseUrl || '' %>"></label>
+<label>نام مدیر کل<input name="adminName" value="<%= values.adminName || '' %>" required></label>
+<label>ایمیل مدیر کل<input type="email" name="adminEmail" value="<%= values.adminEmail || '' %>" required></label>
+<label class="full">رمز مدیر کل (حداقل ۱۰ کاراکتر)<input type="password" name="adminPass" minlength="10" required></label>
+</div>
+<button class="btn">نصب و اتصال خودکار به MySQL</button>
+</form>
+</section>
+<script src="/install.js"></script>
+<%- include('partials/foot') %>

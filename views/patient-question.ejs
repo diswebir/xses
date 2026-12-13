@@ -1,0 +1,16 @@
+<%- include('partials/head', { hideNav: true, testMode: true }) %>
+<section class="card narrow">
+<div class="muted">پیشرفت تقریبی: <%= progress.percent %>٪</div>
+<div class="progress"><span style="width:<%= progress.percent %>%"></span></div>
+<p class="muted">لطفاً با دقت پاسخ دهید. پاسخ قبلی قابل تغییر نیست.</p>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<div class="question"><%= q.text %></div>
+<form method="post" action="/t/<%= token %>/answer" id="answerForm" class="likert">
+<input type="hidden" name="code" value="<%= q.code %>">
+<input type="hidden" name="tabs" id="tabsField" value="0">
+<% likert.forEach(function(l){ %>
+<button type="submit" name="value" value="<%= l.value %>"><%= l.label %></button>
+<% }) %>
+</form>
+</section>
+<%- include('partials/foot') %>

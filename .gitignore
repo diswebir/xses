@@ -1,0 +1,6 @@
+node_modules/
+config/app.json
+config/install.lock
+release/
+*.log
+.env

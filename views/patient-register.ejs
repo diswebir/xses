@@ -1,0 +1,16 @@
+<%- include('partials/head', { hideNav: true }) %>
+<section class="card narrow">
+<h1>ثبت‌نام قبل از آزمون</h1>
+<p class="muted">اطلاعات شما فقط برای مرکز درمانی‌ای که آزمون را تعریف کرده، قابل مشاهده است.</p>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/t/<%= token %>/register">
+<label>نام و نام خانوادگی<input name="full_name" value="<%= name || '' %>" required minlength="2"></label>
+<label>سال تولد (شمسی یا میلادی: میلادی)<input type="number" name="birth_year" min="1920" max="2100" required></label>
+<label>جنسیت
+<select name="gender" required><option value="">انتخاب کنید</option><option value="female">زن</option><option value="male">مرد</option><option value="other">سایر</option></select></label>
+<label><input type="checkbox" name="consent" value="yes" style="width:auto"> با ثبت پاسخ‌ها و استفاده از آن‌ها برای ارزیابی توسط مرکز موافقم.</label>
+<button class="btn">ثبت‌نام و شروع آزمون</button>
+</form>
+<p class="muted">راهنما: در این آزمون جمله‌ها را بخوانید و هرکدام را که بیشتر درباره خودتان صدق می‌کند انتخاب کنید. «درست یا غلط» وجود ندارد؛ سریع و صادقانه پاسخ دهید. پاسخ را نمی‌توانید به عقب برگردانید.</p>
+</section>
+<%- include('partials/foot') %>
