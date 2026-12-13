@@ -1,0 +1,82 @@
+<div class="page-head">
+  <div>
+    <h1><%= center.name %></h1>
+    <p class="sub"><%= [center.city, center.province].filter(Boolean).join(' · ') || 'بدون آدرس' %> · ایجادشده در <%= jalali(center.created_at) %></p>
+  </div>
+  <div class="head-actions">
+    <a href="/admin/centers" class="btn btn-ghost">بازگشت</a>
+    <form method="post" action="/admin/centers/<%= center.id %>/status" style="display:inline">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="status" value="<%= center.status === 'active' ? 'suspended' : 'active' %>">
+      <button class="btn <%= center.status === 'active' ? 'btn-danger' : 'btn-success' %>" type="submit"><%= center.status === 'active' ? 'غیرفعال‌سازی' : 'فعال‌سازی' %></button>
+    </form>
+  </div>
+</div>
+
+<div class="grid grid-4 mb-2">
+  <div class="card stat"><div class="k">مراجعین</div><div class="v"><%= faInt(counts.clients) %></div></div>
+  <div class="card stat"><div class="k">آزمون‌ها</div><div class="v"><%= faInt(counts.sessions) %></div><div class="foot"><%= faInt(counts.completed) %> تکمیل</div></div>
+  <div class="card stat"><div class="k">کارت‌های آزمون</div><div class="v"><%= faInt(counts.tokens) %></div></div>
+  <div class="card stat"><div class="k">وضعیت</div><div class="v" style="font-size:1.2rem"><span class="badge <%= center.status === 'active' ? 'badge-success' : 'badge-danger' %>"><%= center.status === 'active' ? 'فعال' : 'غیرفعال' %></span></div></div>
+</div>
+
+<div class="grid grid-2" style="gap:18px">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">اطلاعات تماس</h3></div>
+    <div class="card-body small">
+      <p>مدیر: <b><%= center.owner_name || '—' %></b></p>
+      <p>موبایل: <span class="ltr mono"><%= center.mobile || '—' %></span></p>
+      <p>تلفن: <span class="ltr mono"><%= center.phone || '—' %></span></p>
+      <p>ایمیل: <span class="ltr"><%= center.email || '—' %></span></p>
+      <p>آدرس: <%= center.address || '—' %></p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">حساب‌های مرکز</h3></div>
+    <div class="card-body" style="padding:0">
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>کاربر</th><th>نام</th><th>آخرین ورود</th><th></th></tr></thead>
+        <tbody>
+          <% accounts.forEach(a => { %>
+            <tr>
+              <td class="mono"><%= a.username %></td>
+              <td><%= a.name %></td>
+              <td class="tiny muted"><%= a.last_login_at ? jalaliDateTime(a.last_login_at) : '—' %></td>
+              <td>
+                <details><summary class="btn btn-ghost btn-sm">تغییر رمز</summary>
+                  <form method="post" action="/admin/centers/<%= center.id %>/reset-password" class="mt-1">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <input type="hidden" name="account_id" value="<%= a.id %>">
+                    <input class="input ltr" name="password" placeholder="رمز جدید" minlength="8" required>
+                    <button class="btn btn-primary btn-sm mt-1" type="submit">ذخیره</button>
+                  </form>
+                </details>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-head"><h3 style="margin:0">لایسنس‌ها</h3></div>
+  <div class="card-body" style="padding:0">
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>کد</th><th>بسته</th><th>مصرف</th><th>وضعیت</th><th>انقضا</th></tr></thead>
+      <tbody>
+        <% licenses.forEach(l => { %>
+          <tr>
+            <td class="mono"><%= l.code %></td>
+            <td><%= l.package_name %></td>
+            <td><%= faNum(l.clients_used) %> / <%= faNum(l.client_limit) %></td>
+            <td><span class="badge <%= l.status === 'active' ? 'badge-success' : l.status === 'revoked' ? 'badge-danger' : 'badge-outline' %>"><%= l.status %></span></td>
+            <td class="tiny"><%= l.expires_at ? jalali(l.expires_at) : '—' %></td>
+          </tr>
+        <% }) %>
+        <% if (!licenses.length) { %><tr><td colspan="5" class="center muted">لایسنسی ثبت نشده است</td></tr><% } %>
+      </tbody>
+    </table></div>
+  </div>
+</div>

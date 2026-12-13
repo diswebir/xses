@@ -1,0 +1,76 @@
+<div class="page-head">
+  <div><h1>داشبورد مرکز</h1><p class="sub">خلاصه فعالیت <%= center ? 'مرکز ' + center.name : '' %></p></div>
+  <div class="head-actions">
+    <a href="/center/tokens/new" class="btn btn-primary">+ کارت آزمون جدید</a>
+  </div>
+</div>
+
+<% if (license) { %>
+<div class="card card-pad mb-2" style="background:linear-gradient(135deg,#f0eeff,#eef8f8); border:none">
+  <div class="flex items-center justify-between wrap gap-2">
+    <div>
+      <div class="tiny muted">بسته فعلی</div>
+      <div style="font-weight:800; font-size:1.1rem"><%= license.package_name %></div>
+      <div class="tiny muted">اعتبار تا <%= license.expires_at ? jalali(license.expires_at) : '—' %></div>
+    </div>
+    <div style="min-width:220px; flex:1; max-width:360px">
+      <div class="flex justify-between tiny muted" style="margin-bottom:6px"><span>مصرف سهمیه مراجعین</span><span><b><%= faNum(license.clients_used) %></b> / <%= faNum(license.client_limit) %></span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:<%= usagePct %>%"></div></div>
+      <div class="tiny muted" style="margin-top:6px"><%= faNum(Math.max(0, license.client_limit - license.clients_used)) %> مراجع باقی‌مانده</div>
+    </div>
+    <a href="/center/account" class="btn btn-ghost btn-sm">جزئیات بسته</a>
+  </div>
+</div>
+<% } %>
+
+<div class="grid grid-4">
+  <div class="card stat"><div class="icon-bubble">👥</div><div class="k">مراجعین</div><div class="v"><%= faInt(stats.clients) %></div></div>
+  <div class="card stat"><div class="icon-bubble">🔳</div><div class="k">کارت‌های باز</div><div class="v"><%= faInt(stats.tokensOpen) %></div><div class="foot">آماده اسکن</div></div>
+  <div class="card stat"><div class="icon-bubble">📝</div><div class="k">آزمون‌های تکمیل‌شده</div><div class="v"><%= faInt(stats.sessionsCompleted) %></div></div>
+  <div class="card stat"><div class="icon-bubble">📅</div><div class="k">آزمون امروز</div><div class="v"><%= faInt(stats.sessionsToday) %></div></div>
+</div>
+
+<div class="grid grid-2 mt-3" style="gap:18px">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">کارت‌های آزمون آماده</h3><a href="/center/tokens" class="btn btn-ghost btn-sm">همه</a></div>
+    <% if (!recentTokens.length) { %>
+      <div class="empty-state"><span class="emoji">🔳</span>کارت آزمون بازی وجود ندارد.
+        <div class="mt-2"><a href="/center/tokens/new" class="btn btn-primary btn-sm">ساخت کارت</a></div>
+      </div>
+    <% } else { %>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>کد</th><th>مراجع</th><th>انقضا</th><th></th></tr></thead>
+      <tbody>
+        <% recentTokens.forEach(t => { %>
+          <tr>
+            <td class="mono"><%= t.public_code %></td>
+            <td><%= t.client_name || '—' %></td>
+            <td class="tiny muted"><%= jalali(t.expires_at) %></td>
+            <td><a href="/center/tokens/<%= t.id %>" class="btn btn-ghost btn-sm">نمایش QR</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+    <% } %>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">آزمون‌های اخیر</h3><a href="/center/sessions" class="btn btn-ghost btn-sm">همه</a></div>
+    <% if (!recentSessions.length) { %>
+      <div class="empty-state"><span class="emoji">📝</span>هنوز آزمونی انجام نشده است.</div>
+    <% } else { %>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>مراجع</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+      <tbody>
+        <% recentSessions.forEach(s => { %>
+          <tr>
+            <td><strong><%= s.client_name || '—' %></strong><div class="tiny muted"><%= s.mobile || '' %></div></td>
+            <td><span class="badge <%= s.status === 'completed' ? 'badge-success' : s.status === 'inprogress' ? 'badge-warning' : 'badge-outline' %>"><%= ({created:'در انتظار',inprogress:'در حال اجرا',completed:'تکمیل',abandoned:'نیمه‌کاره'})[s.status] || s.status %></span></td>
+            <td class="tiny muted"><%= jalali(s.created_at) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+    <% } %>
+  </div>
+</div>

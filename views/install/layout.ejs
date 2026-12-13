@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body class="bg-grad">
+<div class="container container-sm page" style="max-width: 880px">
+  <div class="flex items-center justify-between wrap gap-2" style="margin-bottom: 26px">
+    <a class="brand" href="/install">
+      <span class="logo" aria-hidden="true">✦</span>
+      <span><%= app.name %><small>نصب و راه‌اندازی</small></span>
+    </a>
+    <span class="badge badge-brand">ویزارد نصب</span>
+  </div>
+
+  <div class="stepper" aria-label="مراحل نصب">
+    <% const steps = [ {n:1, t:'پیش‌نیازها', h:'/install/step1'}, {n:2, t:'پایگاه‌داده', h:'/install/step2'}, {n:3, t:'حساب مدیر', h:'/install/step3'}, {n:4, t:'نصب', h:'/install/step4'} ]; %>
+    <% for (let i = 0; i < steps.length; i++) { %>
+      <% const isActive = typeof installStep !== 'undefined' && installStep === steps[i].n; %>
+      <% const isDone = typeof installStep !== 'undefined' && installStep > steps[i].n; %>
+      <div class="step <%= isActive ? 'active' : '' %> <%= isDone ? 'done' : '' %>">
+        <span class="n"><%= isDone ? '✓' : faNum(steps[i].n) %></span>
+        <span class="t"><%= steps[i].t %></span>
+      </div>
+      <% if (i < steps.length - 1) { %><span class="step-line"></span><% } %>
+    <% } %>
+  </div>
+
+  <%- body %>
+
+  <p class="tiny muted center mt-4">اگر در نصب به مشکل خوردید، فایل مستندات <span class="mono">docs/INSTALL.md</span> را بخوانید.</p>
+</div>
+<%- include('../partials/flash') %>
+<script src="/js/install.js" defer></script>
+</body>
+</html>

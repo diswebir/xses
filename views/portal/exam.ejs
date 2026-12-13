@@ -1,0 +1,72 @@
+<div class="exam-top">
+  <div class="flex items-center gap-2">
+    <div class="brand" style="font-size:.95rem">
+      <span class="logo" style="width:32px;height:32px;font-size:.95rem" aria-hidden="true">✦</span>
+      <span><%= center ? center.name : '' %><small>NEO PI-R</small></span>
+    </div>
+  </div>
+  <div class="exam-progress">
+    <div class="labels"><span id="progress-label">در حال آماده‌سازی...</span><span id="progress-count"></span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:2%"></div></div>
+  </div>
+  <div class="timer" id="timer" aria-live="off">
+    <span aria-hidden="true">⏱</span><span id="timer-text">--:--</span>
+  </div>
+</div>
+
+<main class="exam-main" id="exam-root"
+      data-uuid="<%= session.uuid %>"
+      data-csrf="<%= csrfToken %>"
+      data-remaining="<%= duration * 60 %>">
+  <div class="question-card" style="text-align:center" id="loading-card">
+    <div style="font-size:2.6rem;margin-bottom:14px">🧠</div>
+    <h2 style="margin-bottom:8px">آماده‌سازی آزمون</h2>
+    <p class="muted small">لطفاً چند لحظه صبر کنید...</p>
+    <div class="progress-track" style="max-width:320px;margin:18px auto 0"><div class="progress-fill" style="width:40%; animation: pulse 1.4s infinite"></div></div>
+  </div>
+
+  <div class="question-card hidden" id="question-card">
+    <div class="q-meta">
+      <span>سوال <b id="q-index">۱</b></span>
+      <span id="q-hint" class="muted tiny">چقدر با این جمله موافقید؟</span>
+    </div>
+    <h2 class="q-text" id="q-text">—</h2>
+    <div class="likert" role="radiogroup" aria-label="انتخاب میزان موافقت" id="likert"></div>
+    <div class="exam-foot">
+      <span class="tiny muted">می‌توانید از کلیدهای ۱ تا ۵ استفاده کنید</span>
+      <button class="btn btn-primary" id="btn-next" type="button" disabled>بعدی ←</button>
+    </div>
+    <div class="note-box" style="margin-top:20px" id="exam-note">
+      <b>یادآوری:</b> لطفاً بدون مکث و بر اساس احساس اولیه خود پاسخ دهید. آزمون باید یک‌بار و در یک نشست انجام شود.
+    </div>
+  </div>
+
+  <div class="question-card hidden" id="done-card" style="text-align:center">
+    <div style="font-size:2.8rem;margin-bottom:10px">🎉</div>
+    <h2>آزمون کامل شد</h2>
+    <p class="muted">در حال آماده‌سازی گزارش تحلیلی شما...</p>
+    <div class="progress-track" style="max-width:300px;margin:16px auto 0"><div class="progress-fill" style="width:100%"></div></div>
+    <p class="small muted" style="margin-top:18px">این فرایند ممکن است چند لحظه طول بکشد.</p>
+  </div>
+
+  <div class="question-card hidden" id="error-card" style="text-align:center">
+    <div style="font-size:2.4rem;margin-bottom:10px">⚠️</div>
+    <h2>مشکلی پیش آمد</h2>
+    <p class="muted" id="error-message">لطفاً صفحه را بازخوانی کنید.</p>
+    <button class="btn btn-primary" onclick="location.reload()">تلاش دوباره</button>
+  </div>
+</main>
+
+<div id="cheat-overlay" class="hidden" style="position:fixed;inset:0;background:rgba(15,20,35,.88);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div class="question-card" style="max-width:460px;text-align:center">
+    <div style="font-size:2.4rem;margin-bottom:12px">⏸️</div>
+    <h2>آزمون موقتاً متوقف شد</h2>
+    <p class="muted small">برای حفظ اعتبار آزمون، لطفاً به همین صفحه برگردید. این رویداد ثبت شده است.</p>
+    <button class="btn btn-primary mt-2" id="btn-resume">ادامه آزمون</button>
+  </div>
+</div>
+
+<style>
+@keyframes pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+</style>
+<script src="/js/exam.js" defer></script>

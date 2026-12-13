@@ -1,0 +1,45 @@
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 style="margin:0">گام ۲ — اتصال به MySQL</h2>
+      <p class="muted small" style="margin:6px 0 0">اطلاعات را دقیقاً از بخش MySQL Databases در cPanel بردارید.</p>
+    </div>
+    <span class="badge badge-brand">گام <%= faNum(2) %> از <%= faNum(4) %></span>
+  </div>
+  <div class="card-body">
+    <% if (error) { %><div class="alert alert-danger"><span class="ico">✕</span><div><%= error %></div></div><% } %>
+    <form method="post" action="/install/step2" id="db-form" autocomplete="off">
+      <div class="form-row">
+        <label class="field">
+          <span class="lbl">هاست پایگاه‌داده</span>
+          <input class="input" type="text" name="host" value="<%= values.host || 'localhost' %>" required>
+          <span class="hint">در cPanel معمولاً <span class="mono">localhost</span> است.</span>
+        </label>
+        <label class="field">
+          <span class="lbl">پورت</span>
+          <input class="input ltr" type="number" name="port" value="<%= values.port || 3306 %>" required>
+        </label>
+      </div>
+      <label class="field">
+        <span class="lbl">نام کاربری</span>
+        <input class="input ltr" type="text" name="user" value="<%= values.user || '' %>" required autocomplete="username">
+        <span class="hint">در cPanel معمولاً به شکل <span class="mono">user_dbname</span> است.</span>
+      </label>
+      <label class="field">
+        <span class="lbl">رمز عبور</span>
+        <input class="input ltr" type="password" name="password" required autocomplete="current-password">
+      </label>
+      <label class="field">
+        <span class="lbl">نام پایگاه‌داده</span>
+        <input class="input ltr" type="text" name="name" value="<%= values.name || '' %>" required>
+        <span class="hint">اگر وجود نداشته باشد، ویزارد تلاش می‌کند آن را بسازد (در صورت داشتن دسترسی).</span>
+      </label>
+      <div id="db-test-result" class="mt-2"></div>
+      <div class="form-actions" style="margin-top: 22px">
+        <button type="button" class="btn btn-ghost" id="btn-test-db">تست اتصال</button>
+        <button type="submit" class="btn btn-primary">ذخیره و ادامه ←</button>
+      </div>
+    </form>
+  </div>
+</div>
+<% installStep = 2; %>

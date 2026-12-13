@@ -1,0 +1,274 @@
+<%
+  const doms = (scores && scores.domains) || [];
+  const facets = (scores && scores.facets) || [];
+  const nar = narrative || {};
+  const valid = validity || {};
+  const profileName = (nar.profile && nar.profile.fullName) || (subject && subject.full_name) || 'مراجع';
+  const centerName = (center && center.name) || (nar.profile && nar.profile.centerName) || '';
+  const dateStr = report && report.generated_at ? jalaliDateTime(report.generated_at) : jalaliDateTime(new Date());
+  const levelFa = (lvl) => ({ very_high:'بسیار بالا', high:'بالا', average:'متوسط', low:'پایین', very_low:'بسیار پایین' }[lvl] || 'نامشخص');
+  const barWidth = (T) => Math.round(((T - 20) / 60) * 100); // 20..80 → 0..100
+  const domainByCode = {};
+  doms.forEach(d => domainByCode[d.code] = d);
+  const facetsByDomain = {};
+  facets.forEach(f => { (facetsByDomain[f.domain] = facetsByDomain[f.domain] || []).push(f); });
+%>
+<div class="<%= mode === 'client' ? 'container' : '' %>" style="<%= mode === 'client' ? 'padding: 24px 0 60px; max-width: 1000px;' : '' %>">
+
+  <!-- ردیف اقدامات -->
+  <div class="flex items-center justify-between wrap gap-2 mb-2 no-print">
+    <div class="flex items-center gap-2">
+      <span class="badge badge-brand">گزارش تحلیلی NEO PI-R</span>
+      <% if (report && report.status === 'caution') { %><span class="badge badge-warning">اعتبار با احتیاط</span><% } %>
+    </div>
+    <div class="flex gap-1 wrap">
+      <% if (mode !== 'client') { %><a href="javascript:history.back()" class="btn btn-ghost btn-sm">بازگشت</a><% } %>
+      <button class="btn btn-soft btn-sm" onclick="window.print()">چاپ / PDF</button>
+      <% if (mode !== 'client') { %>
+        <a href="/center/sessions/<%= session.id %>" class="btn btn-ghost btn-sm">جزئیات جلسه</a>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- هدر گزارش -->
+  <section class="report-hero">
+    <div class="flex items-center justify-between wrap gap-2" style="position:relative;z-index:1">
+      <div>
+        <span class="badge" style="background:rgba(255,255,255,.16);color:#fff">پروفایل شخصیتی</span>
+        <h1 style="margin-top:12px">گزارش تحلیلی <%= profileName %></h1>
+        <p style="font-size:.95rem"><%= centerName ? 'صادرشده توسط ' + centerName : 'گزارش اختصاصی مراجع' %> — نسخه ۱.۰</p>
+        <div class="meta">
+          <span>تاریخ: <b><%= dateStr %></b></span>
+          <% const ansCount = (scores && scores.summary && scores.summary.answered) || (nar && nar.summary && nar.summary.answered) || 0; %>
+          <% if (ansCount) { %><span>تعداد پاسخ: <b><%= faNum(ansCount) %></b></span><% } %>
+          <% if (subject && subject.birth_date) { %>
+            <span>سن: <b><%= faT(Math.floor((Date.now() - new Date(subject.birth_date).getTime()) / (365.25*24*3600*1000))) %> سال</b></span>
+          <% } %>
+          <% if (valid.valid === false) { %><span style="color:#ffd0d0">⚠ اعتبار پاسخ با احتیاط</span><% } %>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:2.6rem;line-height:1">🧠</div>
+        <div class="tiny" style="color:rgba(255,255,255,.7);margin-top:6px">NEO PI-R</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- هشدار اعتبار -->
+  <% if (valid.valid === false || (valid.warnings && valid.warnings.length)) { %>
+    <div class="alert alert-warning mt-2" style="align-items:flex-start">
+      <span class="ico">⚠️</span>
+      <div>
+        <b>توجه: در این پاسخ‌دهی/پاسخ‌ها نشانه‌هایی از کاهش اعتبار دیده شد.</b>
+        <ul style="margin:8px 0 0; padding-right:18px; font-size:.86rem">
+          <% (valid.warnings || []).forEach(w => { %>
+            <li><%= w.message %></li>
+          <% }) %>
+        </ul>
+        <p class="tiny" style="margin-top:6px">تفسیر این گزارش باید با احتیاط و همراه با مصاحبه بالینی انجام شود.</p>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- خلاصه اجرایی -->
+  <% if (nar.executive && nar.executive.paragraphs && nar.executive.paragraphs.length) { %>
+    <section class="card mt-2">
+      <div class="card-head"><h2>خلاصه اجرایی</h2></div>
+      <div class="card-body narrative-block">
+        <% nar.executive.paragraphs.forEach(p => { %><p><%= p %></p><% }) %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- نمودار پنج عامل -->
+  <section class="card mt-2">
+    <div class="card-head">
+      <h2>پروفایل پنج عامل شخصیتی</h2>
+      <span class="tiny muted">نمره T (M=۵۰، SD=۱۰)</span>
+    </div>
+    <div class="card-body">
+      <div class="grid" style="gap:6px">
+        <% doms.forEach(d => { %>
+          <div class="score-row">
+            <div class="s-name">
+              <%= d.nameFa %>
+              <small><%= d.shortFa || '' %></small>
+            </div>
+            <div class="score-bar" title="<%= d.nameFa %>: T=<%= d.T %> — <%= levelFa(d.level) %>">
+              <div class="fill <%= d.level.replace('_high','_high').replace('very','very') %>" style="width:<%= barWidth(d.T) %>%"></div>
+              <div class="midline" style="left:50%"></div>
+            </div>
+            <div class="score-val">
+              <%= faT(d.T) %>
+              <small><span class="tlevel <%= d.level %>"><%= levelFa(d.level) %></span></small>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      <div class="flex justify-between tiny muted" style="margin-top:12px; padding: 0 8px">
+        <span>پایین (T=۳۰)</span><span>متوسط (T=۵۰)</span><span>بالا (T=۷۰)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- تحلیل دامنه‌ها -->
+  <section class="mt-3">
+    <h2>تحلیل تفصیلی عوامل</h2>
+    <p class="muted small">هر عامل شامل شش زیرمقیاس است. نمره هر عامل و تفسیر آن در ادامه آمده است.</p>
+    <div class="grid" style="gap:16px">
+      <% (nar.domains || []).forEach(d => { %>
+        <div class="card">
+          <div class="card-body">
+            <div class="flex items-center justify-between wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:<%= d.color || '#ccc' %>"></span>
+                <h3 style="margin:0"><%= d.nameFa %> <span class="muted small">— <%= d.traitLabel %></span></h3>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="tlevel <%= d.level.includes('بالا') ? 'high' : d.level.includes('پایین') ? 'low' : d.level.includes('بسیار') ? 'very_high' : 'average' %>"><%= d.level %></span>
+                <span class="badge">T = <%= faT(d.T) %></span>
+                <span class="badge badge-outline">صدک <%= faT(d.percentile) %></span>
+              </div>
+            </div>
+            <p class="small muted" style="margin-top:10px"><%= d.definition %></p>
+            <div class="divider" style="margin:12px 0"></div>
+            <div class="grid grid-2" style="gap:20px">
+              <div>
+                <h4 style="font-size:.88rem; margin-bottom:6px">تفسیر نمره شما</h4>
+                <p style="font-size:.92rem"><%= d.narrative %></p>
+              </div>
+              <div>
+                <h4 style="font-size:.88rem; margin-bottom:6px">توصیه‌های کاربردی</h4>
+                <p style="font-size:.92rem"><%= d.advice %></p>
+              </div>
+            </div>
+            <h4 style="font-size:.86rem; margin:16px 0 8px">زیرمقیاس‌ها</h4>
+            <div class="facet-grid">
+              <% (d.facets || []).forEach(f => {
+                   const col = f.level === 'high' || f.level === 'very_high' ? '#f0832c' : f.level === 'low' || f.level === 'very_low' ? '#2f8ff0' : '#2fae7c';
+              %>
+                <div class="facet-line" title="<%= f.nameFa %> — T=<%= f.T %>">
+                  <span class="fname"><%= f.nameFa %></span>
+                  <span class="fbar"><i style="width:<%= barWidth(f.T) %>%; background:<%= col %>"></i></span>
+                  <span class="fT"><%= faT(f.T) %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- الگوهای بین‌دامنه‌ای -->
+  <% if (nar.patterns && nar.patterns.length) { %>
+    <section class="mt-3">
+      <h2>الگوهای ترکیبی شخصیتی</h2>
+      <p class="muted small">این الگوها از ترکیب نمرات عامل‌ها استخراج شده‌اند و ممکن است برای شما معنادار باشند.</p>
+      <div class="grid grid-2" style="gap:14px">
+        <% nar.patterns.forEach(p => { %>
+          <div class="callout <%= p.severity === 'positive' ? 'positive' : p.severity === 'attention' ? 'attention' : 'info' %>">
+            <h3><%= p.title %></h3>
+            <p class="small" style="margin:0"><%= p.body %></p>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- نقاط قوت / چالش‌ها -->
+  <% if ((nar.strengths && nar.strengths.length) || (nar.challenges && nar.challenges.length)) { %>
+    <section class="mt-3 grid grid-2" style="gap:14px">
+      <div class="card card-pad">
+        <div class="flex items-center gap-1 mb-1"><span style="font-size:1.2rem">🌟</span><h3 style="margin:0">نقاط قوت شاخص</h3></div>
+        <% if (!nar.strengths || !nar.strengths.length) { %><p class="small muted">هیچ زیرمقیاسی در محدوده «بالا» قرار نگرفت.</p><% } %>
+        <ul style="margin:0; padding-right:18px; font-size:.9rem; line-height:2">
+          <% (nar.strengths || []).forEach(s => { %>
+            <li><b><%= s.nameFa %></b> <span class="muted small">(<%= s.domainFa %>)</span> — T=<%= faT(s.T) %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div class="card card-pad">
+        <div class="flex items-center gap-1 mb-1"><span style="font-size:1.2rem">🎯</span><h3 style="margin:0">حوزه‌های نیازمند توجه</h3></div>
+        <% if (!nar.challenges || !nar.challenges.length) { %><p class="small muted">هیچ زیرمقیاسی در محدوده «پایین» قرار نگرفت.</p><% } %>
+        <ul style="margin:0; padding-right:18px; font-size:.9rem; line-height:2">
+          <% (nar.challenges || []).forEach(s => { %>
+            <li><b><%= s.nameFa %></b> <span class="muted small">(<%= s.domainFa %>)</span> — T=<%= faT(s.T) %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </section>
+  <% } %>
+
+  <!-- شاخص‌های اعتبار -->
+  <section class="card mt-3">
+    <div class="card-head"><h2>اعتبار و کیفیت پاسخ‌دهی</h2></div>
+    <div class="card-body">
+      <p class="small muted">در این آزمون سوالات ویژه‌ای برای سنجش دقت، توجه و صداقت پاسخ‌ها گنجانده شده بود.
+      نتایج زیر بر اساس این سوالات است:</p>
+      <div class="grid grid-3" style="gap:12px; margin-top:12px">
+        <div class="note-box">
+          <div class="tiny muted">سوالات توجه</div>
+          <div style="font-weight:800; font-size:1.05rem; margin-top:4px">
+            <%= faNum(valid.attention ? valid.attention.passed : 0) %> از <%= faNum(valid.attention ? valid.attention.total : 0) %>
+          </div>
+          <div class="tiny <%= valid.attention && valid.attention.passed ? '' : 'muted' %>" style="color:<%= valid.attention && valid.attention.passed ? 'var(--success)' : 'var(--danger)' %>">
+            <%= valid.attention && valid.attention.passed ? 'قابل قبول' : 'نیازمند احتیاط' %>
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="tiny muted">پاسخ‌های بعید</div>
+          <div style="font-weight:800; font-size:1.05rem; margin-top:4px"><%= faNum(valid.infrequency ? valid.infrequency.count : 0) %></div>
+          <div class="tiny" style="color:<%= valid.infrequency && valid.infrequency.passed ? 'var(--success)' : 'var(--warning)' %>">
+            <%= valid.infrequency && valid.infrequency.passed ? 'طبیعی' : 'احتمال مطلوب‌نمایی' %>
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="tiny muted">ناسازگاری پاسخ‌ها</div>
+          <div style="font-weight:800; font-size:1.05rem; margin-top:4px"><%= faNum(valid.inconsistency ? valid.inconsistency.mismatched || 0 : 0) %></div>
+          <div class="tiny" style="color:<%= valid.inconsistency && valid.inconsistency.passed ? 'var(--success)' : 'var(--warning)' %>">
+            <%= valid.inconsistency && valid.inconsistency.passed ? 'سازگار' : 'ناسازگاری دیده شد' %>
+          </div>
+        </div>
+      </div>
+      <div class="note-box mt-2 tiny">
+        <b>روش نمره‌گذاری:</b> نمره خام هر زیرمقیاس، میانگین پاسخ‌های معکوس‌شده (۰ تا ۴) است. نمره T با نرم مرجع
+        (<span class="mono"><%= report && report.report_version ? 'v' + report.report_version : '1.0' %></span>) محاسبه شده است.
+        نمرات دامنه از میانگین شش زیرمقیاس به دست آمده‌اند.
+      </div>
+    </div>
+  </section>
+
+  <!-- توصیه‌ها و محدودیت‌ها -->
+  <% if (nar.recommendations && nar.recommendations.length) { %>
+    <section class="card mt-3">
+      <div class="card-head"><h2>توصیه‌های نهایی</h2></div>
+      <div class="card-body">
+        <ul style="margin:0; padding-right:18px; line-height:2.1; font-size:.93rem">
+          <% nar.recommendations.forEach(r => { %><li><%= r %></li><% }) %>
+        </ul>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="card mt-3" style="background:#fbfbfe">
+    <div class="card-body">
+      <h3 style="font-size:.95rem">محدودیت‌ها و یادآوری مهم</h3>
+      <ul style="margin:8px 0 0; padding-right:18px; font-size:.83rem; color:var(--ink-2); line-height:2">
+        <% (nar.limitations || []).forEach(l => { %><li><%= l %></li><% }) %>
+        <li>این گزارش صرفاً یک ابزار خودگزارشی است و <b>جای تشخیص بالینی یا مشاوره تخصصی را نمی‌گیرد</b>.</li>
+      </ul>
+      <div class="divider"></div>
+      <div class="flex items-center justify-between wrap gap-2 tiny muted">
+        <span>صادرشده توسط <%= centerName || app.name %> — کد جلسه: <span class="mono"><%= session ? session.id : '' %></span></span>
+        <span><%= app.name %> v<%= app.version %> · NEO PI-R</span>
+      </div>
+    </div>
+  </section>
+
+  <% if (mode === 'client') { %>
+    <p class="center tiny muted mt-3">
+      اگر سوالی درباره این گزارش دارید، با مرکز خود تماس بگیرید.
+    </p>
+  <% } %>
+</div>

@@ -1,0 +1,35 @@
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 style="margin:0">گام ۱ — بررسی پیش‌نیازها</h2>
+      <p class="muted small" style="margin:6px 0 0">پلتفرم بدون SSH و فقط از طریق Node.js Selector در cPanel نصب می‌شود.</p>
+    </div>
+    <span class="badge badge-brand">گام <%= faNum(1) %> از <%= faNum(4) %></span>
+  </div>
+  <div class="card-body">
+    <ul class="check-list">
+      <% checks.forEach(c => { %>
+        <li>
+          <span class="check-ico <%= c.ok ? 'ok' : 'bad' %>"><%= c.ok ? '✓' : '!' %></span>
+          <div class="grow">
+            <div style="font-weight:600"><%= c.label %></div>
+            <div class="tiny muted"><%= c.value %></div>
+          </div>
+          <span class="badge <%= c.ok ? 'badge-success' : 'badge-danger' %>"><%= c.ok ? 'آماده' : 'نیازمند توجه' %></span>
+        </li>
+      <% }) %>
+    </ul>
+    <% const allOk = checks.every(c => c.ok); %>
+    <% if (!allOk) { %>
+      <div class="alert alert-warning" style="margin-top:18px">
+        <span class="ico">⚠️</span>
+        <div>برخی پیش‌نیازها آماده نیستند. معمولاً کافی است دسترسی نوشتن پوشه <span class="mono">storage</span> را روی 755 تنظیم کنید و بسته‌ها را با npm نصب کنید.</div>
+      </div>
+    <% } %>
+    <div class="form-actions" style="margin-top: 26px">
+      <a href="/install" class="btn btn-ghost">بازگشت</a>
+      <a href="/install/step2" class="btn btn-primary" <%= allOk ? '' : 'aria-disabled="true" onclick="return confirm(\'برخی پیش‌نیازها آماده نیستند. ادامه می‌دهید؟\')"' %>>ادامه ←</a>
+    </div>
+  </div>
+</div>
+<% installStep = 1; %>

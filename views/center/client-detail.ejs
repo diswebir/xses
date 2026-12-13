@@ -1,0 +1,33 @@
+<div class="page-head"><div><h1><%= subject.full_name %></h1><p class="sub mono"><%= subject.mobile %></p></div><a href="/center/clients" class="btn btn-ghost">بازگشت</a></div>
+<div class="grid grid-2" style="gap:18px; align-items:start">
+  <div class="card card-pad">
+    <h3>اطلاعات پرونده</h3>
+    <table class="tbl"><tbody>
+      <tr><td>موبایل</td><td class="mono"><%= subject.mobile %></td></tr>
+      <tr><td>جنسیت</td><td><%= subject.gender === 'male' ? 'مرد' : subject.gender === 'female' ? 'زن' : 'نامشخص' %></td></tr>
+      <tr><td>تاریخ تولد</td><td><%= subject.birth_date ? jalali(subject.birth_date) : '—' %></td></tr>
+      <tr><td>کد ملی</td><td class="mono"><%= subject.national_id || '—' %></td></tr>
+      <tr><td>ثبت</td><td class="tiny"><%= jalaliDateTime(subject.created_at) %></td></tr>
+    </tbody></table>
+    <% if (subject.notes) { %><div class="note-box mt-2 tiny"><%= subject.notes %></div><% } %>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">سابقه آزمون‌ها</h3></div>
+    <% if (!sessions.length) { %><div class="empty-state"><span class="emoji">📝</span>آزمونی ثبت نشده است.</div><% } else { %>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>#</th><th>آزمون</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead>
+      <tbody>
+        <% sessions.forEach(s => { %>
+          <tr>
+            <td class="mono"><%= s.id %></td>
+            <td class="tiny"><%= s.exam_name %></td>
+            <td><span class="badge <%= s.status === 'completed' ? 'badge-success' : 'badge-outline' %>"><%= s.status %></span></td>
+            <td class="tiny muted"><%= jalali(s.created_at) %></td>
+            <td><% if (s.report_id) { %><a class="btn btn-ghost btn-sm" href="/center/reports/<%= s.report_id %>">گزارش</a><% } %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table></div>
+    <% } %>
+  </div>
+</div>

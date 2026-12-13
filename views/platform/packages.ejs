@@ -1,0 +1,35 @@
+<div class="page-head"><div><h1>بسته‌ها</h1><p class="sub">بسته‌های فروش و سهمیه مراجعین</p></div></div>
+<div class="grid grid-2" style="gap:18px; align-items:start">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">ایجاد/ویرایش بسته</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/packages">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="form-row">
+          <label class="field"><span class="lbl">کد بسته</span><input class="input ltr" name="code" required placeholder="starter" maxlength="40"></label>
+          <label class="field"><span class="lbl">سهمیه مراجعین</span><input class="input ltr" type="number" name="client_limit" value="50" min="1"></label>
+        </div>
+        <label class="field"><span class="lbl">نام بسته</span><input class="input" name="name" required placeholder="بسته شروع" maxlength="120"></label>
+        <label class="field"><span class="lbl">توضیحات</span><textarea class="input" name="description" maxlength="1000"></textarea></label>
+        <div class="form-row">
+          <label class="field"><span class="lbl">قیمت (تومان)</span><input class="input ltr" type="number" name="price" value="0" min="0"></label>
+          <label class="field"><span class="lbl">وضعیت</span><select class="input" name="status"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></label>
+        </div>
+        <button class="btn btn-primary" type="submit">ذخیره بسته</button>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">بسته‌های فعلی</h3></div>
+    <div class="card-body" style="padding:0">
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>کد</th><th>نام</th><th>سهمیه</th><th>قیمت</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <% packages.forEach(p => { %>
+            <tr><td class="mono"><%= p.code %></td><td><strong><%= p.name %></strong><div class="tiny muted"><%= p.description || '' %></div></td><td><%= faNum(p.client_limit) %></td><td><%= faToman(p.price) %></td><td><span class="badge <%= p.status === 'active' ? 'badge-success' : 'badge-outline' %>"><%= p.status === 'active' ? 'فعال' : 'غیرفعال' %></span></td></tr>
+          <% }) %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>

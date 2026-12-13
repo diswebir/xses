@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body class="bg-grad">
+  <div class="container">
+    <header class="landing-nav">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">✦</span>
+        <span><%= app.name %><small>RavanSanj Platform</small></span>
+      </a>
+      <nav class="links">
+        <a href="#features">امکانات</a>
+        <a href="#exam">درباره آزمون</a>
+        <a href="#security">امنیت</a>
+      </nav>
+      <div class="flex gap-1">
+        <% if (typeof user !== 'undefined' && user) { %>
+          <a href="<%= user.role === 'superadmin' ? '/admin' : '/center' %>" class="btn btn-primary btn-sm">ورود به پنل</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-ghost btn-sm">ورود مراکز</a>
+        <% } %>
+      </div>
+    </header>
+  </div>
+
+  <%- body %>
+
+  <footer class="site-foot">
+    <div class="container flex items-center justify-between wrap gap-2">
+      <div>© <%= faNum(new Date().getFullYear()) %> <%= app.name %> — سنجش حرفه‌ای شخصیت</div>
+      <div class="tiny">این پلتفرم برای مراکز مشاوره و روان‌شناسی طراحی شده است.</div>
+    </div>
+  </footer>
+  <%- include('partials/flash') %>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

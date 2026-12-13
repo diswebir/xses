@@ -1,0 +1,110 @@
+<div class="page-head">
+  <div>
+    <h1>داشبورد مدیریت</h1>
+    <p class="sub">خلاصه وضعیت پلتفرم در یک نگاه</p>
+  </div>
+  <div class="head-actions">
+    <a href="/admin/centers/new" class="btn btn-primary">+ مرکز جدید</a>
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="card stat">
+    <div class="icon-bubble">🏥</div>
+    <div class="k">مراکز</div>
+    <div class="v"><%= faInt(stats.centers) %> <small>مرکز</small></div>
+    <div class="foot"><%= faInt(stats.activeCenters) %> فعال</div>
+  </div>
+  <div class="card stat">
+    <div class="icon-bubble">🔑</div>
+    <div class="k">لایسنس فعال</div>
+    <div class="v"><%= faInt(stats.licensesActive) %></div>
+    <div class="foot">در حال اعتبار</div>
+  </div>
+  <div class="card stat">
+    <div class="icon-bubble">👥</div>
+    <div class="k">مراجعین</div>
+    <div class="v"><%= faInt(stats.clients) %></div>
+    <div class="foot">ثبت‌شده در پلتفرم</div>
+  </div>
+  <div class="card stat">
+    <div class="icon-bubble">📝</div>
+    <div class="k">آزمون‌ها</div>
+    <div class="v"><%= faInt(stats.sessionsCompleted) %> <small>/ <%= faInt(stats.sessionsTotal) %></small></div>
+    <div class="foot">تکمیل‌شده / کل</div>
+  </div>
+</div>
+
+<div class="grid grid-2 mt-3" style="gap:18px">
+  <div class="card">
+    <div class="card-head">
+      <h3 style="margin:0">مراکز اخیر</h3>
+      <a href="/admin/centers" class="btn btn-ghost btn-sm">همه</a>
+    </div>
+    <% if (!recentCenters.length) { %>
+      <div class="empty-state"><span class="emoji">🏥</span>هنوز مرکزی ثبت نشده است.<div class="mt-2"><a href="/admin/centers/new" class="btn btn-primary btn-sm">ایجاد اولین مرکز</a></div></div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>مرکز</th><th>شهر</th><th>آزمون</th><th>وضعیت</th></tr></thead>
+        <tbody>
+          <% recentCenters.forEach(c => { %>
+            <tr>
+              <td><a href="/admin/centers/<%= c.id %>"><strong><%= c.name %></strong></a></td>
+              <td><%= c.city || '—' %></td>
+              <td><%= faInt(c.sessions) %></td>
+              <td><span class="badge <%= c.status === 'active' ? 'badge-success' : 'badge-danger' %>"><%= c.status === 'active' ? 'فعال' : 'غیرفعال' %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">آزمون‌های اخیر</h3></div>
+    <% if (!recentSessions.length) { %>
+      <div class="empty-state"><span class="emoji">📝</span>هنوز آزمونی اجرا نشده است.</div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>مراجع</th><th>مرکز</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+        <tbody>
+          <% recentSessions.forEach(s => { %>
+            <tr>
+              <td><strong><%= s.client_name || '—' %></strong></td>
+              <td><%= s.center_name %></td>
+              <td><span class="badge <%= s.status === 'completed' ? 'badge-success' : s.status === 'inprogress' ? 'badge-warning' : 'badge-outline' %>"><%= {created:'در انتظار',inprogress:'در حال اجرا',completed:'تکمیل',abandoned:'نیمه‌کاره',invalidated:'باطل'}[s.status] || s.status %></span></td>
+              <td class="tiny muted"><%= jalali(s.created_at) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-head">
+    <h3 style="margin:0">آزمون‌های ۱۴ روز اخیر</h3>
+    <span class="tiny muted">تعداد جلسات ایجادشده</span>
+  </div>
+  <div class="card-body">
+    <% if (!daily.length) { %>
+      <p class="muted small center" style="padding:22px">داده‌ای برای نمایش وجود ندارد.</p>
+    <% } else { %>
+      <% const max = Math.max.apply(null, daily.map(d => Number(d.c))); %>
+      <div class="flex" style="align-items:flex-end; gap:8px; height:150px; padding:10px 0">
+        <% daily.forEach(d => {
+          const h = max ? Math.max(6, Math.round((Number(d.c)/max)*120)) : 6; %>
+          <div style="flex:1; text-align:center; min-width:20px" title="<%= jalali(d.d) %> — <%= d.c %>">
+            <div style="height:<%= h %>px; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,#7666f0,#5b4bdb)"></div>
+            <div class="tiny muted" style="margin-top:6px"><%= faNum(d.c) %></div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="container container-sm page">
+  <div class="card">
+    <div class="card-body center" style="padding: 46px 26px">
+      <div style="font-size: 2.6rem; margin-bottom: 12px">
+        <%= code === 404 ? '🧭' : code === 403 ? '🔒' : code === 500 ? '⚠️' : 'ℹ️' %>
+      </div>
+      <span class="badge <%= code >= 500 ? 'badge-danger' : 'badge-warning' %>">خطای <%= faNum(code || 500) %></span>
+      <h1 style="margin-top:14px"><%= title %></h1>
+      <p class="muted"><%= message %></p>
+      <div class="form-actions" style="justify-content:center; margin-top:22px">
+        <a href="/" class="btn btn-ghost">صفحه اصلی</a>
+        <a href="javascript:history.back()" class="btn btn-primary">بازگشت</a>
+      </div>
+    </div>
+  </div>
+</div>

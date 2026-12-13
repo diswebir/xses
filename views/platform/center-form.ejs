@@ -1,0 +1,76 @@
+<div class="page-head">
+  <div>
+    <h1>مرکز جدید</h1>
+    <p class="sub">مرکز، حساب مدیر و لایسنس به‌صورت یکجا ساخته می‌شوند</p>
+  </div>
+  <a href="/admin/centers" class="btn btn-ghost">بازگشت</a>
+</div>
+
+<% if (error) { %><div class="alert alert-danger"><span class="ico">✕</span><div><%= error %></div></div><% } %>
+
+<form method="post" action="/admin/centers" class="grid grid-2" style="gap:18px" autocomplete="off">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">اطلاعات مرکز</h3></div>
+    <div class="card-body">
+      <label class="field"><span class="lbl">نام مرکز *</span><input class="input" name="name" required maxlength="150" value="<%= values.name || '' %>" placeholder="مثلاً: مرکز مشاوره آرامش"></label>
+      <div class="form-row">
+        <label class="field"><span class="lbl">نام مدیر</span><input class="input" name="owner_name" maxlength="120" value="<%= values.owner_name || '' %>"></label>
+        <label class="field"><span class="lbl">موبایل مدیر *</span><input class="input ltr" name="mobile" required maxlength="13" value="<%= values.mobile || '' %>" placeholder="0912..."></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span class="lbl">تلفن</span><input class="input ltr" name="phone" maxlength="30" value="<%= values.phone || '' %>"></label>
+        <label class="field"><span class="lbl">ایمیل</span><input class="input ltr" type="email" name="email" maxlength="190" value="<%= values.email || '' %>"></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span class="lbl">شهر</span><input class="input" name="city" maxlength="80" value="<%= values.city || '' %>"></label>
+        <label class="field"><span class="lbl">استان</span><input class="input" name="province" maxlength="80" value="<%= values.province || '' %>"></label>
+      </div>
+      <label class="field"><span class="lbl">آدرس</span><textarea class="input" name="address" maxlength="500"><%= values.address || '' %></textarea></label>
+    </div>
+  </div>
+
+  <div class="grid" style="gap:18px; align-content:start">
+    <div class="card">
+      <div class="card-head"><h3 style="margin:0">حساب کاربری مرکز</h3></div>
+      <div class="card-body">
+        <label class="field">
+          <span class="lbl">نام کاربری *</span>
+          <input class="input ltr" name="username" required pattern="[a-z0-9._-]{4,60}" value="<%= values.username || '' %>" placeholder="aramesh">
+          <span class="hint">حروف لاتین کوچک، عدد، نقطه، خط تیره</span>
+        </label>
+        <label class="field">
+          <span class="lbl">رمز عبور موقت *</span>
+          <input class="input ltr" name="password" required minlength="8" placeholder="حداقل ۸ کاراکتر">
+          <span class="hint">در اولین ورود، تغییر رمز اجباری است.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 style="margin:0">بسته و لایسنس</h3></div>
+      <div class="card-body">
+        <label class="field">
+          <span class="lbl">بسته *</span>
+          <select class="input" name="package_code" required>
+            <% packages.forEach(p => { %>
+              <option value="<%= p.code %>" <%= values.package_code === p.code ? 'selected' : '' %>><%= p.name %> — <%= faNum(p.client_limit) %> مراجع</option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lbl">مدت اعتبار</span>
+          <select class="input" name="expires_months">
+            <option value="3">۳ ماه</option>
+            <option value="6">۶ ماه</option>
+            <option value="12" selected>۱۲ ماه</option>
+            <option value="24">۲۴ ماه</option>
+          </select>
+        </label>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-primary btn-block" type="submit">ایجاد مرکز</button>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,5 @@
+<% if (typeof flash !== 'undefined' && flash) { %>
+  <div class="toast-wrap">
+    <div class="toast <%= flash.type || 'info' %>" data-autohide><%= flash.message %></div>
+  </div>
+<% } %>

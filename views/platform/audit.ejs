@@ -1,0 +1,17 @@
+<div class="page-head"><div><h1>لاگ فعالیت</h1><p class="sub">۳۰۰ رویداد اخیر</p></div></div>
+<div class="card"><div class="table-wrap"><table class="tbl">
+  <thead><tr><th>تاریخ</th><th>نقش</th><th>مرکز</th><th>عملیات</th><th>موجودیت</th><th>جزئیات</th></tr></thead>
+  <tbody>
+    <% logs.forEach(l => { %>
+      <tr>
+        <td class="tiny muted nowrap"><%= jalaliDateTime(l.created_at) %></td>
+        <td class="tiny"><%= l.actor_type %></td>
+        <td class="tiny"><%= l.center_id || '—' %></td>
+        <td class="mono tiny"><%= l.action %></td>
+        <td class="tiny"><%= l.entity_type || '—' %><%= l.entity_id ? ' #' + l.entity_id : '' %></td>
+        <td class="tiny muted"><%= l.details || '' %></td>
+      </tr>
+    <% }) %>
+    <% if (!logs.length) { %><tr><td colspan="6" class="center muted" style="padding:40px">رویدادی ثبت نشده است</td></tr><% } %>
+  </tbody>
+</table></div></div>

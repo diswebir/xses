@@ -1,0 +1,35 @@
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 style="margin:0">گام ۴ — نصب نهایی</h2>
+      <p class="muted small" style="margin:6px 0 0">جداول ساخته می‌شوند و آزمون NEO PI-R با ۴۵۱ سوال درج می‌شود.</p>
+    </div>
+    <span class="badge badge-brand">گام <%= faNum(4) %> از <%= faNum(4) %></span>
+  </div>
+  <div class="card-body">
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-danger"><span class="ico">✕</span><div><%= error %></div></div>
+    <% } %>
+    <div class="grid grid-2">
+      <div class="card card-pad" style="box-shadow:none; background:#fbfbfe">
+        <div class="tiny muted">پایگاه‌داده</div>
+        <div class="mono" style="margin-top:6px"><%= state.db.user %>@<%= state.db.host %>:<%= state.db.port %>/<%= state.db.name %></div>
+      </div>
+      <div class="card card-pad" style="box-shadow:none; background:#fbfbfe">
+        <div class="tiny muted">مدیر پلتفرم</div>
+        <div style="margin-top:6px; font-weight:700"><%= state.admin.name %> <span class="mono muted">(<%= state.admin.username %>)</span></div>
+      </div>
+    </div>
+    <div class="alert alert-info mt-2">
+      <span class="ico">ℹ️</span>
+      <div>در این مرحله، ساختار جدول‌ها، بسته‌ها و بانک ۴۵۰ سوالی NEO پیاده‌سازی می‌شود. این کار معمولاً کمتر از ۲ دقیقه طول می‌کشد.</div>
+    </div>
+    <form method="post" action="/install/step4" id="install-form">
+      <div class="form-actions" style="margin-top: 22px">
+        <a href="/install/step3" class="btn btn-ghost">بازگشت</a>
+        <button type="submit" class="btn btn-primary btn-lg" id="btn-install">شروع نصب نهایی</button>
+      </div>
+    </form>
+  </div>
+</div>
+<% installStep = 4; %>

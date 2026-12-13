@@ -1,0 +1,92 @@
+<div class="exam-top">
+  <div class="flex items-center gap-2">
+    <div class="brand" style="font-size:1rem">
+      <span class="logo" style="width:34px;height:34px;font-size:1rem" aria-hidden="true">✦</span>
+      <span><%= center ? center.name : app.name %><small>آزمون شخصیت NEO PI-R</small></span>
+    </div>
+  </div>
+  <span class="badge badge-brand">آزمون رسمی</span>
+</div>
+
+<div class="exam-main">
+  <div class="exam-card-center" style="max-width: 720px">
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-danger"><span class="ico">✕</span><div><%= error %></div></div>
+    <% } %>
+
+    <div class="question-card" style="text-align:right">
+      <div class="flex items-center justify-between wrap gap-2" style="margin-bottom:6px">
+        <span class="badge badge-brand">پیش از شروع</span>
+        <span class="small muted">کارت: <span class="mono"><%= token ? token.public_code : '' %></span></span>
+      </div>
+      <h1 style="font-size:1.4rem; margin-bottom:8px">خوش آمدید 👋</h1>
+      <p class="muted" style="font-size:.92rem">
+        شما در حال انجام آزمون شخصیت <b><%= exam ? exam.name.split('—')[0] : 'NEO PI-R' %></b> هستید که توسط
+        <b><%= center ? center.name : 'مرکز مشاوره' %></b> برای شما تنظیم شده است.
+      </p>
+
+      <div class="grid grid-3" style="gap:10px; margin: 16px 0">
+        <div class="note-box" style="text-align:center"><div style="font-size:1.2rem">🕐</div><div class="tiny" style="margin-top:4px">حدود ۲۰ دقیقه</div></div>
+        <div class="note-box" style="text-align:center"><div style="font-size:1.2rem">📝</div><div class="tiny" style="margin-top:4px">حدود ۱۳۰ سوال</div></div>
+        <div class="note-box" style="text-align:center"><div style="font-size:1.2rem">📱</div><div class="tiny" style="margin-top:4px">با موبایل یا رایانه</div></div>
+      </div>
+
+      <div class="alert alert-info" style="margin-bottom:18px">
+        <span class="ico">💡</span>
+        <div style="font-size:.85rem">
+          <b>راهنمای پاسخ‌دهی:</b> به هر جمله فکر کنید و بگویید چقدر با آن موافق‌اید.
+          پاسخ صحیح یا غلط وجود ندارد؛ اولین احساس صادقانه‌تان را انتخاب کنید.
+          اگر جمله‌ای چند رفتار مختلف را توصیف می‌کند، به بخش اصلی جمله فکر کنید.
+        </div>
+      </div>
+
+      <form method="post" action="/t/<%= token ? token.public_code : '' %>/start" autocomplete="off">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="form-row">
+          <label class="field">
+            <span class="lbl">نام <span class="hint">(همان‌طور که در پرونده ثبت شده)</span></span>
+            <input class="input" type="text" name="given" value="<%= values.given || values.fullName || '' %>" required autofocus maxlength="80">
+          </label>
+          <label class="field">
+            <span class="lbl">نام خانوادگی</span>
+            <input class="input" type="text" name="family" value="<%= values.family || '' %>" required maxlength="80">
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span class="lbl">شماره موبایل</span>
+            <input class="input ltr" type="tel" name="mobile" value="<%= values.mobile || (token && token.client_mobile) || '' %>" placeholder="0912xxxxxxx" required maxlength="13" inputmode="numeric">
+            <span class="hint">برای شناسایی شما در مرکز استفاده می‌شود.</span>
+          </label>
+          <label class="field">
+            <span class="lbl">جنسیت</span>
+            <select class="input" name="gender">
+              <option value="unspecified">ترجیح می‌دهم نگویم</option>
+              <option value="female" <%= values.gender === 'female' ? 'selected' : '' %>>زن</option>
+              <option value="male" <%= values.gender === 'male' ? 'selected' : '' %>>مرد</option>
+              <option value="other" <%= values.gender === 'other' ? 'selected' : '' %>>سایر</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">تاریخ تولد <span class="hint">(اختیاری - برای تفسیر دقیق‌تر)</span></span>
+          <input class="input ltr" type="date" name="birthDate" value="<%= values.birthDate || '' %>">
+        </label>
+        <label class="check" style="margin-top:12px">
+          <input type="checkbox" name="consent" value="1" required>
+          <span class="tiny">
+            <b>رضایت‌نامه:</b> با شرکت در این آزمون موافقم و می‌دانم که نتایج به‌صورت محرمانه در اختیار
+            <b><%= center ? center.name : 'مرکز' %></b> قرار می‌گیرد. این آزمون جایگزین تشخیص بالینی نیست و
+            نتایج برای مشاوره تخصصی استفاده می‌شود.
+          </span>
+        </label>
+        <div class="form-actions" style="margin-top:22px;justify-content:stretch">
+          <button class="btn btn-primary btn-lg btn-block" type="submit">شروع آزمون ←</button>
+        </div>
+      </form>
+      <p class="tiny muted center" style="margin:16px 0 0">
+        هر کارت آزمون فقط یک بار قابل استفاده است. اگر مرورگر را بسته‌اید، از همان مرورگر ادامه دهید.
+      </p>
+    </div>
+  </div>
+</div>

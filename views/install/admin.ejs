@@ -1,0 +1,39 @@
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 style="margin:0">گام ۳ — حساب مدیر پلتفرم</h2>
+      <p class="muted small" style="margin:6px 0 0">این حساب به همه بخش‌ها دسترسی دارد؛ رمز قوی انتخاب کنید.</p>
+    </div>
+    <span class="badge badge-brand">گام <%= faNum(3) %> از <%= faNum(4) %></span>
+  </div>
+  <div class="card-body">
+    <% if (error) { %><div class="alert alert-danger"><span class="ico">✕</span><div><%= error %></div></div><% } %>
+    <form method="post" action="/install/step3" autocomplete="off">
+      <label class="field">
+        <span class="lbl">نام نمایشی مدیر</span>
+        <input class="input" type="text" name="name" value="<%= values.name || '' %>" placeholder="مثلاً: دکتر سارا رضایی" required>
+      </label>
+      <label class="field">
+        <span class="lbl">نام کاربری</span>
+        <input class="input ltr" type="text" name="username" value="<%= values.username || '' %>" placeholder="admin" pattern="[a-z0-9._-]{4,60}" required>
+        <span class="hint">۴ تا ۶۰ کاراکتر؛ فقط حروف لاتین کوچک، عدد، نقطه و خط تیره.</span>
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span class="lbl">رمز عبور</span>
+          <input class="input ltr" type="password" name="password" minlength="8" required>
+          <span class="hint">حداقل ۸ کاراکتر، شامل حرف و عدد.</span>
+        </label>
+        <label class="field">
+          <span class="lbl">تکرار رمز عبور</span>
+          <input class="input ltr" type="password" name="confirm" minlength="8" required>
+        </label>
+      </div>
+      <div class="form-actions">
+        <a href="/install/step2" class="btn btn-ghost">بازگشت</a>
+        <button type="submit" class="btn btn-primary">ادامه ←</button>
+      </div>
+    </form>
+  </div>
+</div>
+<% installStep = 3; %>

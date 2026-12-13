@@ -1,0 +1,56 @@
+<div class="page-head">
+  <div><h1>لایسنس‌ها</h1><p class="sub">صدور و مدیریت لایسنس‌های مراکز</p></div>
+</div>
+
+<div class="grid grid-2" style="gap:18px; align-items:start">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">صدور لایسنس جدید</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/licenses">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="field"><span class="lbl">مرکز</span>
+          <select class="input" name="center_id" required>
+            <option value="">انتخاب کنید...</option>
+            <% centers.forEach(c => { %><option value="<%= c.id %>"><%= c.name %></option><% }) %>
+          </select>
+        </label>
+        <label class="field"><span class="lbl">بسته</span>
+          <select class="input" name="package_code" required>
+            <% packages.forEach(p => { %><option value="<%= p.code %>"><%= p.name %> — <%= faNum(p.client_limit) %> مراجع</option><% }) %>
+          </select>
+        </label>
+        <label class="field"><span class="lbl">مدت (ماه)</span><input class="input ltr" type="number" name="months" value="12" min="1" max="60"></label>
+        <button class="btn btn-primary btn-block" type="submit">صدور لایسنس</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">لایسنس‌های موجود</h3></div>
+    <div class="card-body" style="padding:0">
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>کد</th><th>مرکز</th><th>مصرف</th><th>انقضا</th><th>وضعیت</th><th></th></tr></thead>
+        <tbody>
+          <% licenses.forEach(l => { %>
+            <tr>
+              <td class="mono tiny"><%= l.code %></td>
+              <td><%= l.center_name || '—' %></td>
+              <td><%= faNum(l.clients_used) %>/<%= faNum(l.client_limit) %></td>
+              <td class="tiny"><%= l.expires_at ? jalali(l.expires_at) : '—' %></td>
+              <td><span class="badge <%= l.status === 'active' ? 'badge-success' : 'badge-outline' %>"><%= l.status %></span></td>
+              <td>
+                <% if (l.status === 'active') { %>
+                <form method="post" action="/admin/licenses/<%= l.id %>/revoke" data-confirm="این لایسنس لغو شود؟">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="btn btn-danger btn-sm" type="submit">لغو</button>
+                </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (!licenses.length) { %><tr><td colspan="6" class="center muted" style="padding:30px">لایسنسی صادر نشده است</td></tr><% } %>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>

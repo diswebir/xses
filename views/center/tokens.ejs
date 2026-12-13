@@ -1,0 +1,49 @@
+<div class="page-head">
+  <div><h1>کارت‌های آزمون</h1><p class="sub">هر کارت یک بار برای یک مراجع قابل استفاده است</p></div>
+  <div class="head-actions"><a href="/center/tokens/new" class="btn btn-primary">+ کارت جدید</a></div>
+</div>
+<% if (license) { %>
+  <div class="card card-pad mb-2 flex items-center justify-between wrap gap-2" style="background:#fbfbff">
+    <div class="small">سهمیه: <b><%= faNum(license.clients_used) %></b> از <b><%= faNum(license.client_limit) %></b> مراجع مصرف شده</div>
+    <span class="badge <%= remaining > 5 ? 'badge-success' : 'badge-warning' %>"><%= faNum(remaining) %> کارت قابل ساخت</span>
+  </div>
+<% } %>
+<form method="get" class="card card-pad mb-2"><div class="flex gap-1 wrap">
+  <select class="input" name="status" style="max-width:200px">
+    <option value="">همه وضعیت‌ها</option>
+    <option value="open" <%= status === 'open' ? 'selected' : '' %>>باز</option>
+    <option value="claimed" <%= status === 'claimed' ? 'selected' : '' %>>در حال اجرا</option>
+    <option value="consumed" <%= status === 'consumed' ? 'selected' : '' %>>استفاده‌شده</option>
+    <option value="revoked" <%= status === 'revoked' ? 'selected' : '' %>>لغوشده</option>
+  </select>
+  <button class="btn btn-ghost" type="submit">اعمال</button>
+</div></form>
+<div class="card">
+  <% if (!tokens.length) { %>
+    <div class="empty-state"><span class="emoji">🔳</span><h3>کارت آزمونی وجود ندارد</h3><p>برای شروع، یک کارت جدید بسازید و QR آن را به مراجع نشان دهید.</p><a href="/center/tokens/new" class="btn btn-primary mt-2">ساخت کارت آزمون</a></div>
+  <% } else { %>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>کد</th><th>مراجع</th><th>وضعیت</th><th>انقضا</th><th>ایجاد</th><th></th></tr></thead>
+    <tbody>
+      <% tokens.forEach(t => { %>
+        <tr>
+          <td class="mono"><%= t.public_code %></td>
+          <td><%= t.client_name || t.client_name_session || '—' %><% if (t.client_mobile) { %><div class="tiny muted"><%= t.client_mobile %></div><% } %></td>
+          <td><span class="badge <%= t.status === 'open' ? 'badge-brand' : t.status === 'consumed' ? 'badge-success' : t.status === 'claimed' ? 'badge-warning' : 'badge-outline' %>"><%= ({open:'باز',claimed:'در حال اجرا',consumed:'استفاده‌شده',revoked:'لغوشده',expired:'منقضی'})[t.status] || t.status %></span></td>
+          <td class="tiny muted"><%= jalali(t.expires_at) %></td>
+          <td class="tiny muted"><%= jalali(t.created_at) %></td>
+          <td class="flex gap-1">
+            <a href="/center/tokens/<%= t.id %>" class="btn btn-ghost btn-sm">QR</a>
+            <% if (t.status === 'open') { %>
+              <form method="post" action="/center/tokens/<%= t.id %>/revoke" data-confirm="این کارت لغو شود؟">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">لغو</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+</div>

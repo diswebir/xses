@@ -1,0 +1,38 @@
+<div class="page-head">
+  <div><h1>آزمون #<%= session.id %></h1><p class="sub"><%= session.center_name %> · <%= session.client_name || '—' %></p></div>
+  <a href="/admin/sessions" class="btn btn-ghost">بازگشت</a>
+</div>
+<div class="grid grid-2" style="gap:18px">
+  <div class="card card-pad">
+    <h3>اطلاعات جلسه</h3>
+    <table class="tbl"><tbody>
+      <tr><td>مرکز</td><td><%= session.center_name %></td></tr>
+      <tr><td>مراجع</td><td><%= session.client_name || '—' %></td></tr>
+      <tr><td>موبایل</td><td class="mono"><%= session.client_mobile || '—' %></td></tr>
+      <tr><td>وضعیت</td><td><span class="badge"><%= session.status %></span></td></tr>
+      <tr><td>شروع</td><td class="tiny"><%= session.started_at ? jalaliDateTime(session.started_at) : '—' %></td></tr>
+      <tr><td>پایان</td><td class="tiny"><%= session.completed_at ? jalaliDateTime(session.completed_at) : '—' %></td></tr>
+      <tr><td>مدت</td><td><%= session.time_total_sec ? faMinutes(Math.round(session.time_total_sec/60)) : '—' %></td></tr>
+    </tbody></table>
+  </div>
+  <div class="card card-pad">
+    <h3>اعتبار و رویدادهای نظارتی</h3>
+    <% if (validity) { %>
+      <p class="small">اعتبار کلی: <b><%= validity.passed !== false ? 'قابل قبول' : 'نیازمند احتیاط' %></b></p>
+      <p class="small muted">توجه: <%= faNum(validity.attention ? validity.attention.passed : 0) %> / <%= faNum(validity.attention ? validity.attention.total : 0) %> · پاسخ‌های بعید: <%= faNum(validity.infrequency ? validity.infrequency.count : 0) %></p>
+    <% } else { %><p class="muted small">گزارشی وجود ندارد.</p><% } %>
+    <% if (integrity.length) { %>
+      <ul class="check-list" style="max-height:220px; overflow:auto">
+        <% integrity.slice(0,10).forEach(ev => { %><li><span class="check-ico <%= ev.severity === 'warning' ? 'bad' : 'ok' %>">•</span><div class="tiny"><b><%= ev.event_type %></b> <span class="muted"><%= ev.details || '' %></span></div></li><% }) %>
+      </ul>
+    <% } else { %><p class="muted tiny">رویداد نظارتی ثبت نشده است.</p><% } %>
+  </div>
+</div>
+<% if (scores && scores.domains) { %>
+<div class="card mt-3 card-pad">
+  <h3>نمرات دامنه</h3>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th>دامنه</th><th>T</th><th>سطح</th></tr></thead><tbody>
+    <% scores.domains.forEach(d => { %><tr><td><%= d.nameFa %></td><td><%= faT(d.T) %></td><td><%= d.levelFa %></td></tr><% }) %>
+  </tbody></table></div>
+</div>
+<% } %>

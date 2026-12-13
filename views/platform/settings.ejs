@@ -1,0 +1,28 @@
+<div class="page-head"><div><h1>تنظیمات پلتفرم</h1><p class="sub">پارامترهای عمومی و پیکربندی آزمون</p></div></div>
+<div class="grid grid-2" style="gap:18px; align-items:start">
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">تنظیمات عمومی</h3></div>
+    <div class="card-body">
+      <form method="post" action="/admin/settings">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% settings.forEach(s => { %>
+          <label class="field"><span class="lbl mono"><%= s.skey %></span><input class="input" name="<%= s.skey %>" value="<%= s.svalue %>"></label>
+        <% }) %>
+        <button class="btn btn-primary" type="submit">ذخیره</button>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">آزمون NEO PI-R</h3></div>
+    <div class="card-body small">
+      <% if (exam) { %>
+        <p>نام: <b><%= exam.name %></b></p>
+        <p>تعداد سوال: <%= faNum(exam.question_count) %></p>
+        <p>مدت پیش‌فرض: <%= faMinutes(exam.duration_min) %></p>
+        <p>حداقل زمان: <%= faMinutes(exam.min_minutes) %></p>
+        <p class="muted">پارامترهای موتور تطبیقی از <span class="mono">settings</span> آزمون خوانده می‌شوند.</p>
+      <% } else { %><p class="muted">آزمون تعریف نشده است.</p><% } %>
+      <div class="alert alert-info tiny" style="margin-top:12px">نرم‌های موجود: <%= faNum(norms.length) %> ردیف. برای گزارش بالینی معتبر، نرم بومی مرکز را در جدول norms وارد کنید.</div>
+    </div>
+  </div>
+</div>

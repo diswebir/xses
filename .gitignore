@@ -1,0 +1,12 @@
+node_modules/
+storage/config.json
+storage/installed.lock
+storage/install-state.json
+storage/logs/*.log
+storage/uploads/*
+!storage/uploads/.gitkeep
+!storage/logs/.gitkeep
+.env
+releases/*.zip
+*.log
+.DS_Store

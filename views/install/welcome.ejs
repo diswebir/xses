@@ -1,0 +1,38 @@
+<div class="card" style="max-width: 760px; margin: 0 auto;">
+  <div class="card-body" style="padding: 40px;">
+    <div class="center mb-3">
+      <div style="font-size:3rem; margin-bottom:14px">✦</div>
+      <h1 style="margin-bottom:8px">به روان‌سنج خوش آمدید</h1>
+      <p class="muted">پلتفرم حرفه‌ای آزمون‌های روان‌شناسی برای مراکز مشاوره — نسخه <%= app.version %></p>
+    </div>
+
+    <div class="alert alert-info">
+      <span class="ico">💡</span>
+      <div>
+        <b>قبل از شروع، این موارد را آماده داشته باشید:</b>
+        <ul style="margin: 8px 0 0; padding-right: 18px">
+          <li>اطلاعات اتصال MySQL (هاست، نام کاربری، رمز و نام پایگاه‌داده) از cPanel</li>
+          <li>یک نام کاربری و رمز عبور قوی برای مدیر پلتفرم</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="check-list">
+      <% checks.forEach(c => { %>
+        <li>
+          <span class="check-ico <%= c.ok ? 'ok' : 'bad' %>"><%= c.ok ? '✓' : '!' %></span>
+          <div class="grow">
+            <div style="font-weight:600"><%= c.label %></div>
+            <div class="tiny muted"><%= c.value %></div>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+
+    <div class="form-actions" style="margin-top: 26px">
+      <a href="/install/step1" class="btn btn-ghost">بررسی دوباره</a>
+      <a href="/install/step1" class="btn btn-primary btn-lg">شروع نصب ←</a>
+    </div>
+  </div>
+</div>
+<% installStep = 0; %>

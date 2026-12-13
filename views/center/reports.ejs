@@ -1,0 +1,21 @@
+<div class="page-head"><div><h1>گزارش‌ها</h1><p class="sub">گزارش‌های تحلیلی NEO PI-R</p></div></div>
+<div class="card">
+  <% if (!reports.length) { %>
+    <div class="empty-state"><span class="emoji">📄</span><h3>گزارشی وجود ندارد</h3><p>پس از تکمیل آزمون، گزارش‌ها اینجا نمایش داده می‌شوند.</p></div>
+  <% } else { %>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>#</th><th>مراجع</th><th>وضعیت اعتبار</th><th>تاریخ</th><th></th></tr></thead>
+    <tbody>
+      <% reports.forEach(r => { %>
+        <tr>
+          <td class="mono"><%= r.id %></td>
+          <td><strong><%= r.client_name || '—' %></strong><div class="tiny muted"><%= r.mobile || '' %></div></td>
+          <td><span class="badge <%= r.status === 'ready' ? 'badge-success' : 'badge-warning' %>"><%= r.status === 'ready' ? 'معتبر' : 'با احتیاط' %></span></td>
+          <td class="tiny muted"><%= jalaliDateTime(r.generated_at) %></td>
+          <td><a class="btn btn-primary btn-sm" href="/center/reports/<%= r.id %>">مشاهده گزارش</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+</div>

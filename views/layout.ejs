@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوا</a>
+
+<% if (typeof user !== 'undefined' && user) { %>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="منوی اصلی">
+    <a class="brand" href="<%= user.role === 'superadmin' ? '/admin' : '/center' %>">
+      <span class="logo" aria-hidden="true">✦</span>
+      <span><%= app.name %><small><%= user.role === 'superadmin' ? 'پنل مدیریت پلتفرم' : 'پنل مرکز' %></small></span>
+    </a>
+    <nav>
+      <% if (user.role === 'superadmin') { %>
+        <span class="nav-label">مدیریت پلتفرم</span>
+        <a class="nav-item <%= currentPath === '/admin' ? 'active' : '' %>" href="/admin"><span class="ico">📊</span> داشبورد</a>
+        <a class="nav-item <%= currentPath.startsWith('/admin/centers') ? 'active' : '' %>" href="/admin/centers"><span class="ico">🏥</span> مراکز</a>
+        <a class="nav-item <%= currentPath.startsWith('/admin/licenses') ? 'active' : '' %>" href="/admin/licenses"><span class="ico">🔑</span> لایسنس‌ها</a>
+        <a class="nav-item <%= currentPath.startsWith('/admin/packages') ? 'active' : '' %>" href="/admin/packages"><span class="ico">📦</span> بسته‌ها</a>
+        <a class="nav-item <%= currentPath.startsWith('/admin/sessions') ? 'active' : '' %>" href="/admin/sessions"><span class="ico">📝</span> آزمون‌ها</a>
+        <a class="nav-item <%= currentPath.startsWith('/admin/settings') ? 'active' : '' %>" href="/admin/settings"><span class="ico">⚙️</span> تنظیمات</a>
+      <% } else { %>
+        <span class="nav-label">مرکز مشاوره</span>
+        <a class="nav-item <%= currentPath === '/center' ? 'active' : '' %>" href="/center"><span class="ico">📊</span> داشبورد</a>
+        <a class="nav-item <%= currentPath.startsWith('/center/tokens') ? 'active' : '' %>" href="/center/tokens"><span class="ico">🔳</span> کارت‌های آزمون</a>
+        <a class="nav-item <%= currentPath.startsWith('/center/clients') ? 'active' : '' %>" href="/center/clients"><span class="ico">👥</span> مراجعین</a>
+        <a class="nav-item <%= currentPath.startsWith('/center/sessions') ? 'active' : '' %>" href="/center/sessions"><span class="ico">📝</span> آزمون‌ها</a>
+        <a class="nav-item <%= currentPath.startsWith('/center/reports') ? 'active' : '' %>" href="/center/reports"><span class="ico">📄</span> گزارش‌ها</a>
+        <a class="nav-item <%= currentPath.startsWith('/center/account') ? 'active' : '' %>" href="/center/account"><span class="ico">🧾</span> حساب و بسته</a>
+      <% } %>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="flex items-center gap-1" style="margin-bottom:10px">
+        <span class="dot" style="color: var(--success)"></span>
+        <span>نسخه <%= app.version %></span>
+      </div>
+      <form method="post" action="/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-ghost btn-sm btn-block" type="submit">خروج از حساب</button>
+      </form>
+    </div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="crumb">
+        <% if (user.role === 'superadmin') { %>
+          مدیریت پلتفرم / <b><%= title || 'داشبورد' %></b>
+        <% } else { %>
+          <%= center ? center.name : 'مرکز' %> / <b><%= title || 'داشبورد' %></b>
+        <% } %>
+      </div>
+      <div class="user-chip">
+        <div class="avatar" aria-hidden="true"><%= (user.name || 'U').trim().slice(0,2) %></div>
+        <div>
+          <div style="font-weight:700; line-height:1.4"><%= user.name %></div>
+          <div class="tiny muted"><%= user.role === 'superadmin' ? 'مدیر سیستم' : 'مدیر مرکز' %></div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="content">
+      <%- body %>
+    </main>
+  </div>
+</div>
+<% } else { %>
+<main id="main">
+  <%- body %>
+</main>
+<% } %>
+
+<%- include('partials/flash') %>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

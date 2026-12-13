@@ -1,0 +1,28 @@
+<div class="page-head"><div><h1>آزمون‌ها</h1><p class="sub">مشاهده جلسات آزمون همه مراکز (فقط متادیتا)</p></div></div>
+<form method="get" class="card card-pad mb-2"><div class="flex gap-1 wrap">
+  <select class="input" name="center" style="max-width:220px"><option value="">همه مراکز</option><% centers.forEach(c => { %><option value="<%= c.id %>" <%= centerId == c.id ? 'selected' : '' %>><%= c.name %></option><% }) %></select>
+  <select class="input" name="status" style="max-width:170px"><option value="">همه وضعیت‌ها</option>
+    <option value="created" <%= status === 'created' ? 'selected' : '' %>>در انتظار</option>
+    <option value="inprogress" <%= status === 'inprogress' ? 'selected' : '' %>>در حال اجرا</option>
+    <option value="completed" <%= status === 'completed' ? 'selected' : '' %>>تکمیل</option>
+    <option value="abandoned" <%= status === 'abandoned' ? 'selected' : '' %>>نیمه‌کاره</option>
+  </select>
+  <button class="btn btn-ghost" type="submit">اعمال</button>
+</div></form>
+<div class="card"><div class="table-wrap"><table class="tbl">
+  <thead><tr><th>#</th><th>مراجع</th><th>مرکز</th><th>وضعیت</th><th>مدت</th><th>تاریخ</th><th></th></tr></thead>
+  <tbody>
+    <% sessions.forEach(s => { %>
+      <tr>
+        <td class="mono"><%= s.id %></td>
+        <td><strong><%= s.client_name || '—' %></strong><div class="tiny muted"><%= s.client_mobile || '' %></div></td>
+        <td><%= s.center_name %></td>
+        <td><span class="badge <%= s.status === 'completed' ? 'badge-success' : s.status === 'inprogress' ? 'badge-warning' : 'badge-outline' %>"><%= ({created:'در انتظار',inprogress:'در حال اجرا',completed:'تکمیل',abandoned:'نیمه‌کاره',invalidated:'باطل'})[s.status] || s.status %></span></td>
+        <td class="tiny muted"><%= s.time_total_sec ? faMinutes(Math.round(s.time_total_sec/60)) : '—' %></td>
+        <td class="tiny muted"><%= jalaliDateTime(s.created_at) %></td>
+        <td><a class="btn btn-ghost btn-sm" href="/admin/sessions/<%= s.id %>">جزئیات</a></td>
+      </tr>
+    <% }) %>
+    <% if (!sessions.length) { %><tr><td colspan="7" class="center muted" style="padding:40px">آزمونی یافت نشد</td></tr><% } %>
+  </tbody>
+</table></div></div>

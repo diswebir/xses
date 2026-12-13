@@ -1,0 +1,41 @@
+<div class="page-head">
+  <div><h1>کارت آزمون</h1><p class="sub mono"><%= token.public_code %></p></div>
+  <div class="head-actions">
+    <a href="/center/tokens" class="btn btn-ghost">بازگشت</a>
+    <% if (report) { %><a href="/center/reports/<%= report.id %>" class="btn btn-primary">مشاهده گزارش</a><% } %>
+  </div>
+</div>
+
+<div class="grid grid-2" style="gap:20px; align-items:start">
+  <div class="card">
+    <div class="card-body" style="text-align:center">
+      <div style="background:#fff; border:2px dashed var(--line); border-radius:20px; padding:24px; display:inline-block">
+        <div style="width:260px;height:260px; margin:0 auto" id="qr-container"><%- qrSvg %></div>
+        <div style="font-weight:800; margin-top:14px; letter-spacing:3px" class="mono"><%= token.public_code %></div>
+      </div>
+      <p class="small muted mt-2">مراجع با دوربین موبایل، این QR را اسکن می‌کند.</p>
+      <div class="flex gap-1 justify-between" style="max-width:320px; margin:14px auto 0">
+        <button class="btn btn-ghost btn-sm" data-copy="<%= examUrl %>">کپی لینک</button>
+        <button class="btn btn-soft btn-sm" onclick="window.print()">چاپ کارت</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3 style="margin:0">جزئیات</h3></div>
+    <div class="card-body">
+      <table class="tbl"><tbody>
+        <tr><td>مرکز</td><td><%= centerName %></td></tr>
+        <tr><td>آزمون</td><td><%= token.exam_name %></td></tr>
+        <tr><td>مراجع</td><td><%= token.client_name || '—' %></td></tr>
+        <tr><td>موبایل</td><td class="mono"><%= token.client_mobile || '—' %></td></tr>
+        <tr><td>وضعیت</td><td><span class="badge badge-brand"><%= ({open:'باز',claimed:'در حال اجرا',consumed:'استفاده‌شده',revoked:'لغوشده'})[token.status] || token.status %></span></td></tr>
+        <tr><td>انقضا</td><td class="tiny"><%= jalaliDateTime(token.expires_at) %></td></tr>
+        <tr><td>ایجاد</td><td class="tiny"><%= jalaliDateTime(token.created_at) %></td></tr>
+        <% if (token.note) { %><tr><td>یادداشت</td><td class="tiny"><%= token.note %></td></tr><% } %>
+        <% if (session) { %><tr><td>جلسه</td><td class="tiny"><a href="/center/sessions">#<%= session.id %></a> — <%= session.status %></td></tr><% } %>
+      </tbody></table>
+      <div class="note-box mt-2 tiny">لینک آزمون: <span class="mono ltr" style="word-break:break-all"><%= examUrl %></span></div>
+    </div>
+  </div>
+</div>

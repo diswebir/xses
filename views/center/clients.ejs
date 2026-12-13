@@ -1,0 +1,44 @@
+<div class="page-head"><div><h1>مراجعین</h1><p class="sub">پرونده مراجعین این مرکز</p></div>
+  <div class="head-actions"><button class="btn btn-primary" data-toggle="new-client-box">+ مراجع جدید</button></div>
+</div>
+<div class="card card-pad mb-2 hidden" id="new-client-box">
+  <h3 style="margin-top:0">ثبت مراجع جدید</h3>
+  <form method="post" action="/center/clients" autocomplete="off">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-row">
+      <label class="field"><span class="lbl">نام و نام خانوادگی *</span><input class="input" name="full_name" required maxlength="150"></label>
+      <label class="field"><span class="lbl">موبایل *</span><input class="input ltr" name="mobile" required maxlength="13" placeholder="0912..."></label>
+    </div>
+    <div class="form-row">
+      <label class="field"><span class="lbl">کد ملی</span><input class="input ltr" name="national_id" maxlength="10"></label>
+      <label class="field"><span class="lbl">جنسیت</span><select class="input" name="gender"><option value="unspecified">نامشخص</option><option value="female">زن</option><option value="male">مرد</option><option value="other">سایر</option></select></label>
+    </div>
+    <div class="form-row">
+      <label class="field"><span class="lbl">تاریخ تولد</span><input class="input ltr" type="date" name="birth_date"></label>
+      <label class="field"><span class="lbl">ایمیل</span><input class="input ltr" type="email" name="email" maxlength="190"></label>
+    </div>
+    <label class="field"><span class="lbl">یادداشت</span><textarea class="input" name="notes" maxlength="2000"></textarea></label>
+    <button class="btn btn-primary" type="submit">ثبت مراجع</button>
+  </form>
+</div>
+<form method="get" class="card card-pad mb-2"><div class="flex gap-1"><input class="input" name="q" value="<%= q %>" placeholder="جستجو نام / موبایل / کد ملی" style="max-width:320px"><button class="btn btn-ghost" type="submit">جستجو</button></div></form>
+<div class="card">
+  <% if (!clients.length) { %>
+    <div class="empty-state"><span class="emoji">👥</span><h3>مراجعی ثبت نشده است</h3><p>مراجعین با انجام آزمون یا ثبت دستی اضافه می‌شوند.</p></div>
+  <% } else { %>
+  <div class="table-wrap"><table class="tbl">
+    <thead><tr><th>نام</th><th>موبایل</th><th>آزمون‌ها</th><th>آخرین فعالیت</th><th></th></tr></thead>
+    <tbody>
+      <% clients.forEach(c => { %>
+        <tr>
+          <td><strong><%= c.full_name %></strong><div class="tiny muted"><%= c.gender === 'male' ? 'مرد' : c.gender === 'female' ? 'زن' : '' %></div></td>
+          <td class="mono"><%= c.mobile %></td>
+          <td><%= faInt(c.sessions_count) %></td>
+          <td class="tiny muted"><%= c.last_session ? jalali(c.last_session) : '—' %></td>
+          <td><a class="btn btn-ghost btn-sm" href="/center/clients/<%= c.id %>">پرونده</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table></div>
+  <% } %>
+</div>

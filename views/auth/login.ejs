@@ -1,0 +1,49 @@
+<div class="auth-wrap">
+  <aside class="auth-aside">
+    <a class="brand" href="/" style="color:#fff">
+      <span class="logo" aria-hidden="true">✦</span>
+      <span><%= app.name %><small style="color:rgba(255,255,255,.6)">RavanSanj Platform</small></span>
+    </a>
+    <h2>سنجش شخصیت،<br>با استانداردهای حرفه‌ای</h2>
+    <p>پلتفرم آزمون NEO PI-R برای مراکز مشاوره؛ با سنجش تطبیقی، اعتبارسنجی پاسخ و گزارش تحلیلی جامع.</p>
+    <ul>
+      <li><span class="tick">✓</span> اجرای آزمون NEO PI-R با ۲۴۰ سوال استاندارد و بانک توسعه‌یافته</li>
+      <li><span class="tick">✓</span> کنترل کیفیت پاسخ با سوالات توجه و ناسازگاری</li>
+      <li><span class="tick">✓</span> گزارش تحلیلی ۳۰ زیرمقیاس + الگوهای شخصیتی</li>
+      <li><span class="tick">✓</span> جداسازی کامل داده‌های هر مرکز</li>
+    </ul>
+  </aside>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <h1 style="margin-bottom:6px">ورود به حساب</h1>
+      <p class="muted small">نام کاربری و رمز عبور خود را وارد کنید.</p>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger" style="margin-top:18px"><span class="ico">✕</span><div><%= error %></div></div>
+      <% } %>
+
+      <form method="post" action="/login" style="margin-top:22px" autocomplete="on">
+        <input type="hidden" name="next" value="<%= typeof next !== 'undefined' ? next : '' %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="field">
+          <span class="lbl">نام کاربری</span>
+          <input class="input ltr" type="text" name="username" value="<%= typeof values !== 'undefined' ? (values.username || '') : '' %>" required autofocus autocomplete="username">
+        </label>
+        <label class="field">
+          <span class="lbl">رمز عبور</span>
+          <input class="input ltr" type="password" name="password" required autocomplete="current-password">
+        </label>
+        <label class="check" style="margin: 6px 0 18px">
+          <input type="checkbox" name="remember" value="1">
+          <span>مرا برای ۱۴ روز به خاطر بسپار</span>
+        </label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">ورود</button>
+      </form>
+
+      <p class="tiny muted center" style="margin-top:26px">
+        <a href="/">بازگشت به صفحه اصلی</a>
+      </p>
+    </div>
+  </div>
+</div>
