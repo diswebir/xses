@@ -1,0 +1,15 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>داشبورد مدیر کل</h1>
+<div class="grid">
+  <div class="card stat"><div class="n"><%= f.fmtNum(stats.centers,0) %></div><div class="l">مراکز</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(stats.active_subs,0) %></div><div class="l">اشتراک فعال</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(stats.assignments,0) %></div><div class="l">آزمون‌های ساخته‌شده</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(stats.completed,0) %></div><div class="l">آزمون‌های تکمیل‌شده</div></div>
+</div>
+<div class="card">
+  <h2>دسترسی سریع</h2>
+  <a class="btn" href="/admin/centers">مدیریت مراکز</a>
+  <a class="btn ghost" href="/admin/packages">بسته‌ها</a>
+  <a class="btn ghost" href="/admin/audit">گزارش سیستم</a>
+</div>
+<%- include('../partials/foot') %>

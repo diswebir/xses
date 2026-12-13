@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+storage/*
+!storage/.gitkeep
+release/
+*.log
+.DS_Store

@@ -1,0 +1,20 @@
+<%- include('../partials/head', { narrow: true, flash: null }) %>
+<h1>ثبت‌نام قبل از آزمون</h1>
+<p class="muted">آزمون: <b><%= test.name_fa %></b> · مرکز: <%= a.center_name %></p>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<div class="card">
+<form method="post" action="/t/<%= token %>/register">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="row"><div><label>نام *</label><input type="text" name="first_name" value="<%= a.first_name %>" required></div><div><label>نام خانوادگی *</label><input type="text" name="last_name" value="<%= a.last_name %>" required></div></div>
+<div class="row"><div><label>تلفن همراه</label><input type="tel" name="phone" value="<%= a.phone || '' %>" dir="ltr"></div><div><label>ایمیل (اختیاری)</label><input type="email" name="email" value="<%= a.email || '' %>" dir="ltr"></div></div>
+<div class="row"><div><label>تاریخ تولد (اختیاری)</label><input type="date" name="birth_date" value="<%= a.birth_date ? new Date(a.birth_date).toISOString().slice(0,10) : '' %>"></div>
+<div><label>جنسیت</label><select name="gender"><option value="unspecified">ترجیح می‌دهم نگویم</option><option value="female" <%= a.gender==='female'?'selected':'' %>>زن</option><option value="male" <%= a.gender==='male'?'selected':'' %>>مرد</option><option value="other" <%= a.gender==='other'?'selected':'' %>>سایر</option></select></div></div>
+<h2>رضایت‌نامه‌ی آگاهانه</h2>
+<ul>
+<% consent.forEach(function(c){ %><li><%= c %></li><% }) %>
+</ul>
+<label><input type="checkbox" name="consent" value="yes" required> همه‌ی موارد بالا را خوانده‌ام و موافقم.</label>
+<p><button class="btn" style="width:100%">ثبت‌نام و ادامه</button></p>
+</form>
+</div>
+<%- include('../partials/foot') %>

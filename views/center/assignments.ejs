@@ -1,0 +1,11 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>آزمون‌ها</h1>
+<div class="card"><table><thead><tr><th>مراجع</th><th>آزمون</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead><tbody>
+<% rows.forEach(function(a){ %><tr><td><%= a.first_name %> <%= a.last_name %></td><td><%= (CATALOG[a.test_code]||{}).name_fa %></td><td><span class="tag <%= a.status==='completed'?'ok':(a.status==='revoked'||a.status==='expired'?'bad':'') %>"><%= f.STATUS_FA[a.status] %></span></td><td><%= f.fmtDate(a.created_at) %></td>
+<td>
+<% if (['pending','registered'].includes(a.status) && canRevoke) { %><a class="btn ghost small" href="/center/assignments/<%= a.id %>/qr">QR</a><% } %>
+<% if (a.session_id && canClinical) { %><a class="btn small" href="/center/results/<%= a.session_id %>">گزارش</a><% } %>
+</td></tr><% }) %>
+<% if (!rows.length) { %><tr><td colspan="5" class="muted">هنوز آزمونی ساخته نشده است.</td></tr><% } %>
+</tbody></table></div>
+<%- include('../partials/foot') %>

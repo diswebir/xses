@@ -1,0 +1,91 @@
+<%- include('../partials/head', { narrow: false }) %>
+<%
+  var LEVEL_TEXT = {
+    N: { high: 'تمایل بیشتر به نگرانی و واکنش‌پذیری هیجانی', low: 'ثبات هیجانی و آرامش بیشتر' },
+    E: { high: 'علاقه‌ی بیشتر به تعامل اجتماعی و انرژی بیرونی', low: 'ترجیح آرامش و فضای فردی' },
+    O: { high: 'کنجکاوی، تخیل و تمایل بیشتر به تجربه‌های تازه', low: 'ترجیح روش‌ها و تجربه‌های آشنا' },
+    A: { high: 'همکاری، همدلی و تمایل بیشتر به کمک به دیگران', low: 'صراحت، رقابت‌جویی و تمرکز بیشتر بر منافع شخصی' },
+    C: { high: 'نظم، برنامه‌ریزی و پشتکار بیشتر', low: 'انعطاف و خودانگیختگی بیشتر' },
+  };
+  var barPct = function (t) { if (t === null || t === undefined) return 0; return Math.max(0, Math.min(100, ((t - 20) / 60) * 100)); };
+  var vTag = { valid: 'ok', questionable: 'warn', invalid: 'bad' };
+  var FLAG_FA = { 'long-run': 'تکرار طولانی یک پاسخ', 'straight-lining': 'الگوی یکنواخت پاسخ', inconsistent: 'ناسازگاری در جفت‌های مکمل', 'too-fast': 'پاسخ‌های بسیار سریع', 'tab-switching': 'خروج زیاد از صفحه‌ی آزمون' };
+%>
+<div class="noprint" style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px">
+  <button class="btn" onclick="window.print()">چاپ / ذخیره به PDF</button>
+  <a class="btn ghost" href="javascript:history.back()">بازگشت</a>
+</div>
+<div class="card report">
+  <h1><%= (CATALOG[row.test_code]||{}).name_fa %></h1>
+  <p><b>مراجع:</b> <%= row.first_name %> <%= row.last_name %> · <b>سن/تولد:</b> <%= row.birth_date ? f.fmtDate(row.birth_date) : '—' %> · <b>جنسیت:</b> <%= f.GENDER_FA[row.gender] || '—' %></p>
+  <p><b>تاریخ تکمیل:</b> <%= f.fmtDate(row.completed_at, true) %> · <b>تعداد پاسخ:</b> <%= f.fmtNum(report.totalAsked,0) %> · <b>خروج از صفحه:</b> <%= f.fmtNum(row.tab_switches,0) %></p>
+  <p>
+    <b>وضعیت اعتبار پاسخ‌ها:</b>
+    <span class="tag <%= vTag[report.validity.status] %>"><%= f.VALIDITY_FA[report.validity.status] %></span>
+    <% (report.validity.flags||[]).forEach(function(fl){ %><span class="tag"><%= FLAG_FA[fl] || fl %></span> <% }) %>
+  </p>
+  <p><b>اطمینان نتیجه:</b> <%= report.confidence === 'complete' ? 'کامل (همه‌ی حوزه‌ها قطعی شدند)' : 'جزئی — حوزه‌های نامطمئن: ' + report.undecidedDomains.map(function(d){return report.domains[d].name_fa}).join('، ') %></p>
+</div>
+
+<div class="hint" style="margin-bottom:16px">
+  <b>هشدار:</b> <%= report.norms.warning %> (نسخه‌ی هنجار: <span dir="ltr"><%= report.norms.version %></span>). این گزارش ابزار کمکی است و تشخیص بالینی نیست؛ تفسیر باید توسط روان‌شناس انجام شود.
+</div>
+
+<div class="card">
+  <h2>نمرات حوزه‌های اصلی (T-score، میانگین = ۵۰)</h2>
+  <table>
+    <thead><tr><th>حوزه</th><th style="width:40%">نمودار (۲۰ تا ۸۰)</th><th>T</th><th>بازه‌ی ۹۵٪</th><th>سطح</th><th>توضیح</th></tr></thead>
+    <tbody>
+    <% Object.keys(report.domains).forEach(function(d){ var x = report.domains[d]; %>
+      <tr>
+        <td><b><%= x.name_fa %></b><div class="muted" dir="ltr"><%= x.code %> · <%= x.name_en %></div></td>
+        <td><div class="bar"><span style="width:<%= barPct(x.t) %>%"></span></div></td>
+        <td><b><%= x.t === null ? '—' : f.fmtNum(x.t,0) %></b></td>
+        <td dir="ltr"><%= x.ciLow === null ? '—' : (f.fmtNum(x.ciLow,0) + ' – ' + f.fmtNum(x.ciHigh,0)) %></td>
+        <td><span class="tag <%= x.level==='high'?'info':(x.level==='uncertain'?'warn':'') %>"><%= f.LEVEL_FA[x.level] %></span></td>
+        <td class="muted"><%= x.level==='uncertain' ? 'پاسخ‌ها برای قطعیت کافی نبود.' : (LEVEL_TEXT[x.code] ? (x.level==='high' ? LEVEL_TEXT[x.code].high : x.level==='low' ? LEVEL_TEXT[x.code].low : 'نزدیک به میانگین جمعیت مرجع') : '') %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <p class="legend">تفسیر: بازه‌ی ۴۵ تا ۵۵ «متوسط» است. «بالا/پایین» یعنی نمره از این بازه فاصله‌ی معنادار دارد.</p>
+</div>
+
+<% Object.keys(report.domains).forEach(function(d){
+     var dom = report.domains[d];
+     var fs = Object.values(report.facets).filter(function(x){ return x.domain === d; });
+%>
+<div class="card">
+  <h2><%= dom.name_fa %> — جنبه‌ها (facets)</h2>
+  <table class="facets">
+    <thead><tr><th>جنبه</th><th>تعداد پاسخ</th><th>میانگین (۱–۵)</th><th>T (موقت)</th><th>سطح</th></tr></thead>
+    <tbody>
+    <% fs.forEach(function(x){ %>
+      <tr>
+        <td><b><%= x.name_fa %></b><div class="muted" dir="ltr"><%= x.code %> · <%= x.name_en %></div></td>
+        <td><%= f.fmtNum(x.asked,0) %><%= x.reliable ? '' : ' (کم)' %></td>
+        <td><%= f.fmtNum(x.mean,2) %></td>
+        <td><%= x.t === null ? '—' : f.fmtNum(x.t,0) %></td>
+        <td><span class="tag"><%= x.reliable ? f.LEVEL_FA[x.level] : 'نامطمئن' %></span></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% }) %>
+
+<div class="card">
+  <h2>شاخص‌های اعتبار (جزئیات)</h2>
+  <table>
+    <tbody>
+      <tr><th>بیشترین تکرار پشت‌سرهم یک پاسخ</th><td><%= f.fmtNum(report.validity.metrics.longestRun,0) %></td></tr>
+      <tr><th>نسبت پاسخ غالب (الگوی یکنواخت)</th><td><%= f.fmtNum(report.validity.metrics.straightlineRatio*100,0) %>٪</td></tr>
+      <tr><th>میانگین ناسازگاری جفت‌های مکمل (۰ تا ۵)</th><td><%= f.fmtNum(report.validity.metrics.inconsistency,2) %></td></tr>
+      <tr><th>نسبت پاسخ‌های زیر یک ثانیه</th><td><%= f.fmtNum(report.validity.metrics.fastRatio*100,0) %>٪</td></tr>
+      <tr><th>میانه‌ی زمان پاسخ (ثانیه)</th><td><%= f.fmtNum(report.validity.metrics.medianResponseMs/1000,1) %></td></tr>
+      <tr><th>خروج از صفحه‌ی آزمون</th><td><%= f.fmtNum(report.validity.metrics.tabSwitches,0) %></td></tr>
+    </tbody>
+  </table>
+  <p class="legend">این شاخص‌ها پاسخ‌های مشکوک را پرچم می‌کنند؛ قضاوت نهایی درباره‌ی اعتبار با روان‌شناس است.</p>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title><%= title %> · xses</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<% if (typeof user !== 'undefined' && user) { %>
+<header class="top">
+  <div class="in">
+    <div class="brand">xses · آزمون‌های روان‌شناسی</div>
+    <nav>
+      <% if (user.role === 'super_admin') { %>
+        <a href="/admin" class="<%= (typeof path!=='undefined'&&path==='/admin')?'on':'' %>">داشبورد</a>
+        <a href="/admin/centers">مراکز</a>
+        <a href="/admin/packages">بسته‌ها</a>
+        <a href="/admin/audit">گزارش‌ها</a>
+        <a href="/admin/settings">تنظیمات</a>
+      <% } else { %>
+        <a href="/center">داشبورد</a>
+        <a href="/center/clients">مراجعین</a>
+        <a href="/center/assignments">آزمون‌ها</a>
+        <% if (user.role === 'center_owner') { %><a href="/center/staff">کادر مرکز</a><% } %>
+      <% } %>
+    </nav>
+    <div class="who"><%= user.name %> · <%= f.ROLE_FA[user.role] || '' %></div>
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost small">خروج</button></form>
+  </div>
+</header>
+<% } %>
+<main class="<%= locals.narrow ? 'narrow' : '' %>">
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>

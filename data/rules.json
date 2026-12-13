@@ -1,0 +1,22 @@
+{
+  "version": "rules-1",
+  "description": "قوانین تطبیقی آزمون NEO (IPIP-NEO-300). برای هر domain: ۲۰ سوال پیش‌فرض، سپس سوال اضافه از انبار تا رسیدن به قطعیت.",
+  "defaultItemsPerDomain": 20,
+  "extensionBatch": 5,
+  "minItemsBeforeDecision": 20,
+  "bandLow": 45,
+  "bandHigh": 55,
+  "zCrit": 1.96,
+  "targetStandardError": 3.0,
+  "validity": {
+    "longestRunQuestionable": 12,
+    "longestRunInvalid": 20,
+    "straightlineRatioInvalid": 0.9,
+    "inconsistencyQuestionable": 2.0,
+    "inconsistencyInvalid": 2.75,
+    "fastRatioQuestionable": 0.3,
+    "fastMs": 1000,
+    "tabSwitchQuestionable": 3,
+    "tabSwitchInvalid": 10
+  }
+}

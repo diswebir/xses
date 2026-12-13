@@ -1,0 +1,28 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1><%= center.name %></h1>
+<div class="grid">
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.clients,0) %></div><div class="l">مراجع</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.assignments,0) %></div><div class="l">آزمون</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.completed,0) %></div><div class="l">تکمیل‌شده</div></div>
+</div>
+<div class="card">
+  <h2>اشتراک‌ها</h2>
+  <table><thead><tr><th>بسته</th><th>شروع</th><th>پایان</th><th>سقف</th><th>وضعیت</th></tr></thead><tbody>
+  <% subs.forEach(function(s){ %><tr><td><%= s.package_name %></td><td><%= f.fmtDate(s.starts_at) %></td><td><%= f.fmtDate(s.ends_at) %></td><td><%= f.fmtNum(s.max_clients,0) %></td><td><span class="tag <%= s.status==='active'?'ok':'' %>"><%= s.status==='active'?'فعال':'منقضی/لغو' %></span></td></tr><% }) %>
+  </tbody></table>
+  <h2>فعال‌سازی بسته‌ی جدید</h2>
+  <form method="post" action="/admin/centers/<%= center.id %>/subscriptions" class="row">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div><select name="package_id"><% packages.forEach(function(p){ %><option value="<%= p.id %>"><%= p.name %></option><% }) %></select></div>
+    <div><button class="btn">فعال‌سازی (بسته‌ی قبلی منقضی می‌شود)</button></div>
+  </form>
+</div>
+<div class="card"><h2>کاربران مرکز</h2>
+<table><thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>آخرین ورود</th></tr></thead><tbody>
+<% users.forEach(function(u){ %><tr><td><%= u.name %></td><td dir="ltr"><%= u.email %></td><td><%= f.ROLE_FA[u.role] %></td><td><%= f.fmtDate(u.last_login_at, true) %></td></tr><% }) %>
+</tbody></table></div>
+<div class="card"><h2>وضعیت مرکز</h2>
+<form method="post" action="/admin/centers/<%= center.id %>/toggle" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<button class="btn <%= center.is_active?'danger':'' %>"><%= center.is_active?'غیرفعال‌سازی مرکز':'فعال‌سازی مرکز' %></button></form>
+<p class="muted">با غیرفعال‌سازی، ورود کاربران مرکز و دسترسی مراجعین به آزمون‌ها بسته می‌شود؛ داده‌ها حذف نمی‌شوند.</p></div>
+<%- include('../partials/foot') %>

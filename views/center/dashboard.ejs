@@ -1,0 +1,20 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1><%= center ? center.name : '' %></h1>
+<% if (!sub) { %>
+<div class="card"><div class="flash error">اشتراک فعال ندارید. برای فعال‌سازی بسته با پشتیبانی تماس بگیرید.</div></div>
+<% } else { %>
+<div class="card"><b>بسته:</b> <%= sub.package_name %> · <b>اعتبار تا:</b> <%= f.fmtDate(sub.ends_at) %></div>
+<div class="grid">
+  <div class="card stat"><div class="n"><%= f.fmtNum(used,0) %> / <%= f.fmtNum(sub.max_clients,0) %></div><div class="l">مراجع استفاده‌شده در این بسته</div><div class="bar" style="margin-top:8px"><span style="width:<%= Math.min(100, Math.round(used*100/Math.max(1,sub.max_clients))) %>%"></span></div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.clients,0) %></div><div class="l">کل پرونده‌ها</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.open_,0) %></div><div class="l">آزمون باز (منتظر/در حال انجام)</div></div>
+  <div class="card stat"><div class="n"><%= f.fmtNum(counts.completed,0) %></div><div class="l">آزمون تکمیل‌شده</div></div>
+</div>
+<% } %>
+<div class="card"><h2>آخرین آزمون‌ها</h2>
+<table><thead><tr><th>مراجع</th><th>آزمون</th><th>وضعیت</th><th>تاریخ</th><th></th></tr></thead><tbody>
+<% recent.forEach(function(a){ %><tr><td><%= a.first_name %> <%= a.last_name %></td><td><%= (CATALOG[a.test_code]||{}).name_fa %></td><td><span class="tag"><%= f.STATUS_FA[a.status] %></span></td><td><%= f.fmtDate(a.created_at) %></td>
+<td><% if (a.result_session && CLINICAL.includes(user.role)) { %><a href="/center/results/<%= a.result_session %>">گزارش</a><% } %></td></tr><% }) %>
+<% if (!recent.length) { %><tr><td colspan="5" class="muted">هنوز آزمونی ثبت نشده است.</td></tr><% } %>
+</tbody></table></div>
+<%- include('../partials/foot') %>

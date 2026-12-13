@@ -1,0 +1,26 @@
+<%- include('../partials/head', { narrow: true, flash: null }) %>
+<div id="test-root" data-token="<%= token %>" data-nonce="<%= nonce %>">
+  <div class="noprint" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <span class="muted"><%= test.name_fa %></span>
+    <span class="muted" id="counter">در حال آماده‌سازی…</span>
+  </div>
+  <div class="bar"><span id="bar" style="width:0%"></span></div>
+  <div class="card" style="margin-top:18px">
+    <p class="muted" style="text-align:center">این جمله تا چه اندازه درباره‌ی تو درست است؟</p>
+    <div class="item-text" id="item">…</div>
+    <div class="scale" id="scale">
+      <% scale.forEach(function(s){ %><button type="button" data-v="<%= s.v %>"><%= s.v %><small><%= s.label %></small></button><% }) %>
+    </div>
+    <p id="status" class="muted" style="text-align:center;min-height:24px"></p>
+  </div>
+  <p class="muted" style="text-align:center;font-size:12px">پاسخ‌ها ذخیره می‌شوند؛ اگر صفحه بسته شد از همین‌جا ادامه می‌دهی.</p>
+</div>
+<div id="overlay" role="alertdialog" aria-live="assertive">
+  <div class="box">
+    <h2 id="ov-title" style="color:#fff">به این صفحه برگرد</h2>
+    <p id="ov-text">آزمون تا وقتی در این صفحه هستی ادامه دارد. خروج از صفحه ثبت می‌شود.</p>
+    <button class="btn" id="ov-close" type="button">ادامه‌ی آزمون</button>
+  </div>
+</div>
+<script src="/js/test.js" defer></script>
+<%- include('../partials/foot') %>

@@ -1,0 +1,31 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1><%= client.first_name %> <%= client.last_name %></h1>
+<div class="card">
+  <div class="row">
+    <div><span class="muted">تلفن</span><div dir="ltr"><%= client.phone || '—' %></div></div>
+    <div><span class="muted">ایمیل</span><div dir="ltr"><%= client.email || '—' %></div></div>
+    <div><span class="muted">تاریخ تولد</span><div><%= client.birth_date ? f.fmtDate(client.birth_date) : '—' %></div></div>
+    <div><span class="muted">جنسیت</span><div><%= f.GENDER_FA[client.gender] || '—' %></div></div>
+    <div><span class="muted">ثبت‌نام</span><div><%= client.registered_at ? f.fmtDate(client.registered_at, true) : 'هنوز انجام نشده' %></div></div>
+  </div>
+</div>
+<% if (canEdit) { %>
+<div class="card"><h2>تخصیص آزمون و ساخت QR</h2>
+<% if (!tests.length) { %><p class="muted">اشتراک فعالی وجود ندارد.</p><% } else { %>
+<form method="post" action="/center/clients/<%= client.id %>/assignments" class="row">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div><select name="test_code"><% tests.forEach(function(t){ %><option value="<%= t %>"><%= (CATALOG[t]||{}).name_fa || t %></option><% }) %></select></div>
+<div><button class="btn">ساخت QR آزمون</button></div></form>
+<p class="muted">مراجع با اسکن QR وارد صفحه‌ی ثبت‌نام می‌شود. لینک بعد از مهلت منقضی می‌شود.</p>
+<% } %></div>
+<% } %>
+<div class="card"><h2>آزمون‌های این مراجع</h2>
+<table><thead><tr><th>آزمون</th><th>وضعیت</th><th>ساخت</th><th></th></tr></thead><tbody>
+<% assignments.forEach(function(a){ %><tr><td><%= (CATALOG[a.test_code]||{}).name_fa %></td><td><span class="tag"><%= f.STATUS_FA[a.status] %></span></td><td><%= f.fmtDate(a.created_at) %></td>
+<td>
+<% if (['pending','registered'].includes(a.status) && canEdit) { %><a class="btn ghost small" href="/center/assignments/<%= a.id %>/qr">نمایش QR</a><% } %>
+<% if (a.session_id && canClinical) { %><a class="btn small" href="/center/results/<%= a.session_id %>">گزارش</a><% } %>
+</td></tr><% }) %>
+<% if (!assignments.length) { %><tr><td colspan="4" class="muted">آزمونی تخصیص داده نشده است.</td></tr><% } %>
+</tbody></table></div>
+<%- include('../partials/foot') %>

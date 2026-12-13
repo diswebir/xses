@@ -1,0 +1,26 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>مراکز</h1>
+<div class="card">
+<table><thead><tr><th>مرکز</th><th>بسته</th><th>مراجع (استفاده/سقف)</th><th>انقضا</th><th>وضعیت</th><th></th></tr></thead><tbody>
+<% centers.forEach(function(c){ %>
+<tr><td><a href="/admin/centers/<%= c.id %>"><b><%= c.name %></b></a><div class="muted"><%= c.phone %></div></td>
+<td><%= c.package_name || '—' %></td>
+<td><%= c.package_name ? (f.fmtNum(c.clients_used,0)+' / '+f.fmtNum(c.max_clients,0)) : '—' %></td>
+<td><%= f.fmtDate(c.ends_at) %></td>
+<td><span class="tag <%= c.is_active?'ok':'bad' %>"><%= c.is_active?'فعال':'غیرفعال' %></span></td>
+<td><a class="btn ghost small" href="/admin/centers/<%= c.id %>">جزئیات</a></td></tr>
+<% }) %>
+</tbody></table></div>
+<div class="card"><h2>افزودن مرکز جدید</h2>
+<form method="post" action="/admin/centers">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="row"><div><label>نام مرکز</label><input type="text" name="name" required></div><div><label>تلفن</label><input type="text" name="phone" dir="ltr"></div></div>
+<label>آدرس</label><input type="text" name="address">
+<label>بسته‌ی اولیه</label>
+<select name="package_id" required><% packages.forEach(function(p){ %><option value="<%= p.id %>"><%= p.name %> (تا <%= f.fmtNum(p.max_clients,0) %> مراجع / <%= f.fmtNum(p.duration_days,0) %> روز)</option><% }) %></select>
+<h2>مدیر مرکز</h2>
+<div class="row"><div><label>نام</label><input type="text" name="owner_name" required></div><div><label>ایمیل</label><input type="email" name="owner_email" required dir="ltr"></div></div>
+<label>رمز اولیه (حداقل ۱۰ کاراکتر)</label><input type="password" name="owner_password" minlength="10" required dir="ltr" autocomplete="new-password">
+<p><button class="btn">ساخت مرکز</button></p>
+</form></div>
+<%- include('../partials/foot') %>

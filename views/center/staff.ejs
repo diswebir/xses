@@ -1,0 +1,13 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>کادر مرکز</h1>
+<div class="card"><table><thead><tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>آخرین ورود</th><th>وضعیت</th><th></th></tr></thead><tbody>
+<% users.forEach(function(u){ %><tr><td><%= u.name %></td><td dir="ltr"><%= u.email %></td><td><%= f.ROLE_FA[u.role] %></td><td><%= f.fmtDate(u.last_login_at, true) %></td><td><span class="tag <%= u.is_active?'ok':'bad' %>"><%= u.is_active?'فعال':'غیرفعال' %></span></td>
+<td><% if (u.role !== 'center_owner') { %><form class="inline" method="post" action="/center/staff/<%= u.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost small"><%= u.is_active?'غیرفعال':'فعال' %></button></form><% } %></td></tr><% }) %>
+</tbody></table></div>
+<div class="card"><h2>افزودن منشی یا روان‌شناس</h2>
+<form method="post" action="/center/staff"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="row"><div><label>نام</label><input type="text" name="name" required></div><div><label>نقش</label><select name="role"><option value="staff">منشی</option><option value="psychologist">روان‌شناس</option></select></div></div>
+<div class="row"><div><label>ایمیل</label><input type="email" name="email" required dir="ltr"></div><div><label>رمز اولیه (حداقل ۱۰ کاراکتر)</label><input type="password" name="password" minlength="10" required dir="ltr" autocomplete="new-password"></div></div>
+<p class="muted">منشی فقط مراجع و QR را مدیریت می‌کند و گزارش بالینی نمی‌بیند.</p>
+<p><button class="btn">ثبت کاربر</button></p></form></div>
+<%- include('../partials/foot') %>

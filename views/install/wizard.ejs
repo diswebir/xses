@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ویزارد نصب · xses</title><link rel="stylesheet" href="/css/app.css"></head>
+<body><main class="narrow">
+<h1>ویزارد نصب xses</h1>
+<p class="muted">این ویزارد فقط یک‌بار اجرا می‌شود. بعد از موفقیت، فایل <b>storage/installed.lock</b> ساخته می‌شود و ویزارد بسته می‌شود.</p>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>
+
+<div class="card"><h2>۱. بررسی پیش‌نیازها</h2>
+<ul>
+<% requirements.forEach(function(r){ %><li><%= r.ok ? '✅' : '❌' %> <%= r.label %></li><% }) %>
+</ul>
+</div>
+
+<div class="card"><h2>۲. کد نصب</h2>
+<p>برای امنیت، کد نصب را از فایل <b><%= tokenPath %></b> (در مدیریت فایل cPanel) بخوانید و در فیلد زیر وارد کنید.</p>
+<% if (step === 1) { %>
+<form method="post" action="/install/db">
+  <label>کد نصب</label><input type="text" name="token" required autocomplete="off" dir="ltr">
+  <h2>اتصال MySQL</h2>
+  <p class="muted">دیتابیس و کاربر را در cPanel → MySQL Databases بسازید و کاربر را با همه‌ی دسترسی‌ها به دیتابیس وصل کنید.</p>
+  <div class="row">
+    <div><label>Host</label><input type="text" name="host" value="localhost" required dir="ltr"></div>
+    <div><label>Port</label><input type="number" name="port" value="3306" required dir="ltr"></div>
+  </div>
+  <div class="row">
+    <div><label>نام دیتابیس</label><input type="text" name="database" required dir="ltr" placeholder="cpaneluser_xses"></div>
+    <div><label>کاربر دیتابیس</label><input type="text" name="user" required dir="ltr" placeholder="cpaneluser_xses"></div>
+  </div>
+  <label>رمز کاربر دیتابیس</label><input type="password" name="password" dir="ltr" autocomplete="off">
+  <label>آدرس عمومی سامانه (اختیاری)</label><input type="text" name="app_url" dir="ltr" placeholder="https://example.com">
+  <p><button class="btn">اتصال و ساخت جداول</button></p>
+</form>
+<% } else { %>
+<p>✅ اتصال دیتابیس و ساخت جداول انجام شد. حالا مدیر کل را بسازید.</p>
+<% } %>
+</div>
+
+<% if (step === 2) { %>
+<div class="card"><h2>۳. مدیر کل سامانه</h2>
+<form method="post" action="/install/admin">
+  <label>کد نصب</label><input type="text" name="token" required autocomplete="off" dir="ltr">
+  <label>نام سامانه</label><input type="text" name="site_name" value="سامانه‌ی آزمون‌های روان‌شناسی">
+  <label>نام مدیر</label><input type="text" name="name" required>
+  <label>ایمیل مدیر</label><input type="email" name="email" required dir="ltr">
+  <div class="row">
+    <div><label>رمز (حداقل ۱۰ کاراکتر)</label><input type="password" name="password" required minlength="10" dir="ltr" autocomplete="new-password"></div>
+    <div><label>تکرار رمز</label><input type="password" name="password_confirm" required minlength="10" dir="ltr" autocomplete="new-password"></div>
+  </div>
+  <p><button class="btn">پایان نصب</button></p>
+</form>
+</div>
+<% } %>
+</main></body></html>

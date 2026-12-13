@@ -1,0 +1,14 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>مراجعین</h1>
+<div class="card"><form method="get" action="/center/clients" class="row"><div><input type="text" name="q" value="<%= q %>" placeholder="جستجو: نام یا تلفن"></div><div><button class="btn ghost">جستجو</button></div></form></div>
+<% if (canEdit) { %>
+<div class="card"><h2>مراجع جدید</h2>
+<form method="post" action="/center/clients"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="row"><div><label>نام</label><input type="text" name="first_name" required></div><div><label>نام خانوادگی</label><input type="text" name="last_name" required></div><div><label>تلفن (اختیاری)</label><input type="text" name="phone" dir="ltr"></div></div>
+<p><button class="btn">ثبت مراجع</button></p></form></div>
+<% } %>
+<div class="card"><table><thead><tr><th>نام</th><th>تلفن</th><th>ثبت‌نام</th><th>آزمون‌ها</th><th></th></tr></thead><tbody>
+<% clients.forEach(function(c){ %><tr><td><%= c.first_name %> <%= c.last_name %></td><td dir="ltr"><%= c.phone || '—' %></td><td><%= c.registered_at ? 'بله' : 'خیر' %></td><td><%= c.tests %></td><td><a class="btn ghost small" href="/center/clients/<%= c.id %>">پرونده</a></td></tr><% }) %>
+<% if (!clients.length) { %><tr><td colspan="5" class="muted">مراجعی پیدا نشد.</td></tr><% } %>
+</tbody></table></div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,10 @@
+<%- include('../partials/head', { narrow: true }) %>
+<h1>تنظیمات سامانه</h1>
+<div class="card"><form method="post" action="/admin/settings">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<label>نام سامانه</label><input type="text" name="site_name" value="<%= settings.site_name %>">
+<label>اعتبار لینک QR (ساعت، ۱ تا ۷۲۰)</label><input type="number" name="client_link_hours" min="1" max="720" value="<%= settings.client_link_hours %>">
+<label>نسخه‌ی رضایت‌نامه</label><input type="text" name="consent_version" value="<%= settings.consent_version %>" dir="ltr">
+<label><input type="checkbox" name="include_review_items" value="1" <%= settings.include_review_items==='1'?'checked':'' %>> افزودن آیتم‌های حساس فرهنگی (O6) به آزمون — فقط پس از بازبینی روان‌شناس</label>
+<p><button class="btn">ذخیره</button></p></form></div>
+<%- include('../partials/foot') %>

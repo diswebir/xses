@@ -1,0 +1,16 @@
+<%- include('../partials/head', { narrow: true }) %>
+<div class="card center-page">
+<h1>QR آزمون: <%= a.first_name %> <%= a.last_name %></h1>
+<p><b><%= (catalog.find(function(c){return c.code===a.test_code})||{}).name_fa %></b> · <span class="tag"><%= f.STATUS_FA[a.status] %></span></p>
+<% if (qr) { %>
+  <img class="qr" src="<%= qr %>" alt="QR آزمون">
+  <p class="muted">مراجع با دوربین گوشی QR را اسکن می‌کند. لینک تا <%= f.fmtDate(a.expires_at, true) %> معتبر است.</p>
+  <p class="noprint"><button class="btn" onclick="window.print()">چاپ QR</button>
+  <form class="inline" method="post" action="/center/assignments/<%= a.id %>/revoke"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger">لغو لینک</button></form></p>
+  <details class="noprint"><summary class="muted">لینک مستقیم</summary><p dir="ltr" style="word-break:break-all"><%= link %></p></details>
+<% } else { %>
+  <div class="flash error">این لینک دیگر فعال نیست (<%= f.STATUS_FA[a.status] %>).</div>
+<% } %>
+<p class="noprint"><a href="/center/clients/<%= a.client_id %>">بازگشت به پرونده</a></p>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,6 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>گزارش‌های سیستم (۳۰۰ رویداد آخر)</h1>
+<div class="card"><table><thead><tr><th>زمان</th><th>مرکز</th><th>رویداد</th><th>جزئیات</th></tr></thead><tbody>
+<% logs.forEach(function(l){ %><tr><td><%= f.fmtDate(l.created_at, true) %></td><td><%= l.center_name || '—' %></td><td><%= l.action %></td><td class="muted" dir="ltr"><%= l.meta_json ? (typeof l.meta_json==='string'?l.meta_json:JSON.stringify(l.meta_json)) : '' %></td></tr><% }) %>
+</tbody></table></div>
+<%- include('../partials/foot') %>

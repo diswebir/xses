@@ -1,0 +1,34 @@
+<%- include('../partials/head', { narrow: true, flash: null }) %>
+<h1>راهنمای آزمون</h1>
+<p class="muted"><%= test.name_fa %></p>
+<div class="card">
+<h2>چطور آزمون را انجام بدهیم؟</h2>
+<ul>
+<li>هر جمله را یک بار بخوان.</li>
+<li>بگو این جمله <b>تا چه اندازه درباره‌ی تو درست است</b>. جواب درست یا غلط ندارد؛ فقط راستش را بگو.</li>
+<li>اولین چیزی که به ذهنت می‌رسد را انتخاب کن؛ زیاد فکر نکن.</li>
+<li>در طول آزمون <b>از این صفحه خارج نشو</b>. اگر به برنامه‌ی دیگری بروی، آزمون ثبت می‌شود.</li>
+<li>کپی، چسباندن و منوی راست‌کلیک در این صفحه غیرفعال است.</li>
+<li>اگر اینترنت قطع شد، صفحه را دوباره باز کن؛ از همان جا ادامه می‌دهی.</li>
+</ul>
+<h2>مقیاس پاسخ</h2>
+<table><tbody>
+<% scale.forEach(function(s){ %><tr><td style="width:60px"><b><%= s.v %></b></td><td><%= s.label %></td></tr><% }) %>
+</tbody></table>
+</div>
+<div class="card">
+<h2>یک تمرین کوتاه</h2>
+<p class="muted">برای اطمینان، دو سؤال کوتاه را جواب بده.</p>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/t/<%= token %>/start">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<% quiz.forEach(function(q, i){ %>
+  <p><b><%= i+1 %>.</b> <%= q.q %></p>
+  <div class="row">
+  <% scale.forEach(function(s){ %><label><input type="radio" name="q<%= i %>" value="<%= s.v %>" required> <%= s.v %> — <%= s.label %></label><% }) %>
+  </div>
+<% }) %>
+<p><button class="btn" style="width:100%">شروع آزمون</button></p>
+</form>
+</div>
+<%- include('../partials/foot') %>

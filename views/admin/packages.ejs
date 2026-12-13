@@ -1,0 +1,23 @@
+<%- include('../partials/head', { narrow: false }) %>
+<h1>بسته‌ها</h1>
+<div class="card">
+<table><thead><tr><th>نام</th><th>سقف مراجعین</th><th>مدت (روز)</th><th>آزمون‌ها</th><th>قیمت</th><th>وضعیت</th><th></th></tr></thead><tbody>
+<% packages.forEach(function(p){ var tests = (typeof p.tests_json==='string'?JSON.parse(p.tests_json):p.tests_json)||[]; %>
+<tr><td><b><%= p.name %></b><div class="muted"><%= p.description %></div></td><td><%= f.fmtNum(p.max_clients,0) %></td><td><%= f.fmtNum(p.duration_days,0) %></td>
+<td><%= tests.map(function(t){return (catalog.find(function(c){return c.code===t})||{name_fa:t}).name_fa}).join('، ') %></td>
+<td><%= p.price_text || '—' %></td>
+<td><span class="tag <%= p.is_active?'ok':'bad' %>"><%= p.is_active?'فعال':'غیرفعال' %></span></td>
+<td><form class="inline" method="post" action="/admin/packages/<%= p.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost small">تغییر وضعیت</button></form></td></tr>
+<% }) %>
+</tbody></table></div>
+<div class="card"><h2>افزودن بسته</h2>
+<form method="post" action="/admin/packages">
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="row"><div><label>نام بسته</label><input type="text" name="name" required></div><div><label>قیمت (متن آزاد)</label><input type="text" name="price_text"></div></div>
+<label>توضیح</label><textarea name="description"></textarea>
+<div class="row"><div><label>سقف مراجعین</label><input type="number" name="max_clients" min="1" value="50" required></div><div><label>مدت اعتبار (روز)</label><input type="number" name="duration_days" min="1" value="365" required></div></div>
+<label>آزمون‌های مجاز</label>
+<% catalog.forEach(function(t){ %><label><input type="checkbox" name="tests" value="<%= t.code %>" checked> <%= t.name_fa %></label><% }) %>
+<p><button class="btn">ثبت بسته</button></p>
+</form></div>
+<%- include('../partials/foot') %>
