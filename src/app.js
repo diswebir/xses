@@ -211,6 +211,7 @@ function createApp() {
   app.use('/receptionist', requireAuth(), requireRole('super_admin', 'center_admin', 'receptionist'), receptionistRouter);
   app.use('/test', testRouter);
 
+
   // Root redirect
   app.get('/', (req, res) => {
     if (!req.user) return res.redirect('/login');
