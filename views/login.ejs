@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white text-center">
+          <h4><i class="bi bi-box-arrow-in-right me-2"></i>ورود به XSES</h4>
+        </div>
+        <div class="card-body">
+          <% if (error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+          <% } %>
+          <form method="POST" action="/login">
+            <div class="mb-3">
+              <label class="form-label">نام کاربری</label>
+              <input type="text" name="username" class="form-control" required autofocus>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">رمز عبور</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <% if (req.query.next) { %>
+              <input type="hidden" name="next" value="<%= req.query.next %>">
+            <% } %>
+            <button class="btn btn-primary w-100 mb-3">ورود</button>
+          </form>
+          <div class="text-center text-muted small">
+            حساب کاربری را از طریق داشبورد مدیر creating کنید.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

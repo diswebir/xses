@@ -1,0 +1,41 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>مراکز</h6><h2><%= stats.centersCount %></h2></div></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>کاربران</h6><h2><%= stats.usersCount %></h2></div></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>مراجعین</h6><h2><%= stats.referralsCount %></h2></div></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>جلسات آزمون</h6><h2><%= stats.sessionsCount %></h2></div></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>تکمیل شده</h6><h2><%= stats.completedCount %></h2></div></div></div>
+  <div class="col-md-3 col-xl-2"><div class="card stat-card text-center"><div class="stat-card"><h6>بسته‌ها</h6><h2><%= stats.packagesCount %></h2></div></div></div>
+</div>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header"><h5>آخرین مراکز</h5></div>
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>نام مرکز</th><th>کد</th><th>وضعیت</th></tr></thead>
+          <tbody>
+            <% for (const c of recentCenters) { %>
+              <tr><td><%= c.name %></td><td><code><%= c.code %></code></td><td><span class="badge bg-<%= c.status==='active'?'success':'warning' %>"><%= c.status %></span></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header"><h5>آخرین جلسات</h5></div>
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>مرجع</th><th>مرکز</th><th>آزمون</th><th>وضعیت</th></tr></thead>
+          <tbody>
+            <% for (const s of recentSessions) { %>
+              <tr><td><%= s.referral_name || '—' %></td><td><%= s.center_name %></td><td><%= s.test_name %></td><td><span class="badge bg-<%= s.status==='completed'?'success':'primary' %>"><%= s.status %></span></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

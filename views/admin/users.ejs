@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5>کاربران سیستم</h5>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUser"> افزودن کاربر</button>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>نام کاربری</th><th>ایمیل</th><th>نقش</th><th>مرکز</th><th>فعال</th><th>آخرین ورود</th><th>عملیات</th></tr></thead>
+      <tbody>
+        <% for (const u of users) { %>
+          <tr>
+            <td><%= u.username %></td><td><%= u.email || '—' %></td>
+            <td><span class="badge bg-<%= u.role==='super_admin'?'danger': u.role==='center_admin'?'primary':'info' %>"><%= u.role %></span></td>
+            <td><%= u.center_name || '— (Admin کل)' %></td>
+            <td><%= u.is_active?'بله':'否' %></td>
+            <td><%= u.last_login || '—' %></td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" onclick="resetPass(<%= u.id %>)">تغییر رمز</button>
+              <form action="/admin/users/<%= u.id %>/toggle" method="POST" style="display:inline;" onsubmit="return confirm('تغییر وضعیت؟')">
+                <input type="hidden" name="is_active" value="<%= u.is_active?0:1 %>">
+                <button class="btn btn-sm btn-<%= u.is_active?'warning':'success' %>"><%= u.is_active?'غیرفعال':'فعال' %></button>
+              </form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="addUser" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <form method="POST" action="/admin/users">
+      <div class="modal-header"><h5>افزودن کاربر</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label>نام کاربری</label><input name="username" class="form-control" required></div>
+        <div class="mb-3"><label>ایمیل</label><input name="email" class="form-control" type="email"></div>
+        <div class="mb-3"><label>رمز عبور</label><input name="password" class="form-control" required></div>
+        <div class="mb-3"><label>نقش</label><select name="role" class="form-select" required>
+          <option value="center_admin">مدیر مرکز</option>
+          <option value="receptionist">منشی</option>
+          <option value="super_admin">مدیر کل</option>
+        </select></div>
+        <div class="mb-3"><label>مرکز (برای مدیر مرکز/منشی)</label><select name="center_id" class="form-select"><option value="">—</option><% for (const c of centers) { %><option value="<%= c.id %>"><%= c.name %></option><% } %></select></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary">ذخیره</button></div>
+    </form>
+  </div></div>
+</div>
+
+<script>
+function resetPass(id){
+  const p = prompt('رمز عبور جدید:');
+  if(p) fetch(`/admin/users/${id}/password`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})}).then(()=>location.reload());
+}
+</script>

@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5>مدیریت مراکز (tenantها)</h5>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCenter"> افزودن مرکز</button>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr><th>نام</th><th>کد</th><th>بسته</th><th>انقضاء</th><th>وضعیت</th><th>کاربران</th><th>عملیات</th></tr>
+      </thead>
+      <tbody>
+        <% for (const c of centers) { %>
+          <tr>
+            <td><%= c.name %></td>
+            <td><code><%= c.code %></code></td>
+            <td><%= c.package_name || '—' %></td>
+            <td><%= c.subscription_end || '—' %></td>
+            <td><span class="badge bg-<%= c.status==='active'?'success': c.status==='suspended'?'warning':'danger' %>"><%= c.status %></span></td>
+            <td><%= c.user_count || 0 %></td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary" onclick="editCenter(<%= JSON.stringify(c).replace(/"/g, '&quot;') %>)">ویرایش</button>
+              <form action="/admin/centers/<%= c.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('حذف مرکز؟')"><button class="btn btn-sm btn-danger">حذف</button></form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal add center -->
+<div class="modal fade" id="addCenter" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <form method="POST" action="/admin/centers">
+      <div class="modal-header"><h5>افزودن مرکز</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label>نام مرکز</label><input name="name" class="form-control" required></div>
+        <div class="mb-3"><label>کد منحصر‌به‌فرد (slug)</label><input name="code" class="form-control" required placeholder="center-1"></div>
+        <div class="mb-3"><label>متصل‌ماس</label><input name="contact_name" class="form-control"></div>
+        <div class="mb-3"><label>ایمیل</label><input name="email" class="form-control" type="email"></div>
+        <div class="mb-3"><label>تلفن</label><input name="phone" class="form-control"></div>
+        <div class="mb-3"><label>آدرس</label><textarea name="address" class="form-control"></textarea></div>
+        <div class="mb-3"><label>بسته</label><select name="package_id" class="form-select"><% for (const p of packages) { %><option value="<%= p.id %>"><%= p.name %></option><% } %></select></div>
+        <div class="mb-3"><label>تاریخ انقضاء</label><input name="subscription_end" class="form-control" type="date"></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary">ذخیره</button></div>
+    </form>
+  </div></div>
+</div>
+
+<script>
+function editCenter(c){
+  // simple: redirect with prefill not implemented; admin can edit via direct POST from row
+  alert('ویرایش مستقیم از طریق فرم پیش‌فرض در نسخه آینده؛ کد مرکز: '+c.code);
+}
+</script>
