@@ -28,6 +28,36 @@ SaaS پلتفرم آزمون روانشناسی حرفه‌ای با Node.js ک�
    - نوشتن `.env` و علامت نصب
 5. وارد داشبورد مدیر شوید → مرکز، بسته، کاربر، و آزمون را اضافه کنید.
 
+## نصب روی لوکال (توسعه و تست)
+1. مخزن را کلون کنید:
+   ```bash
+   git clone https://github.com/diswebir/xses.git
+   cd xses
+   ```
+2. وابستگی‌ها را نصب کنید:
+   ```bash
+   npm install
+   ```
+3. فایل `.env` را بسازید (از `.env.example` کپی کنید و مقادیر MySQL لوکال را وارد کنید):
+   ```bash
+   cp .env.example .env
+   # ثم در فایل .env مقادیر DB_HOST, DB_USER, DB_PASSWORD, DB_NAME را تنظیم کنید
+   ```
+4. یک دیتابیس MySQL / MariaDB لوکال بسازید (مثلاً از طریق phpMyAdmin یا خط فرمان MySQL).
+5. سرور را اجرا کنید:
+   ```bash
+   npm start
+   ```
+   یا برای توسعه:
+   ```bash
+   npm run dev
+   ```
+6. مرورگر را باز کنید و به `http://localhost:3000/install` بروید.
+7. مراحل نصبWizard را انجام دهید (اتصال به MySQL، import schéma، ساخت سوپرadmin، نوشتن `.env`).
+8. وارد داشبورد شوید و پلتفرم را استفاده کنید.
+
+> **نکته:** در محیط لوکال `NODE_ENV=development` است بنابراین کوکی‌ها `secure` نیستند و روی http کار می‌کنند.
+
 ## نقش‌های کاربری
 - **super_admin**: مدیریت کل سیستم، Centers، بسته‌ها، کاربران، بانک سوالات
 - **center_admin**: مدیریت مرکز، مراجعین، جلسات، Reports
